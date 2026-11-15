@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, space, stroke } from '@/theme';
+import { colors, space, stroke, type } from '@/theme';
 
 export const studySessionStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
@@ -16,5 +16,11 @@ export const studySessionStyles = StyleSheet.create({
     borderTopWidth: stroke.hair,
     borderTopColor: colors.border,
     backgroundColor: colors.bg,
+  },
+  ratingHint: {
+    ...type.micro,
+    color: colors.textDim,
+    textAlign: 'center',
+    marginTop: space.sm,
   },
 });

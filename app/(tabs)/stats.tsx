@@ -9,22 +9,34 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { BarChart } from '@/components/BarChart';
-import { DeckAccuracyRow } from '@/components/DeckAccuracyRow';
+import { DeckAccuracySection } from '@/components/DeckAccuracySection';
 import { Heatmap } from '@/components/Heatmap';
+import { MasteryOverview } from '@/components/MasteryOverview';
+import { RetentionSection } from '@/components/RetentionSection';
+import { ReviewPressure, type DueSummary } from '@/components/ReviewPressure';
 import { Screen } from '@/components/Screen';
 import {
+  getActiveDeckId,
   getDailySeries,
   getDeckAccuracy,
+  getDeckLearningProgress,
+  getRetentionStates,
   getStatsOverview,
   getUnsupportedCardCount,
   getWrongCards,
+  getNextDueSummary,
   type DeckAccuracy,
+  type DeckLearningProgress,
   type StatsOverview,
 } from '@/db/repository';
 import { zh } from '@/i18n/zh';
+import {
+  averageRetentionCurves,
+  buildRetentionCurve,
+  type RetentionPoint,
+} from '@/srs/retention';
 import { colors, radius, space, stroke, type } from '@/theme';
 import type { DailyStat } from '@/types';
-import { findWeakestTopic } from '@/ai/topics';
 
 type StatsData = {
   overview: StatsOverview;
@@ -32,6 +44,10 @@ type StatsData = {
   decks: DeckAccuracy[];
   wrongCount: number;
   unsupportedCount: number;
+  progress: DeckLearningProgress | null;
+  dueSummary: DueSummary | null;
+  retentionPoints: RetentionPoint[];
+  retentionAverage: number | null;
 };
 
 export default function StatsScreen() {
@@ -43,19 +59,44 @@ export default function StatsScreen() {
     setLoading(true);
     setFailed(false);
     try {
-      const [overview, daily, decks, wrong, unsupportedCount] = await Promise.all([
-        getStatsOverview(),
-        getDailySeries(35),
-        getDeckAccuracy(),
-        getWrongCards(999),
-        getUnsupportedCardCount(),
-      ]);
+      const deckId = await getActiveDeckId();
+      const [overview, daily, decks, wrong, unsupportedCount] =
+        await Promise.all([
+          getStatsOverview(),
+          getDailySeries(35),
+          getDeckAccuracy(),
+          getWrongCards(999),
+          getUnsupportedCardCount(),
+        ]);
+      let progress: DeckLearningProgress | null = null;
+      let dueSummary: DueSummary | null = null;
+      let retentionPoints: RetentionPoint[] = [];
+      let retentionAverage: number | null = null;
+      if (deckId) {
+        const [deckProgress, summary, states] = await Promise.all([
+          getDeckLearningProgress(deckId),
+          getNextDueSummary(deckId),
+          getRetentionStates(deckId),
+        ]);
+        progress = deckProgress;
+        dueSummary = summary;
+        const now = new Date();
+        const curves = states
+          .map((state) => buildRetentionCurve({ now, ...state }))
+          .filter((curve) => curve.length > 0);
+        retentionPoints = averageRetentionCurves(curves);
+        retentionAverage = retentionPoints[0]?.predicted ?? null;
+      }
       setData({
         overview,
         daily,
         decks,
         wrongCount: wrong.length,
         unsupportedCount,
+        progress,
+        dueSummary,
+        retentionPoints,
+        retentionAverage,
       });
     } catch (error: unknown) {
       console.warn('统计数据读取失败', error);
@@ -70,18 +111,6 @@ export default function StatsScreen() {
       void load();
     }, [load]),
   );
-
-  async function generateForDeck(deckId: string) {
-    const topic = await findWeakestTopic(deckId);
-    router.push({
-      pathname: '/ai-card',
-      params: {
-        deckId,
-        topicId: topic?.id ?? '',
-        point: topic?.points[0] ?? '',
-      },
-    });
-  }
 
   const overview = data?.overview;
   const accuracyPercent =
@@ -127,28 +156,20 @@ export default function StatsScreen() {
           </View>
         </View>
 
+        <MasteryOverview progress={data?.progress ?? null} />
+        <ReviewPressure summary={data?.dueSummary ?? null} />
+        <RetentionSection
+          averageNow={data?.retentionAverage ?? null}
+          points={data?.retentionPoints ?? []}
+        />
+
         <View style={styles.section}>
           <Heatmap data={data?.daily ?? []} />
         </View>
         <View style={styles.section}>
           <BarChart data={data?.daily ?? []} />
         </View>
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{zh.stats.deckTitle}</Text>
-          {data?.decks.length ? (
-            <View style={styles.deckList}>
-              {data.decks.map((deck) => (
-                <DeckAccuracyRow
-                  item={deck}
-                  key={deck.deckId}
-                  onGenerate={() => void generateForDeck(deck.deckId)}
-                />
-              ))}
-            </View>
-          ) : (
-            <Text style={styles.muted}>{zh.stats.deckEmpty}</Text>
-          )}
-        </View>
+        <DeckAccuracySection decks={data?.decks ?? []} />
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push('/wrong')}
@@ -202,9 +223,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radius.md,
   },
-  sectionTitle: { ...type.small, color: colors.text, marginBottom: space.md },
-  deckList: { gap: space.lg },
-  muted: { ...type.caption, color: colors.textMute },
   wrongRow: {
     minHeight: 56,
     flexDirection: 'row',

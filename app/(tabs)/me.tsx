@@ -3,7 +3,11 @@ import { ScrollView, Text } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Screen } from '@/components/Screen';
 import { meStyles as styles } from '@/components/MeSettingsStyles';
-import { MeLearningSettings, type LimitSelector } from '@/components/MeLearningSettings';
+import {
+  buildLimitSelector,
+  MeLearningSettings,
+  type LimitSelector,
+} from '@/components/MeLearningSettings';
 import { MeDataSettings } from '@/components/MeDataSettings';
 import { MeScreenSheets } from '@/components/MeScreenSheets';
 import {
@@ -21,10 +25,7 @@ import { showToast } from '@/store/toastStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import type { Deck } from '@/types';
 import { parseEnabledDecks } from '@/utils/settings';
-import {
-  disableDailyReminder,
-  enableDailyReminder,
-} from '@/notifications/reminder';
+import { disableDailyReminder, enableDailyReminder } from '@/notifications/reminder';
 
 export default function MeScreen() {
   const ready = useSettingsStore((state) => state.ready);
@@ -32,6 +33,7 @@ export default function MeScreen() {
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [newLimit, setNewLimit] = useState(15);
   const [reviewLimit, setReviewLimit] = useState(80);
+  const [reviewCycleDays, setReviewCycleDays] = useState(4);
   const [summary, setSummary] = useState({ cards: 0, decks: 0 });
   const [selector, setSelector] = useState<LimitSelector | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
@@ -53,6 +55,7 @@ export default function MeScreen() {
         library,
         newValue,
         reviewValue,
+        cycleValue,
         enabledValue,
         reminderValue,
         reminderTimeValue,
@@ -63,6 +66,7 @@ export default function MeScreen() {
           getLibrarySummary(),
           getSetting('daily_new_limit'),
           getSetting('daily_review_limit'),
+          getSetting('review_cycle_days'),
           getSetting('enabled_decks'),
           getSetting('reminder_enabled'),
           getSetting('reminder_time'),
@@ -72,6 +76,7 @@ export default function MeScreen() {
       setSummary(library);
       setNewLimit(Number(newValue ?? 15));
       setReviewLimit(Number(reviewValue ?? 80));
+      setReviewCycleDays(Number(cycleValue) === 3 ? 3 : 4);
       setEnabled(parseEnabledDecks(enabledValue));
       setReminderEnabled(reminderValue === 'true');
       setReminderTime(reminderTimeValue ?? '20:30');
@@ -93,8 +98,10 @@ export default function MeScreen() {
       await setSetting(key, String(value));
       if (key === 'daily_new_limit') {
         setNewLimit(value);
-      } else {
+      } else if (key === 'daily_review_limit') {
         setReviewLimit(value);
+      } else {
+        setReviewCycleDays(value === 3 ? 3 : 4);
       }
       setSelector(null);
       showToast(zh.me.saved);
@@ -190,20 +197,15 @@ export default function MeScreen() {
           newLimit={newLimit}
           onDeck={(id, value) => void toggleDeck(id, value)}
           onLimit={(key) =>
-            setSelector({
-              key,
-              title:
-                key === 'daily_new_limit' ? zh.me.dailyNew : zh.me.dailyReview,
-              options:
-                key === 'daily_new_limit'
-                  ? [10, 15, 20, 30, 50]
-                  : [40, 80, 120, 200],
-              value: key === 'daily_new_limit' ? newLimit : reviewLimit,
-            })
+            setSelector(
+              buildLimitSelector(key, { newLimit, reviewLimit, reviewCycleDays }),
+            )
           }
           onReminder={(value) => void toggleReminder(value)}
+          onTagOrder={() => router.push('/tag-order')}
           reminderEnabled={reminderEnabled}
           reminderTime={reminderTime}
+          reviewCycleDays={reviewCycleDays}
           reviewLimit={reviewLimit}
         />
         <MeDataSettings

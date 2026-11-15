@@ -3,10 +3,10 @@ import { isSupportedType } from '@/cards';
 import { initializeDatabase } from './migrate';
 import { getDatabase } from './database';
 import { mapCard, mapDeck, type CardRow, type DeckRow } from './mappers';
-import type { GradeResult } from '@/cards/registry';
 import { todayKey } from '@/utils/date';
-import { schedule, type SM2State } from '@/srs/sm2';
-import { getQueueCounts } from './queueRepository';
+import { getReviewCycleStatus, type ReviewCycleStatus } from '@/srs/reviewCycle';
+import { getDeckLearningProgress } from './progressRepository';
+import { getSetting } from './settingsRepository';
 
 export {
   advanceAllDueByOneDay,
@@ -21,6 +21,7 @@ export {
   getDeckTagAccuracy,
   getStatsOverview,
   getStreak,
+  getUncertainCards,
   getUnsupportedCardCount,
   getWrongCard,
   getWrongCards,
@@ -29,8 +30,17 @@ export {
 export type {
   DeckAccuracy,
   StatsOverview,
+  UncertainCardItem,
   WrongCardItem,
 } from './statsRepository';
+export {
+  getAllDeckLearningProgress,
+  getDeckLearningProgress,
+  getRetentionStates,
+  listStudyDays,
+} from './progressRepository';
+export type { RetentionState } from './progressRepository';
+export type { DeckLearningProgress } from '@/srs/progress';
 export {
   clearAICache,
   clearAICards,
@@ -47,11 +57,21 @@ export {
   type AICardSummary,
 } from './aiRepository';
 export {
+  getActiveDeckId,
   getLibrarySummary,
+  getRecentConsolidateSessions,
   getSetting,
+  recordConsolidateSession,
   resetProgress,
   setSetting,
 } from './settingsRepository';
+export { submitAnswer } from './reviewRepository';
+export { buildSessionQueue } from './sessionQueueRepository';
+export {
+  completeReviewCycle,
+  getReviewCycleStatus,
+} from '@/srs/reviewCycle';
+export type { ReviewCycleStatus } from '@/srs/reviewCycle';
 
 const CARD_SELECT = `
   SELECT c.id, c.deck_id, c.type, c.question, c.code, c.options,
@@ -104,117 +124,46 @@ export async function listCardsByDeck(deckId: string): Promise<Card[]> {
   return rows.map(mapCard).filter((card) => isSupportedType(card.type));
 }
 
-export async function submitAnswer(input: {
-  cardId: string;
+export type TodayDashboard = {
   deckId: string;
-  quality: number;
-  isCorrect: boolean;
-  elapsedMs: number;
-  answerRaw?: string;
-  grade?: GradeResult;
-}): Promise<{
-  nextDueAt: string;
-  intervalDays: number;
-  ease: number;
-  status: string;
-}> {
-  const db = await getDatabase();
-  const now = new Date();
-  let result = schedule(
-    { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 },
-    input.quality,
-    now,
-  );
-  await db.withTransactionAsync(async () => {
-    const current = await db.getFirstAsync<{
-      ease: number;
-      interval_days: number;
-      reps: number;
-      lapses: number;
-    }>(
-      `SELECT ease, interval_days, reps, lapses
-       FROM review_states WHERE card_id = ?`,
-      input.cardId,
-    );
-    const state: SM2State = current
-      ? {
-          ease: current.ease,
-          intervalDays: current.interval_days,
-          reps: current.reps,
-          lapses: current.lapses,
-        }
-      : { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0 };
-    result = schedule(state, input.quality, now);
-    await db.runAsync(
-      `INSERT INTO review_states (
-        card_id, ease, interval_days, reps, lapses, due_at,
-        last_quality, last_reviewed_at, status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(card_id) DO UPDATE SET
-        ease = excluded.ease,
-        interval_days = excluded.interval_days,
-        reps = excluded.reps,
-        lapses = excluded.lapses,
-        due_at = excluded.due_at,
-        last_quality = excluded.last_quality,
-        last_reviewed_at = excluded.last_reviewed_at,
-        status = excluded.status`,
-      input.cardId,
-      result.ease,
-      result.intervalDays,
-      result.reps,
-      result.lapses,
-      result.nextDueAt.toISOString(),
-      input.quality,
-      now.toISOString(),
-      result.status,
-    );
-    await db.runAsync(
-      `INSERT INTO review_logs (
-        card_id, deck_id, quality, is_correct, elapsed_ms,
-        answer_raw, day, answered_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      input.cardId,
-      input.deckId,
-      input.quality,
-      input.isCorrect ? 1 : 0,
-      input.elapsedMs,
-      input.answerRaw ?? null,
-      todayKey(now),
-      now.toISOString(),
-    );
-  });
-  return {
-    nextDueAt: result.nextDueAt.toISOString(),
-    intervalDays: result.intervalDays,
-    ease: result.ease,
-    status: result.status,
-  };
-}
-
-export async function getTodayStats(): Promise<{
-  done: number;
-  correct: number;
-  goal: number;
-  due: number;
+  doneToday: number;
+  targetToday: number;
+  learned: number;
+  mastered: number;
   newCards: number;
-  cleared: boolean;
-}> {
+  due: number;
+  total: number;
+  reviewPrompt: ReviewCycleStatus;
+};
+
+export async function getTodayStats(deckId: string): Promise<TodayDashboard> {
   const db = await getDatabase();
-  const row = await db.getFirstAsync<{ done: number; correct: number }>(
-    `SELECT COUNT(DISTINCT card_id) AS done,
-            SUM(is_correct) AS correct
-     FROM review_logs WHERE day = ?`,
+  const [progress, reviewPrompt] = await Promise.all([
+    getDeckLearningProgress(deckId),
+    getReviewCycleStatus(),
+  ]);
+  const doneRow = await db.getFirstAsync<{ done: number }>(
+    `SELECT COUNT(DISTINCT l.card_id) AS done
+     FROM review_logs l
+     JOIN cards c ON c.id = l.card_id
+     WHERE l.day = ? AND c.deck_id = ?`,
     todayKey(),
+    deckId,
   );
-  const counts = await getQueueCounts();
-  const done = row?.done ?? 0;
+  const newLimit = Number((await getSetting('daily_new_limit')) ?? 15);
+  const reviewLimit = Number((await getSetting('daily_review_limit')) ?? 80);
+  const doneToday = doneRow?.done ?? 0;
+  const remaining =
+    Math.min(progress.due, reviewLimit) + Math.min(progress.newCards, newLimit);
   return {
-    done,
-    correct: row?.correct ?? 0,
-    goal: done + counts.total,
-    due: counts.due,
-    newCards: counts.newCards,
-    cleared: counts.total === 0,
+    deckId,
+    doneToday,
+    targetToday: doneToday + remaining,
+    learned: progress.learned,
+    mastered: progress.mastered,
+    newCards: progress.newCards,
+    due: progress.due,
+    total: progress.total,
+    reviewPrompt,
   };
 }

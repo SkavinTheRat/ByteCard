@@ -49,8 +49,13 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
   const draft = useSessionStore((state) => state.draft);
   const result = useSessionStore((state) => state.result);
   const doneCount = useSessionStore((state) => state.doneCount);
+  const selfRating = useSessionStore((state) => state.selfRating);
+  const selfRatingPending = useSessionStore(
+    (state) => state.selfRatingPending,
+  );
   const setDraft = useSessionStore((state) => state.setDraft);
   const submit = useSessionStore((state) => state.submit);
+  const setSelfRating = useSessionStore((state) => state.setSelfRating);
   const next = useSessionStore((state) => state.next);
   const endSession = useSessionStore((state) => state.end);
   const [closeOpen, setCloseOpen] = useState(false);
@@ -93,7 +98,7 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
   }, [cardOpacity, cardX, cardY, endSession, index, next, onFinish, queue.length]);
 
   function moveNext() {
-    if (animating || phase !== 'revealed') {
+    if (animating || phase !== 'revealed' || selfRatingPending) {
       return;
     }
     setAnimating(true);
@@ -214,7 +219,10 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
               card={currentCard}
               elapsedMs={elapsedMs}
               explain={currentCard.explain}
+              onSelfRating={(rating) => void setSelfRating(rating)}
               result={result}
+              selfRating={selfRating}
+              selfRatingPending={selfRatingPending}
               tags={currentCard.tags}
               userAnswer={formatUserAnswer(displayCard, draft)}
             />
@@ -228,9 +236,13 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
             ]}
           >
             <PrimaryButton
+              disabled={selfRatingPending}
               label={isLast ? zh.study.finish : zh.study.next}
               onPress={moveNext}
             />
+            {selfRatingPending ? (
+              <Text style={styles.ratingHint}>{zh.selfRating.pickFirst}</Text>
+            ) : null}
           </View>
         ) : null}
       </KeyboardAvoidingView>

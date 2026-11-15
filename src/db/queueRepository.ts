@@ -114,40 +114,47 @@ export async function getQueueCounts(): Promise<{
   };
 }
 
-export async function getNextDueSummary(): Promise<{
+export async function getNextDueSummary(deckId?: string): Promise<{
   tomorrow: number;
   threeDays: number;
   sevenDays: number;
+  fourteenDays: number;
 }> {
   const settings = await readQueueSettings();
   if (settings.enabledDecks.length === 0) {
-    return { tomorrow: 0, threeDays: 0, sevenDays: 0 };
+    return { tomorrow: 0, threeDays: 0, sevenDays: 0, fourteenDays: 0 };
   }
   const db = await getDatabase();
   const now = new Date();
-  const days = [1, 3, 7].map(
+  const days = [1, 3, 7, 14].map(
     (day) => new Date(now.getTime() + day * 86_400_000).toISOString(),
   );
+  const deckScope = deckId ? 'AND c.deck_id = ?' : '';
   const row = await db.getFirstAsync<{
     tomorrow: number;
     three_days: number;
     seven_days: number;
+    fourteen_days: number;
   }>(
     `SELECT SUM(CASE WHEN s.due_at <= ? THEN 1 ELSE 0 END) AS tomorrow,
             SUM(CASE WHEN s.due_at <= ? THEN 1 ELSE 0 END) AS three_days,
-            SUM(CASE WHEN s.due_at <= ? THEN 1 ELSE 0 END) AS seven_days
+            SUM(CASE WHEN s.due_at <= ? THEN 1 ELSE 0 END) AS seven_days,
+            SUM(CASE WHEN s.due_at <= ? THEN 1 ELSE 0 END) AS fourteen_days
      FROM review_states s
      JOIN cards c ON c.id = s.card_id
      JOIN decks d ON d.id = c.deck_id
      WHERE s.status != 'new' AND d.enabled = 1
-       AND ${enabledClause(settings.enabledDecks.length)}`,
+       AND ${enabledClause(settings.enabledDecks.length)}
+       ${deckScope}`,
     ...days,
     ...settings.enabledDecks,
+    ...(deckId ? [deckId] : []),
   );
   return {
     tomorrow: row?.tomorrow ?? 0,
     threeDays: row?.three_days ?? 0,
     sevenDays: row?.seven_days ?? 0,
+    fourteenDays: row?.fourteen_days ?? 0,
   };
 }
 

@@ -94,6 +94,7 @@ export default function RootLayout() {
             />
             <Stack.Screen name="ai-cards" />
             <Stack.Screen name="deck-update" />
+            <Stack.Screen name="tag-order" />
           </Stack>
           <ToastHost />
         </ErrorBoundary>

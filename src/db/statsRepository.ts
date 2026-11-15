@@ -1,5 +1,6 @@
 import type { Card, DailyStat } from '@/types';
 import { isSupportedType } from '@/cards';
+import type { SelfRating } from '@/srs/selfAssessment';
 import type { CardRow } from './mappers';
 import { mapCard } from './mappers';
 import { getDatabase } from './database';
@@ -155,6 +156,10 @@ function mapWrong(row: WrongRow): WrongCardItem {
   };
 }
 
+// 错题本只认真实答错（is_correct = 0）；lapses 保留 SM-2 语义，不进错题本判据。
+const HAS_WRONG_LOG =
+  'EXISTS (SELECT 1 FROM review_logs w WHERE w.card_id = c.id AND w.is_correct = 0)';
+
 export async function getWrongCards(limit: number): Promise<WrongCardItem[]> {
   const db = await getDatabase();
   const rows = await db.getAllAsync<WrongRow>(
@@ -164,7 +169,7 @@ export async function getWrongCards(limit: number): Promise<WrongCardItem[]> {
      JOIN cards c ON c.id = s.card_id
      JOIN decks d ON d.id = c.deck_id
      LEFT JOIN review_logs l ON l.card_id = c.id
-     WHERE s.lapses > 0 AND d.enabled = 1
+     WHERE ${HAS_WRONG_LOG} AND d.enabled = 1
      GROUP BY c.id
      ORDER BY last_wrong_at DESC
      LIMIT ?`,
@@ -181,11 +186,50 @@ export async function getWrongCard(id: string): Promise<WrongCardItem | null> {
      FROM review_states s
      JOIN cards c ON c.id = s.card_id
      LEFT JOIN review_logs l ON l.card_id = c.id
-     WHERE s.card_id = ? AND s.lapses > 0
+     WHERE s.card_id = ? AND ${HAS_WRONG_LOG}
      GROUP BY c.id`,
     id,
   );
   return row ? mapWrong(row) : null;
+}
+
+export type UncertainCardItem = {
+  card: Card;
+  selfRating: SelfRating;
+  lastReviewedAt: string;
+};
+
+type UncertainRow = CardRow & {
+  self_rating: SelfRating;
+  last_reviewed_at: string;
+};
+
+function mapUncertain(row: UncertainRow): UncertainCardItem {
+  return {
+    card: mapCard(row),
+    selfRating: row.self_rating,
+    lastReviewedAt: row.last_reviewed_at,
+  };
+}
+
+export async function getUncertainCards(
+  deckId?: string,
+): Promise<UncertainCardItem[]> {
+  const db = await getDatabase();
+  const rows = await db.getAllAsync<UncertainRow>(
+    `SELECT ${CARD_COLUMNS}, l.self_rating, l.answered_at AS last_reviewed_at
+     FROM cards c
+     JOIN decks d ON d.id = c.deck_id
+     JOIN review_logs l ON l.card_id = c.id
+     WHERE l.id = (SELECT MAX(id) FROM review_logs WHERE card_id = c.id)
+       AND l.self_rating IN ('fuzzy', 'unknown')
+       AND l.is_correct = 1
+       AND d.enabled = 1
+       ${deckId ? 'AND c.deck_id = ?' : ''}
+     ORDER BY l.answered_at DESC`,
+    ...(deckId ? [deckId] : []),
+  );
+  return rows.map(mapUncertain).filter((item) => isSupportedType(item.card.type));
 }
 
 export async function requeueWrongCard(cardId: string): Promise<void> {

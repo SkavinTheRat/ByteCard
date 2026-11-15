@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const CREATE_DECKS = `
 CREATE TABLE IF NOT EXISTS decks (
@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS review_states (
   due_at           TEXT NOT NULL,
   last_quality     INTEGER,
   last_reviewed_at TEXT,
-  status           TEXT NOT NULL DEFAULT 'new'
+  status           TEXT NOT NULL DEFAULT 'new',
+  high_quality_streak INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_states_due ON review_states(due_at);`;
 
@@ -55,7 +56,8 @@ CREATE TABLE IF NOT EXISTS review_logs (
   elapsed_ms   INTEGER NOT NULL DEFAULT 0,
   answer_raw   TEXT,
   day          TEXT NOT NULL,
-  answered_at  TEXT NOT NULL
+  answered_at  TEXT NOT NULL,
+  self_rating  TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_logs_day ON review_logs(day);
 CREATE INDEX IF NOT EXISTS idx_logs_card ON review_logs(card_id);`;
@@ -87,5 +89,11 @@ export const DEFAULT_SETTINGS: ReadonlyArray<readonly [string, string]> = [
   ['deck_remote_url', ''],
   ['deck_checked_at', ''],
   ['ai_gen_limit', '10'],
+  ['active_deck_id', ''],
+  ['home_mode', 'learning'],
+  ['review_cycle_days', '4'],
+  ['review_cycle_anchor_day', ''],
+  ['learning_tag_order', '{}'],
+  ['recent_consolidate_ids', '[]'],
   ['onboarded', 'false'],
 ];

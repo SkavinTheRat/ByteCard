@@ -1,3 +1,5 @@
+import type { SelfRating } from './srs/selfAssessment';
+
 export type Deck = {
   id: string;
   name: string;
@@ -60,6 +62,7 @@ export type ReviewState = {
   lastQuality: number | null;
   lastReviewedAt: string | null;
   status: 'new' | 'learning' | 'review' | 'lapsed';
+  highQualityStreak: number;
 };
 
 export type ReviewLog = {
@@ -72,6 +75,7 @@ export type ReviewLog = {
   answerRaw: string | null;
   day: string;
   answeredAt: string;
+  selfRating: SelfRating | null;
 };
 
 export type DailyStat = {

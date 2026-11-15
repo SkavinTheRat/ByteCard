@@ -8,7 +8,9 @@ import type { GradeResult } from '@/cards';
 import type { Card } from '@/types';
 import { useAIExplanation } from '@/hooks/useAIExplanation';
 import { zh } from '@/i18n/zh';
+import type { SelfRating } from '@/srs/selfAssessment';
 import { colors, radius, space, stroke, type } from '@/theme';
+import { SelfRatingRow } from './SelfRatingRow';
 
 type AnswerPanelProps = {
   result: GradeResult;
@@ -17,6 +19,9 @@ type AnswerPanelProps = {
   elapsedMs: number;
   card: Card;
   userAnswer: string;
+  selfRating: SelfRating | null;
+  selfRatingPending: boolean;
+  onSelfRating: (rating: SelfRating) => void;
 };
 
 export function AnswerPanel({
@@ -26,6 +31,9 @@ export function AnswerPanel({
   elapsedMs,
   card,
   userAnswer,
+  selfRating,
+  selfRatingPending,
+  onSelfRating,
 }: AnswerPanelProps) {
   const ai = useAIExplanation(card, userAnswer);
   const near = result.matchedBy === 'near';
@@ -67,6 +75,13 @@ export function AnswerPanel({
           {zh.study.correctAnswer}
           {result.correctText}
         </Text>
+      ) : null}
+      {result.isCorrect ? (
+        <SelfRatingRow
+          disabled={!selfRatingPending}
+          onSelect={onSelfRating}
+          selected={selfRating}
+        />
       ) : null}
       <Text style={styles.explain}>{explain}</Text>
       <View style={styles.tagsRow}>

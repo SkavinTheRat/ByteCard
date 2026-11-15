@@ -6,7 +6,10 @@ import { zh } from '@/i18n/zh';
 import { colors } from '@/theme';
 import type { Deck } from '@/types';
 
-export type LimitKey = 'daily_new_limit' | 'daily_review_limit';
+export type LimitKey =
+  | 'daily_new_limit'
+  | 'daily_review_limit'
+  | 'review_cycle_days';
 export type LimitSelector = {
   key: LimitKey;
   title: string;
@@ -14,16 +17,39 @@ export type LimitSelector = {
   value: number;
 };
 
+export function buildLimitSelector(
+  key: LimitKey,
+  values: { newLimit: number; reviewLimit: number; reviewCycleDays: number },
+): LimitSelector {
+  if (key === 'review_cycle_days') {
+    return {
+      key,
+      title: zh.me.reviewCycle,
+      options: [3, 4],
+      value: values.reviewCycleDays,
+    };
+  }
+  return {
+    key,
+    title: key === 'daily_new_limit' ? zh.me.dailyNew : zh.me.dailyReview,
+    options:
+      key === 'daily_new_limit' ? [10, 15, 20, 30, 50] : [40, 80, 120, 200],
+    value: key === 'daily_new_limit' ? values.newLimit : values.reviewLimit,
+  };
+}
+
 type Props = {
   decks: Deck[];
   enabled: Set<string>;
   newLimit: number;
   reviewLimit: number;
+  reviewCycleDays: number;
   reminderEnabled: boolean;
   reminderTime: string;
   onLimit: (key: LimitKey) => void;
   onDeck: (id: string, value: boolean) => void;
   onReminder: (value: boolean) => void;
+  onTagOrder: () => void;
 };
 
 export function MeLearningSettings({
@@ -31,11 +57,13 @@ export function MeLearningSettings({
   enabled,
   newLimit,
   reviewLimit,
+  reviewCycleDays,
   reminderEnabled,
   reminderTime,
   onLimit,
   onDeck,
   onReminder,
+  onTagOrder,
 }: Props) {
   const [guideOpen, setGuideOpen] = useState(false);
   return (
@@ -52,6 +80,12 @@ export function MeLearningSettings({
           value={String(reviewLimit)}
           onPress={() => onLimit('daily_review_limit')}
         />
+        <SettingsRow
+          label={zh.me.reviewCycle}
+          value={zh.me.reviewCycleDays(reviewCycleDays)}
+          onPress={() => onLimit('review_cycle_days')}
+        />
+        <SettingsRow label={zh.me.tagOrder} onPress={onTagOrder} />
         <SettingsRow label={zh.me.decks} last={decks.length === 0} />
         {decks.map((deck, index) => (
           <SettingsRow

@@ -11,3 +11,25 @@ export function parseEnabledDecks(value: string | null): Set<string> {
   }
   return new Set(['ds', 'co', 'os', 'cn', 'ai', 'agent']);
 }
+
+export function parseLearningTagOrder(
+  value: string | null,
+): Record<string, string[]> {
+  try {
+    const parsed: unknown = JSON.parse(value ?? '{}');
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      return {};
+    }
+    const result: Record<string, string[]> = {};
+    for (const [key, entry] of Object.entries(parsed)) {
+      if (Array.isArray(entry)) {
+        result[key] = entry.filter(
+          (item): item is string => typeof item === 'string',
+        );
+      }
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}

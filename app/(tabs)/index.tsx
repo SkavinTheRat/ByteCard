@@ -1,26 +1,57 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { DeckSelector } from '@/components/DeckSelector';
+import { EndSessionSheet } from '@/components/EndSessionSheet';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { ModeSegmentedControl } from '@/components/ModeSegmentedControl';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { ProgressRing } from '@/components/ProgressRing';
+import { ReviewCycleBanner } from '@/components/ReviewCycleBanner';
 import { Screen } from '@/components/Screen';
-import { getLibrarySummary, getTodayStats } from '@/db/repository';
+import { TodayAssetPanel } from '@/components/TodayAssetPanel';
+import {
+  getActiveDeckId,
+  getLibrarySummary,
+  getSetting,
+  getTodayStats,
+  listDecks,
+  setSetting,
+  type TodayDashboard,
+} from '@/db/repository';
 import { zh } from '@/i18n/zh';
 import { useSettingsStore } from '@/store/settingsStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import {
+  useSessionStore,
+  type SessionMode,
+} from '@/store/sessionStore';
+import { colors } from '@/theme';
+import { homeStyles as styles } from '@/components/HomeStyles';
 import { formatChineseDate } from '@/utils/date';
 import { useRemoteDeckUpdate } from '@/hooks/useRemoteDeckUpdate';
-import { Ionicons } from '@expo/vector-icons';
+import type { Deck } from '@/types';
 
 type Dashboard = {
   cards: number;
   decks: number;
-  done: number;
-  goal: number;
-  due: number;
-  newCards: number;
-  cleared: boolean;
+  stats: TodayDashboard;
+};
+
+const EMPTY_STATS: TodayDashboard = {
+  deckId: '',
+  doneToday: 0,
+  targetToday: 0,
+  learned: 0,
+  mastered: 0,
+  newCards: 0,
+  due: 0,
+  total: 0,
+  reviewPrompt: {
+    cycleDays: 4,
+    completedStudyDays: 0,
+    shouldPrompt: false,
+    isDueToday: false,
+  },
 };
 
 export default function TodayScreen() {
@@ -29,7 +60,12 @@ export default function TodayScreen() {
   const initialize = useSettingsStore((state) => state.initialize);
   const remote = useRemoteDeckUpdate(ready);
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const [decks, setDecks] = useState<Deck[]>([]);
+  const [mode, setMode] = useState<SessionMode>('learning');
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [deckSwitch, setDeckSwitch] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const sessionDoneCount = useSessionStore((state) => state.doneCount);
 
   const load = useCallback(async () => {
     if (!ready) {
@@ -37,19 +73,16 @@ export default function TodayScreen() {
     }
     setLoadError(false);
     try {
-      const [summary, stats] = await Promise.all([
+      const [summary, deckId, deckRows, homeMode] = await Promise.all([
         getLibrarySummary(),
-        getTodayStats(),
+        getActiveDeckId(),
+        listDecks(),
+        getSetting('home_mode'),
       ]);
-      setDashboard({
-        cards: summary.cards,
-        decks: summary.decks,
-        done: stats.done,
-        goal: stats.goal,
-        due: stats.due,
-        newCards: stats.newCards,
-        cleared: stats.cleared,
-      });
+      const stats = deckId ? await getTodayStats(deckId) : EMPTY_STATS;
+      setDashboard({ cards: summary.cards, decks: summary.decks, stats });
+      setDecks(deckRows);
+      setMode(homeMode === 'consolidate' ? 'consolidate' : 'learning');
     } catch (error: unknown) {
       console.warn('首页数据读取失败', error);
       setLoadError(true);
@@ -73,6 +106,50 @@ export default function TodayScreen() {
     void initialize();
   }
 
+  function handleModeChange(next: SessionMode) {
+    setMode(next);
+    void setSetting('home_mode', next).catch((error: unknown) => {
+      console.warn('模式保存失败', error);
+    });
+  }
+
+  async function applyDeck(deckId: string) {
+    try {
+      await setSetting('active_deck_id', deckId);
+      await load();
+    } catch (error: unknown) {
+      console.warn('学科切换失败', error);
+      setLoadError(true);
+    }
+  }
+
+  function handleDeckSelect(deckId: string) {
+    if (deckId === dashboard?.stats.deckId) {
+      return;
+    }
+    if (useSessionStore.getState().active) {
+      setDeckSwitch(deckId);
+      return;
+    }
+    void applyDeck(deckId);
+  }
+
+  function startReviewCycle() {
+    void setSetting('home_mode', 'consolidate')
+      .then(() => {
+        router.push({ pathname: '/study', params: { source: 'review-cycle' } });
+      })
+      .catch((error: unknown) => {
+        console.warn('模式保存失败', error);
+      });
+  }
+
+  const stats = dashboard?.stats ?? null;
+  const cleared = stats !== null && stats.targetToday <= stats.doneToday;
+  const consolidateBlocked = mode === 'consolidate' && stats?.learned === 0;
+  const showReviewBanner =
+    (stats?.reviewPrompt.shouldPrompt ?? false) && !bannerDismissed;
+
   return (
     <Screen>
       {remote.result?.status === 'updated' ? (
@@ -91,15 +168,31 @@ export default function TodayScreen() {
           </Pressable>
         </View>
       ) : null}
+      <View style={styles.headerTop}>
+        <ModeSegmentedControl mode={mode} onChange={handleModeChange} />
+        <DeckSelector
+          activeDeckId={stats?.deckId ?? ''}
+          decks={decks}
+          onSelect={handleDeckSelect}
+        />
+      </View>
       <View style={styles.header}>
-        <View>
+        <View style={styles.brandWrap}>
           <Text style={styles.eyebrow}>{zh.today.eyebrow}</Text>
           <Text style={styles.brand}>{zh.today.title}</Text>
         </View>
         <Text style={styles.date}>{formatChineseDate()}</Text>
       </View>
+      {showReviewBanner ? (
+        <View style={styles.bannerWrap}>
+          <ReviewCycleBanner
+            onLater={() => setBannerDismissed(true)}
+            onStart={startReviewCycle}
+          />
+        </View>
+      ) : null}
 
-      {!dashboard ? (
+      {!dashboard || !stats ? (
         loadError || initializationError ? (
           <Pressable
             accessibilityRole="button"
@@ -114,62 +207,37 @@ export default function TodayScreen() {
         )
       ) : (
         <>
-          <View style={styles.center}>
-            <ProgressRing done={dashboard.done} target={dashboard.goal} />
-            <Text style={styles.subtitle}>
-              {dashboard.cleared ? zh.today.cleared : zh.today.subtitle}
-            </Text>
-            <Text style={styles.queueStatus}>
-              {zh.today.queueStatus(dashboard.due, dashboard.newCards)}
-            </Text>
-          </View>
+          <TodayAssetPanel cleared={cleared} stats={stats} />
           <View style={styles.footer}>
             <PrimaryButton
-              label={dashboard.done > 0 ? zh.today.resume : zh.today.start}
-              disabled={dashboard.cards === 0 || dashboard.cleared}
+              label={stats.doneToday > 0 ? zh.today.resume : zh.today.start}
+              disabled={dashboard.cards === 0 || cleared || consolidateBlocked}
               onPress={() => router.push('/study')}
             />
+            {consolidateBlocked ? (
+              <Text style={styles.consolidateHint}>
+                {zh.today.consolidateEmpty}
+              </Text>
+            ) : null}
             <Text style={styles.library}>
               {zh.today.library(dashboard.cards, dashboard.decks)}
             </Text>
           </View>
         </>
       )}
+      <EndSessionSheet
+        doneCount={sessionDoneCount}
+        visible={deckSwitch !== null}
+        onEnd={() => {
+          const deckId = deckSwitch;
+          setDeckSwitch(null);
+          useSessionStore.getState().end();
+          if (deckId) {
+            void applyDeck(deckId);
+          }
+        }}
+        onKeepLearning={() => setDeckSwitch(null)}
+      />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    paddingTop: space.xl,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  eyebrow: { ...type.micro, color: colors.textMute },
-  brand: {
-    ...type.display,
-    color: colors.text,
-    letterSpacing: 2,
-    marginTop: space.xs,
-  },
-  date: { ...type.caption, color: colors.textDim, paddingTop: space.sm },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md },
-  subtitle: { ...type.small, color: colors.textDim },
-  queueStatus: { ...type.micro, color: colors.textDim },
-  footer: { gap: space.md, paddingBottom: space.xl },
-  library: { ...type.micro, color: colors.textMute, textAlign: 'center' },
-  centered: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  error: { ...type.body, color: colors.danger, textAlign: 'center' },
-  updateBanner: {
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: space.md,
-    borderWidth: stroke.hair,
-    borderColor: colors.primaryDim,
-    borderRadius: radius.sm,
-  },
-  updateCopy: { flex: 1 },
-  updateText: { ...type.caption, color: colors.primary },
-});

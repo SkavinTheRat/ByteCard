@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS review_states (
   due_at           TEXT NOT NULL,               -- ISO；首次进入队列即设为 now
   last_quality     INTEGER,
   last_reviewed_at TEXT,
-  status           TEXT NOT NULL DEFAULT 'new'  -- new | learning | review | lapsed
+  status           TEXT NOT NULL DEFAULT 'new', -- new | learning | review | lapsed
+  high_quality_streak INTEGER NOT NULL DEFAULT 0 -- 连续 quality>=4 的次数（v4 新增）
 );
 CREATE INDEX IF NOT EXISTS idx_states_due ON review_states(due_at);
 
@@ -74,7 +75,8 @@ CREATE TABLE IF NOT EXISTS review_logs (
   elapsed_ms   INTEGER NOT NULL DEFAULT 0,
   answer_raw   TEXT,                    -- 用户原始作答，便于错题回看
   day          TEXT NOT NULL,           -- 'YYYY-MM-DD'
-  answered_at  TEXT NOT NULL            -- ISO
+  answered_at  TEXT NOT NULL,           -- ISO
+  self_rating  TEXT                     -- 答对后的自评 know|fuzzy|unknown（v4 新增；答错为 NULL）
 );
 CREATE INDEX IF NOT EXISTS idx_logs_day ON review_logs(day);
 CREATE INDEX IF NOT EXISTS idx_logs_card ON review_logs(card_id);

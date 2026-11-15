@@ -23,13 +23,14 @@ async function setUserVersion(version: number): Promise<void> {
   await db.execAsync(`PRAGMA user_version = ${version};`);
 }
 
-async function cardColumns(): Promise<Set<string>> {
+async function tableColumns(table: string): Promise<Set<string>> {
   const db = await getDatabase();
-  const rows = await db.getAllAsync<ColumnInfo>('PRAGMA table_info(cards)');
+  const rows = await db.getAllAsync<ColumnInfo>(`PRAGMA table_info(${table})`);
   return new Set(rows.map((row) => row.name));
 }
 
 async function addColumnIfMissing(
+  table: string,
   columns: Set<string>,
   name: string,
   ddl: string,
@@ -38,8 +39,30 @@ async function addColumnIfMissing(
     return;
   }
   const db = await getDatabase();
-  await db.execAsync(`ALTER TABLE cards ADD COLUMN ${ddl};`);
+  await db.execAsync(`ALTER TABLE ${table} ADD COLUMN ${ddl};`);
   columns.add(name);
+}
+
+async function progressRowCounts(): Promise<{
+  cards: number;
+  states: number;
+  logs: number;
+}> {
+  const db = await getDatabase();
+  const row = await db.getFirstAsync<{
+    cards: number;
+    states: number;
+    logs: number;
+  }>(
+    `SELECT (SELECT COUNT(*) FROM cards) AS cards,
+            (SELECT COUNT(*) FROM review_states) AS states,
+            (SELECT COUNT(*) FROM review_logs) AS logs`,
+  );
+  return {
+    cards: row?.cards ?? 0,
+    states: row?.states ?? 0,
+    logs: row?.logs ?? 0,
+  };
 }
 
 async function migrateV1(): Promise<void> {
@@ -52,14 +75,15 @@ async function migrateV1(): Promise<void> {
 
 async function migrateV2(): Promise<void> {
   const db = await getDatabase();
-  const columns = await cardColumns();
+  const columns = await tableColumns('cards');
   await db.withTransactionAsync(async () => {
     await addColumnIfMissing(
+      'cards',
       columns,
       'source',
       "source TEXT NOT NULL DEFAULT 'seed'",
     );
-    await addColumnIfMissing(columns, 'verified_at', 'verified_at TEXT');
+    await addColumnIfMissing('cards', columns, 'verified_at', 'verified_at TEXT');
     await db.execAsync('PRAGMA user_version = 2;');
   });
 }
@@ -128,21 +152,52 @@ async function migrateV3(): Promise<void> {
   const schema = await db.getFirstAsync<{ sql: string | null }>(
     "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'cards'",
   );
-  const columns = await cardColumns();
+  const columns = await tableColumns('cards');
   const hasTypeCheck = /CHECK\s*\(\s*type\s+IN/i.test(schema?.sql ?? '');
   if (hasTypeCheck) {
     await rebuildCardsTable();
     return;
   }
   await db.withTransactionAsync(async () => {
-    await addColumnIfMissing(columns, 'payload', "payload TEXT NOT NULL DEFAULT '{}'");
+    await addColumnIfMissing('cards', columns, 'payload', "payload TEXT NOT NULL DEFAULT '{}'");
     await addColumnIfMissing(
+      'cards',
       columns,
       'source',
       "source TEXT NOT NULL DEFAULT 'seed'",
     );
-    await addColumnIfMissing(columns, 'verified_at', 'verified_at TEXT');
+    await addColumnIfMissing('cards', columns, 'verified_at', 'verified_at TEXT');
     await db.execAsync('PRAGMA user_version = 3;');
+  });
+}
+
+async function migrateV4(): Promise<void> {
+  const db = await getDatabase();
+  const stateColumns = await tableColumns('review_states');
+  const logColumns = await tableColumns('review_logs');
+  const before = await progressRowCounts();
+  await db.withTransactionAsync(async () => {
+    await addColumnIfMissing(
+      'review_states',
+      stateColumns,
+      'high_quality_streak',
+      'high_quality_streak INTEGER NOT NULL DEFAULT 0',
+    );
+    await addColumnIfMissing(
+      'review_logs',
+      logColumns,
+      'self_rating',
+      'self_rating TEXT',
+    );
+    const after = await progressRowCounts();
+    if (
+      before.cards !== after.cards ||
+      before.states !== after.states ||
+      before.logs !== after.logs
+    ) {
+      throw new Error('v4 迁移后数据量发生变化');
+    }
+    await db.execAsync('PRAGMA user_version = 4;');
   });
 }
 
@@ -162,6 +217,10 @@ async function runMigration(): Promise<void> {
   }
   if (version < 3) {
     await migrateV3();
+    version = await getUserVersion();
+  }
+  if (version < 4) {
+    await migrateV4();
     version = await getUserVersion();
   }
   if (version > SCHEMA_VERSION) {
