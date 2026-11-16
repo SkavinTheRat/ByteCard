@@ -24,13 +24,14 @@ import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import type { Deck } from '@/types';
-import { parseEnabledDecks } from '@/utils/settings';
+import { parseEnabledDecks, parseLearnedDecks } from '@/utils/settings';
 import { disableDailyReminder, enableDailyReminder } from '@/notifications/reminder';
 
 export default function MeScreen() {
   const ready = useSettingsStore((state) => state.ready);
   const [decks, setDecks] = useState<Deck[]>([]);
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
+  const [learned, setLearned] = useState<Set<string>>(new Set());
   const [newLimit, setNewLimit] = useState(15);
   const [reviewLimit, setReviewLimit] = useState(80);
   const [reviewCycleDays, setReviewCycleDays] = useState(4);
@@ -57,6 +58,7 @@ export default function MeScreen() {
         reviewValue,
         cycleValue,
         enabledValue,
+        learnedValue,
         reminderValue,
         reminderTimeValue,
         generation,
@@ -68,6 +70,7 @@ export default function MeScreen() {
           getSetting('daily_review_limit'),
           getSetting('review_cycle_days'),
           getSetting('enabled_decks'),
+          getSetting('learned_decks'),
           getSetting('reminder_enabled'),
           getSetting('reminder_time'),
           getAIGenerationUsage(),
@@ -78,6 +81,7 @@ export default function MeScreen() {
       setReviewLimit(Number(reviewValue ?? 80));
       setReviewCycleDays(Number(cycleValue) === 3 ? 3 : 4);
       setEnabled(parseEnabledDecks(enabledValue));
+      setLearned(parseLearnedDecks(learnedValue));
       setReminderEnabled(reminderValue === 'true');
       setReminderTime(reminderTimeValue ?? '20:30');
       setAIGeneration(`${generation.used}/${generation.limit}`);
@@ -125,6 +129,24 @@ export default function MeScreen() {
     } catch (error: unknown) {
       console.warn('学科设置保存失败', error);
       setEnabled(previous);
+      showToast(zh.me.loadError);
+    }
+  }
+
+  async function toggleLearned(id: string, value: boolean) {
+    const previous = learned;
+    const next = new Set(learned);
+    if (value) {
+      next.add(id);
+    } else {
+      next.delete(id);
+    }
+    setLearned(next);
+    try {
+      await setSetting('learned_decks', JSON.stringify([...next]));
+    } catch (error: unknown) {
+      console.warn('学会标记保存失败', error);
+      setLearned(previous);
       showToast(zh.me.loadError);
     }
   }
@@ -194,8 +216,10 @@ export default function MeScreen() {
         <MeLearningSettings
           decks={decks}
           enabled={enabled}
+          learned={learned}
           newLimit={newLimit}
           onDeck={(id, value) => void toggleDeck(id, value)}
+          onToggleLearned={(id, value) => void toggleLearned(id, value)}
           onLimit={(key) =>
             setSelector(
               buildLimitSelector(key, { newLimit, reviewLimit, reviewCycleDays }),

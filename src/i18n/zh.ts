@@ -63,7 +63,7 @@ export const zh = {
     clearAICache: '清除 AI 讲解缓存', cacheCleared: 'AI 缓存已清除', deckUpdate: '题库更新',
     fontScale: '字体缩放', appCloneNote: '应用分身里的数据与主应用独立。',
     reviewCycle: '复习周期', reviewCycleDays: (days: number) => `${days} 天`,
-    tagOrder: '标签学习顺序',
+    tagOrder: '标签学习顺序', learnedToggle: '标记为已学会', decksEmpty: '暂无学习内容',
   },
   deckUpdate: {
     title: '题库更新',

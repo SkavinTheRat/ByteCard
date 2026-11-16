@@ -8,6 +8,10 @@ import dsCards from '../../assets/data/cards/ds.json';
 import llmAdvancedCards from '../../assets/data/cards/llm-advanced.json';
 import llmBasicCards from '../../assets/data/cards/llm-basic.json';
 import osCards from '../../assets/data/cards/os.json';
+import pyAdvancedCards from '../../assets/data/cards/py-advanced.json';
+import pyBasicCards from '../../assets/data/cards/py-basic.json';
+import pyBuiltinsCards from '../../assets/data/cards/py-builtins.json';
+import pyInternalsCards from '../../assets/data/cards/py-internals.json';
 import decksData from '../../assets/data/decks.json';
 import type { Card, Deck, DeckBundle } from '@/types';
 import { validateDecks } from './validateDecks';
@@ -35,6 +39,10 @@ export function loadBundledDeck(): DeckBundle {
     'llm-advanced': llmAdvancedCards,
     'agent-basic': agentBasicCards,
     'agent-advanced': agentAdvancedCards,
+    'py-basic': pyBasicCards,
+    'py-advanced': pyAdvancedCards,
+    'py-builtins': pyBuiltinsCards,
+    'py-internals': pyInternalsCards,
   };
   const cards = metadata.decks.flatMap(
     (deck) => (groups[deck.id]?.cards ?? []) as Card[],

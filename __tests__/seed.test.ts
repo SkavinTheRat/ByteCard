@@ -11,6 +11,10 @@ import dsCards from '../assets/data/cards/ds.json';
 import llmAdvancedCards from '../assets/data/cards/llm-advanced.json';
 import llmBasicCards from '../assets/data/cards/llm-basic.json';
 import osCards from '../assets/data/cards/os.json';
+import pyAdvancedCards from '../assets/data/cards/py-advanced.json';
+import pyBasicCards from '../assets/data/cards/py-basic.json';
+import pyBuiltinsCards from '../assets/data/cards/py-builtins.json';
+import pyInternalsCards from '../assets/data/cards/py-internals.json';
 import { loadBundledDeck } from '@/db/seed';
 import { validateDecks } from '@/db/validateDecks';
 
@@ -34,6 +38,10 @@ function bundledInput(): MutableBundle {
       ...llmAdvancedCards.cards,
       ...agentBasicCards.cards,
       ...agentAdvancedCards.cards,
+      ...pyBasicCards.cards,
+      ...pyAdvancedCards.cards,
+      ...pyBuiltinsCards.cards,
+      ...pyInternalsCards.cards,
     ].map((card) => JSON.parse(JSON.stringify(card)) as Record<string, unknown>),
   } as unknown as MutableBundle;
 }

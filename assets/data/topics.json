@@ -1020,6 +1020,659 @@
         "有副作用操作的人机确认与审计",
         "轨迹级评测、步骤成本和可复现性"
       ]
+    },
+    {
+      "id": "py-basic-thinking",
+      "deckId": "py-basic",
+      "name": "计算思维与程序设计概念",
+      "points": [
+        "计算思维的提出者与核心内涵",
+        "程序设计工作单元从代码到任务的演变",
+        "智能体时代人的新分工",
+        "为什么智能体时代仍要学习程序设计"
+      ]
+    },
+    {
+      "id": "py-basic-language",
+      "deckId": "py-basic",
+      "name": "Python 语言特性与开发环境",
+      "points": [
+        "Python 作为解释型语言的运行方式",
+        "交互式解释器与脚本运行",
+        "Python 的设计哲学与可读性",
+        "uv 管理项目与依赖",
+        "Python 2 与 Python 3 的关系"
+      ]
+    },
+    {
+      "id": "py-basic-vibe",
+      "deckId": "py-basic",
+      "name": "Vibe Coding 概念",
+      "points": [
+        "Vibe Coding 的定义与由来",
+        "Vibe Coding 的工作流",
+        "验证是 Vibe Coding 的底线"
+      ]
+    },
+    {
+      "id": "py-basic-vars",
+      "deckId": "py-basic",
+      "name": "变量、命名规则、注释与缩进",
+      "points": [
+        "变量的赋值与动态绑定",
+        "标识符命名规则与关键字",
+        "注释的写法",
+        "缩进是 Python 语法的一部分"
+      ]
+    },
+    {
+      "id": "py-basic-numbers",
+      "deckId": "py-basic",
+      "name": "数字类型与运算",
+      "points": [
+        "int 与 float 的区别与混合运算",
+        "除法、整除与取余",
+        "浮点数精度问题",
+        "大整数与复数"
+      ]
+    },
+    {
+      "id": "py-basic-string",
+      "deckId": "py-basic",
+      "name": "字符串基础",
+      "points": [
+        "字符串的创建与引号选择",
+        "字符串的拼接与重复",
+        "转义字符与原始字符串",
+        "字符串的不可变性"
+      ]
+    },
+    {
+      "id": "py-basic-bool",
+      "deckId": "py-basic",
+      "name": "布尔与 None",
+      "points": [
+        "True 与 False 的真值规则",
+        "比较运算与逻辑运算",
+        "None 的含义与判断方式",
+        "and/or 的短路求值"
+      ]
+    },
+    {
+      "id": "py-basic-convert",
+      "deckId": "py-basic",
+      "name": "类型转换",
+      "points": [
+        "int/float/str 的显式转换",
+        "算术运算中的隐式转换",
+        "转换失败抛出的异常",
+        "input 读入的总是字符串"
+      ]
+    },
+    {
+      "id": "py-basic-list",
+      "deckId": "py-basic",
+      "name": "列表",
+      "points": [
+        "列表的创建与按下标访问",
+        "列表的增删改操作",
+        "列表的嵌套结构",
+        "列表可变性带来的别名问题"
+      ]
+    },
+    {
+      "id": "py-basic-tuple",
+      "deckId": "py-basic",
+      "name": "元组",
+      "points": [
+        "元组的不可变性",
+        "元组与列表的取舍",
+        "元组解包"
+      ]
+    },
+    {
+      "id": "py-basic-dict",
+      "deckId": "py-basic",
+      "name": "字典",
+      "points": [
+        "字典的键值结构",
+        "键的合法类型要求",
+        "字典的增删改查",
+        "遍历字典的常见方式"
+      ]
+    },
+    {
+      "id": "py-basic-set",
+      "deckId": "py-basic",
+      "name": "集合",
+      "points": [
+        "集合的无序与自动去重",
+        "集合的交并差运算",
+        "集合元素必须可哈希"
+      ]
+    },
+    {
+      "id": "py-basic-slice",
+      "deckId": "py-basic",
+      "name": "索引与切片",
+      "points": [
+        "正索引与负索引",
+        "切片的三参数形式",
+        "切片越界不会报错",
+        "步长为负实现反转"
+      ]
+    },
+    {
+      "id": "py-basic-comprehension",
+      "deckId": "py-basic",
+      "name": "推导式",
+      "points": [
+        "列表推导式的结构",
+        "带条件筛选的推导式",
+        "字典与集合推导式",
+        "推导式与普通循环的等价改写"
+      ]
+    },
+    {
+      "id": "py-basic-if",
+      "deckId": "py-basic",
+      "name": "if 分支",
+      "points": [
+        "if/elif/else 的结构",
+        "条件表达式（三元写法）",
+        "嵌套分支与条件顺序"
+      ]
+    },
+    {
+      "id": "py-basic-loop",
+      "deckId": "py-basic",
+      "name": "while 与 for 循环",
+      "points": [
+        "while 循环的执行条件",
+        "for 循环遍历可迭代对象",
+        "range 的三种用法",
+        "循环中的累加模式"
+      ]
+    },
+    {
+      "id": "py-basic-break",
+      "deckId": "py-basic",
+      "name": "break/continue 与循环 else",
+      "points": [
+        "break 与 continue 的区别",
+        "循环 else 子句的触发条件",
+        "避免死循环的常见手段"
+      ]
+    },
+    {
+      "id": "py-basic-io",
+      "deckId": "py-basic",
+      "name": "输入输出与格式化",
+      "points": [
+        "print 的多值输出",
+        "input 读取与类型配合",
+        "f-string 格式化",
+        "格式说明符控制精度与对齐"
+      ]
+    },
+    {
+      "id": "py-advanced-func",
+      "deckId": "py-advanced",
+      "name": "函数声明、调用与多返回值",
+      "points": [
+        "def 声明与调用时机",
+        "return 与默认返回 None",
+        "多返回值本质是元组",
+        "函数是一等对象"
+      ]
+    },
+    {
+      "id": "py-advanced-args",
+      "deckId": "py-advanced",
+      "name": "参数传递与 *args/**kwargs",
+      "points": [
+        "赋值共享对象的传参语义",
+        "可变实参在函数内被修改",
+        "位置参数与关键字参数",
+        "*args 收集多余位置参数",
+        "**kwargs 收集关键字参数"
+      ]
+    },
+    {
+      "id": "py-advanced-default",
+      "deckId": "py-advanced",
+      "name": "默认参数与可变默认值陷阱",
+      "points": [
+        "默认值在 def 执行时只求值一次",
+        "可变默认参数在多次调用间共享",
+        "用 None 做哨兵值的正确写法"
+      ]
+    },
+    {
+      "id": "py-advanced-scope",
+      "deckId": "py-advanced",
+      "name": "LEGB 作用域与闭包",
+      "points": [
+        "LEGB 查找顺序",
+        "global 与 nonlocal 声明",
+        "闭包捕获外层函数变量",
+        "闭包的迟绑定问题"
+      ]
+    },
+    {
+      "id": "py-advanced-recursion",
+      "deckId": "py-advanced",
+      "name": "递归与栈深",
+      "points": [
+        "递归的基例与递推链条",
+        "每层递归对应一个栈帧",
+        "RecursionError 与默认递归上限",
+        "递归改迭代的取舍"
+      ]
+    },
+    {
+      "id": "py-advanced-lambda",
+      "deckId": "py-advanced",
+      "name": "lambda 与高阶函数",
+      "points": [
+        "lambda 的语法与限制",
+        "lambda 与 def 的等价关系",
+        "sorted 的 key 参数",
+        "map/filter 返回迭代器"
+      ]
+    },
+    {
+      "id": "py-advanced-except",
+      "deckId": "py-advanced",
+      "name": "try/except/else/finally",
+      "points": [
+        "异常沿调用栈逐层传播",
+        "多个 except 的匹配顺序",
+        "else 与 finally 的执行时机",
+        "raise 主动抛出异常"
+      ]
+    },
+    {
+      "id": "py-advanced-exc-custom",
+      "deckId": "py-advanced",
+      "name": "自定义异常与异常链",
+      "points": [
+        "自定义异常继承 Exception",
+        "raise ... from 显式异常链",
+        "过宽 except 的危害"
+      ]
+    },
+    {
+      "id": "py-advanced-file",
+      "deckId": "py-advanced",
+      "name": "文件读写、with 与路径",
+      "points": [
+        "open 的模式参数",
+        "with 语句保证文件关闭",
+        "按行读取与全文读取",
+        "文本模式与二进制模式",
+        "路径拼接与 pathlib"
+      ]
+    },
+    {
+      "id": "py-advanced-serial",
+      "deckId": "py-advanced",
+      "name": "json 与 pickle 序列化",
+      "points": [
+        "json 是跨语言文本格式",
+        "json.dumps 与 json.loads",
+        "pickle 的二进制格式与安全风险",
+        "ensure_ascii 与中文输出"
+      ]
+    },
+    {
+      "id": "py-advanced-encoding",
+      "deckId": "py-advanced",
+      "name": "字符集与编解码",
+      "points": [
+        "ASCII/GBK/UTF-8 的关系",
+        "encode 与 decode 的方向",
+        "UnicodeDecodeError 的成因",
+        "读写文件时指定编码"
+      ]
+    },
+    {
+      "id": "py-advanced-class",
+      "deckId": "py-advanced",
+      "name": "类与实例",
+      "points": [
+        "类属性与实例属性",
+        "self 的含义",
+        "方法与普通函数的差别",
+        "Python 中一切皆对象"
+      ]
+    },
+    {
+      "id": "py-advanced-dunder",
+      "deckId": "py-advanced",
+      "name": "__init__/__new__/__del__",
+      "points": [
+        "__new__ 创建、__init__ 初始化的分工",
+        "__init__ 不能返回值",
+        "__del__ 的调用时机不确定",
+        "构造一个对象的完整过程"
+      ]
+    },
+    {
+      "id": "py-advanced-encap",
+      "deckId": "py-advanced",
+      "name": "封装与名称改写",
+      "points": [
+        "单下划线的内部约定",
+        "双下划线触发名称改写",
+        "property 控制属性访问"
+      ]
+    },
+    {
+      "id": "py-advanced-inherit",
+      "deckId": "py-advanced",
+      "name": "继承、MRO 与多态",
+      "points": [
+        "继承与 super() 调用",
+        "MRO 方法解析顺序",
+        "多态与鸭子类型",
+        "子类重写父类方法",
+        "isinstance 与继承关系"
+      ]
+    },
+    {
+      "id": "py-advanced-module",
+      "deckId": "py-advanced",
+      "name": "模块、包与 __name__",
+      "points": [
+        "import 的搜索与缓存",
+        "每个模块有独立命名空间",
+        "__name__ == __main__ 入口判断",
+        "包与 __init__.py"
+      ]
+    },
+    {
+      "id": "py-advanced-bigo",
+      "deckId": "py-advanced",
+      "name": "大 O、渐近分析与 timeit",
+      "points": [
+        "大 O 关注增长量级而非精确步数",
+        "常见复杂度量级的排序",
+        "最坏情况与平均情况",
+        "用 timeit 实测小代码段"
+      ]
+    },
+    {
+      "id": "py-builtins-sequence",
+      "deckId": "py-builtins",
+      "name": "len/range/enumerate/zip",
+      "points": [
+        "len 返回容器长度",
+        "range 是惰性序列",
+        "enumerate 同时取下标与值",
+        "zip 按最短对齐"
+      ]
+    },
+    {
+      "id": "py-builtins-func",
+      "deckId": "py-builtins",
+      "name": "map/filter/sorted/reversed",
+      "points": [
+        "map 是惰性迭代器",
+        "filter 保留使函数为真的元素",
+        "sorted 返回新列表",
+        "reversed 返回反向迭代器"
+      ]
+    },
+    {
+      "id": "py-builtins-agg",
+      "deckId": "py-builtins",
+      "name": "min/max/sum/any/all",
+      "points": [
+        "min/max 的 key 参数",
+        "sum 的 start 参数",
+        "any/all 在空容器上的结果"
+      ]
+    },
+    {
+      "id": "py-builtins-math",
+      "deckId": "py-builtins",
+      "name": "abs/round/divmod/pow",
+      "points": [
+        "round 的银行家舍入",
+        "divmod 一次得到商和余数",
+        "pow 的三参数形式"
+      ]
+    },
+    {
+      "id": "py-builtins-str-split",
+      "deckId": "py-builtins",
+      "name": "split/join/strip/replace",
+      "points": [
+        "split 默认按空白拆分",
+        "rsplit 从右侧拆分",
+        "join 是字符串的方法",
+        "strip/replace 返回新字符串"
+      ]
+    },
+    {
+      "id": "py-builtins-str-find",
+      "deckId": "py-builtins",
+      "name": "find/format/大小写/判断类方法",
+      "points": [
+        "find 找不到返回 -1",
+        "str.format 与 f-string 的关系",
+        "大小写转换方法",
+        "isdigit/isalpha 等判断方法"
+      ]
+    },
+    {
+      "id": "py-builtins-list",
+      "deckId": "py-builtins",
+      "name": "list 常用方法",
+      "points": [
+        "append 与 extend 的区别",
+        "insert 与 pop 按下标操作",
+        "remove 按值删除",
+        "sort/reverse 原地修改"
+      ]
+    },
+    {
+      "id": "py-builtins-dict",
+      "deckId": "py-builtins",
+      "name": "dict 常用方法",
+      "points": [
+        "get 提供默认值",
+        "keys/values/items 是视图",
+        "setdefault 与 update",
+        "pop 按键删除"
+      ]
+    },
+    {
+      "id": "py-builtins-set",
+      "deckId": "py-builtins",
+      "name": "set 运算与去重",
+      "points": [
+        "add 与 discard",
+        "交并差的运算符写法",
+        "用 set 去重会丢失顺序"
+      ]
+    },
+    {
+      "id": "py-builtins-convert",
+      "deckId": "py-builtins",
+      "name": "类型转换函数",
+      "points": [
+        "list/tuple/set 相互转换",
+        "dict 的多种构造方式",
+        "int 的进制参数",
+        "str 与 repr 的区别"
+      ]
+    },
+    {
+      "id": "py-builtins-meta",
+      "deckId": "py-builtins",
+      "name": "isinstance/type/id/hash",
+      "points": [
+        "isinstance 支持继承与元组写法",
+        "type 做精确类型判断",
+        "id 反映对象同一性",
+        "hash 要求对象不可变"
+      ]
+    },
+    {
+      "id": "py-builtins-io",
+      "deckId": "py-builtins",
+      "name": "open 与 print 参数",
+      "points": [
+        "open 的 encoding 参数",
+        "文件对象的 read/readline",
+        "print 的 sep 与 end 参数",
+        "print 输出重定向到文件"
+      ]
+    },
+    {
+      "id": "py-internals-object",
+      "deckId": "py-internals",
+      "name": "PyObject 头部与类型对象",
+      "points": [
+        "PyObject 头部含引用计数与类型指针",
+        "类型本身也是对象",
+        "type 与 object 的相互关系",
+        "id 与对象地址的关系"
+      ]
+    },
+    {
+      "id": "py-internals-refcount",
+      "deckId": "py-internals",
+      "name": "引用计数与 sys.getrefcount",
+      "points": [
+        "赋值与传参会增加引用计数",
+        "del 删除的是引用而非对象",
+        "sys.getrefcount 多一次临时引用",
+        "引用计数归零立即回收"
+      ]
+    },
+    {
+      "id": "py-internals-mut",
+      "deckId": "py-internals",
+      "name": "可变与不可变语义",
+      "points": [
+        "不可变对象修改即新建",
+        "可变对象支持原地修改",
+        "赋值、浅拷贝与深拷贝",
+        "函数传参与可变性的配合"
+      ]
+    },
+    {
+      "id": "py-internals-intern",
+      "deckId": "py-internals",
+      "name": "小整数缓存与字符串驻留",
+      "points": [
+        "小整数缓存的范围与目的",
+        "字符串驻留的触发条件",
+        "is 与 == 的区别",
+        "不要依赖驻留做相等判断"
+      ]
+    },
+    {
+      "id": "py-internals-frame",
+      "deckId": "py-internals",
+      "name": "帧对象属性",
+      "points": [
+        "每次函数调用产生一个帧对象",
+        "f_locals 在函数内不实时同步",
+        "f_back 串起调用栈",
+        "f_lineno 与 f_lasti 的含义"
+      ]
+    },
+    {
+      "id": "py-internals-dis",
+      "deckId": "py-internals",
+      "name": "字节码与 dis 模块",
+      "points": [
+        "CPython 先把源码编译为字节码",
+        "dis.dis 反汇编函数字节码",
+        "pyc 文件缓存字节码",
+        "通过字节码分析执行成本"
+      ]
+    },
+    {
+      "id": "py-internals-load",
+      "deckId": "py-internals",
+      "name": "LOAD_NAME/LOAD_FAST/LOAD_GLOBAL 的差异",
+      "points": [
+        "LOAD_FAST 走数组下标最快",
+        "LOAD_GLOBAL 需要查字典",
+        "LOAD_NAME 出现在模块层代码",
+        "变量来源决定生成的字节码"
+      ]
+    },
+    {
+      "id": "py-internals-gil",
+      "deckId": "py-internals",
+      "name": "GIL 的作用与影响",
+      "points": [
+        "GIL 保护引用计数的一致性",
+        "GIL 对 CPU 密集与 IO 密集影响不同",
+        "多线程在 IO 场景仍有意义",
+        "3.12 起支持 per-interpreter GIL"
+      ]
+    },
+    {
+      "id": "py-internals-gc",
+      "deckId": "py-internals",
+      "name": "分代垃圾回收与循环引用",
+      "points": [
+        "引用计数无法解决循环引用",
+        "分代回收按三代组织对象",
+        "gc 模块的触发阈值",
+        "weakref 可打破循环引用"
+      ]
+    },
+    {
+      "id": "py-internals-list",
+      "deckId": "py-internals",
+      "name": "list 扩容与 append 均摊 O(1)",
+      "points": [
+        "list 底层是动态数组",
+        "超容量时按策略扩容",
+        "append 均摊 O(1) 的原因",
+        "头部插入为什么是 O(n)"
+      ]
+    },
+    {
+      "id": "py-internals-dict",
+      "deckId": "py-internals",
+      "name": "dict 开放寻址与查找 O(1)",
+      "points": [
+        "dict 基于哈希表与开放寻址",
+        "3.7 起 dict 保证插入顺序",
+        "哈希冲突的探测处理",
+        "查找均摊 O(1) 的原因"
+      ]
+    },
+    {
+      "id": "py-internals-complexity",
+      "deckId": "py-internals",
+      "name": "list/dict/set 操作复杂度",
+      "points": [
+        "list 常见操作的复杂度",
+        "dict 常见操作的复杂度",
+        "set 常见操作的复杂度",
+        "in 运算符在不同容器上的差异"
+      ]
+    },
+    {
+      "id": "py-internals-pymalloc",
+      "deckId": "py-internals",
+      "name": "内存池 pymalloc 概念",
+      "points": [
+        "小对象分配走 pymalloc",
+        "内存池减少系统调用次数",
+        "arena/pool/block 的分层结构",
+        "del 后内存不一定归还系统"
+      ]
     }
   ]
 }

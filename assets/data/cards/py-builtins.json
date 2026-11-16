@@ -1,0 +1,1031 @@
+{
+  "cards": [
+    {
+      "id": "py-builtins-001",
+      "type": "single",
+      "question": "min(['bb', 'a', 'ccc'], key=len) 的结果是？",
+      "code": null,
+      "options": [
+        "'ccc'",
+        "'bb'",
+        "'a'",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "key 参数让每个元素先映射成「比较依据」再取最小：三个字符串的长度是 2、1、3，最小的是 'a'。max 同样支持 key，例如 max(words, key=len) 取最长单词。",
+      "tags": [
+        "内置函数",
+        "min"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-002",
+      "type": "single",
+      "question": "sum([1, 2, 3], 10) 的值是？",
+      "code": null,
+      "options": [
+        "6",
+        "16",
+        "报 TypeError",
+        "10"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "sum 的第二个参数是起始值：从 10 开始累加 1、2、3，得到 16。默认起始值是 0。注意 sum 不能拼字符串（会提示改用 ''.join），因为反复拼接的复杂度是平方级。",
+      "tags": [
+        "内置函数",
+        "sum"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-003",
+      "type": "judge",
+      "question": "any([]) 返回 False，而 all([]) 返回 True。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "空容器上两个函数给出看似相反的结果：any 问「有没有真值」，一个都没有当然是 False；all 问「是否全部为真」，没有任何反例则为 True（空真原理）。写 all(x > 0 for x in nums) 这类判断时这个边界行为很有用。",
+      "tags": [
+        "内置函数",
+        "any",
+        "all"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-004",
+      "type": "single",
+      "question": "max(3, 7, 5) 与 max([3, 7, 5]) 都能得到 7，这说明 max？",
+      "code": null,
+      "options": [
+        "两种调用形式都支持",
+        "只接受列表这一种类型",
+        "只接受多个独立参数",
+        "第二种写法其实会报错"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "max/min 有两种签名：max(a, b, c) 直接比几个值，max(iterable) 从容器里找最值，二者都支持 key 参数与 default 参数（空容器时返回 default 而不是报错）。",
+      "tags": [
+        "内置函数",
+        "max"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-005",
+      "type": "single",
+      "question": "下列类型转换的结果，正确的是？",
+      "code": null,
+      "options": [
+        "list((1, 2)) → [1, 2]",
+        "set('aab') → {'a', 'a', 'b'}",
+        "tuple([1, 2]) → [1, 2]",
+        "str(123) → 123"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "容器互转都是「遍历源对象造新容器」：list 得到列表、tuple 得到元组。set('aab') 会去重得 {'a', 'b'}；tuple([1, 2]) 是元组 (1, 2)；str(123) 是字符串 '123'，带引号的才是。",
+      "tags": [
+        "类型转换",
+        "容器互转"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-006",
+      "type": "single",
+      "question": "dict([('a', 1), ('b', 2)]) 的结果是？",
+      "code": null,
+      "options": [
+        "报 TypeError",
+        "字典 {'a': 1, 'b': 2}",
+        "键值对列表 [('a', 1), ('b', 2)]",
+        "字典 {'a': 2, 'b': 1}"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "dict() 能接受「键值对」的可迭代对象：每个元素解包成键和值。这让 dict(zip(keys, values)) 成为两个列表合成字典的标配写法。其他构造方式还包括 dict(a=1) 关键字形式与字典推导式。",
+      "tags": [
+        "类型转换",
+        "dict"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-007",
+      "type": "fill",
+      "question": "把二进制字符串 '1010' 转成十进制整数，写法是 int('1010', ____)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "2"
+        ]
+      },
+      "explain": "int 的第二个参数是进制基数：int('1010', 2) 得 10，int('ff', 16) 得 255，基数可在 2~36 之间。反向转换用 bin()、oct()、hex()，它们返回带 0b/0o/0x 前缀的字符串。",
+      "tags": [
+        "类型转换",
+        "进制"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-008",
+      "type": "single",
+      "question": "str(x) 与 repr(x) 的区别是？",
+      "code": null,
+      "options": [
+        "str 求可读，repr 求精确",
+        "两者输出永远完全相同",
+        "repr 只能用于数字",
+        "str 的结果总是带引号"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "str 追求易读（print 用的就是它），repr 追求无歧义：repr('abc') 是 \"'abc'\"（带引号），repr 的结果理想情况下能直接喂回解释器重建对象。自定义类可以通过 __str__ 与 __repr__ 分别控制这两种表示。",
+      "tags": [
+        "类型转换",
+        "repr"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-009",
+      "type": "single",
+      "question": "d = {'a': 1}，d.get('b') 与 d['b'] 的行为分别是？",
+      "code": null,
+      "options": [
+        "返回 None，下标抛 KeyError",
+        "两个都抛出 KeyError",
+        "返回 0 和 返回 None",
+        "两个都返回 None 值"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "get 在键不存在时返回默认值（缺省为 None，可自定义），永远不会因为缺键报错；下标访问 d['b'] 对不存在的键直接抛 KeyError。需要「不存在就算默认值」用 get，需要「不存在就该报错」用下标。",
+      "tags": [
+        "字典方法",
+        "get"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-010",
+      "type": "fill",
+      "question": "同时遍历字典的键和值：for k, v in d.____():。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "items"
+        ]
+      },
+      "explain": "d.items() 产出 (键, 值) 视图，配合解包在循环里同时拿到 k 和 v。keys() 与 values() 则分别只看键、只看值。三者都是动态视图：字典后续被修改，视图会跟着变。",
+      "tags": [
+        "字典方法",
+        "items"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-011",
+      "type": "single",
+      "question": "d = {}; d.setdefault('a', []).append(1) 之后，d 的值是？",
+      "code": null,
+      "options": [
+        "{}",
+        "{'a': [1]}",
+        "{'a': []}",
+        "报 KeyError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "setdefault 在键不存在时先写入默认值再返回它，存在时直接返回现值。这里 'a' 不存在，于是 d 先变成 {'a': []}，再对返回的列表 append(1)，最终 {'a': [1]}。它是「按组归并」的惯用法；collections.defaultdict(list) 是更顺手的替代。",
+      "tags": [
+        "字典方法",
+        "setdefault"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-012",
+      "type": "single",
+      "question": "{'a': 1}.update({'a': 2, 'b': 3}) 之后，原字典变成？",
+      "code": null,
+      "options": [
+        "{'a': 1}",
+        "{'a': 2, 'b': 3}",
+        "{'a': 1, 'a': 2, 'b': 3}",
+        "报 KeyError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "update 把另一个字典（或键值对序列）批量并入：同名键被新值覆盖，新键直接追加，整个过程原地修改。字典推导 {**d1, **d2} 能产生合并后的新字典而不改动原字典，两种写法按是否需要保原选择。",
+      "tags": [
+        "字典方法",
+        "update"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-013",
+      "type": "single",
+      "question": "m = map(lambda x: x * 2, [1, 2])，连续执行两次 list(m)，第二次得到什么？",
+      "code": null,
+      "options": [
+        "[2, 4]",
+        "[]",
+        "报 TypeError",
+        "[1, 2]"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "map 返回的迭代器只能消费一次：第一次 list(m) 已把元素取尽，迭代器走到末尾，第二次 list 自然得到空列表。想反复使用，要么一开始就 list 下来，要么重新构造 map。filter、zip、enumerate 同理。",
+      "tags": [
+        "内置函数",
+        "map",
+        "迭代器"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-014",
+      "type": "single",
+      "question": "list(filter(lambda x: x > 2, [1, 2, 3, 4])) 的结果是？",
+      "code": null,
+      "options": [
+        "[1, 2]",
+        "[3, 4]",
+        "[1, 2, 3, 4]",
+        "[False, False, True, True]"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "filter 保留让函数返回真的元素：1、2 被过滤掉，留下 3、4。注意它返回的是原元素而不是布尔结果。传 None 作为函数时，filter(None, seq) 会直接滤掉所有假值（0、''、None、空容器）。",
+      "tags": [
+        "内置函数",
+        "filter"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-015",
+      "type": "fill",
+      "question": "想得到降序排列的新列表，应写 sorted(lst, ____=True)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "reverse"
+        ]
+      },
+      "explain": "reverse=True 让 sorted 按降序排。sorted 总是返回新列表、不碰原数据；与它对应的原地版本是列表方法 lst.sort(reverse=True)。两者都支持 key 参数指定排序依据。",
+      "tags": [
+        "内置函数",
+        "sorted"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-016",
+      "type": "single",
+      "question": "调用列表方法 lst.sort() 后，它的返回值是？",
+      "code": null,
+      "options": [
+        "返回排序后的新列表",
+        "返回 True 表示成功",
+        "返回 None（原地排序）",
+        "返回一个迭代器"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "lst.sort() 原地修改列表并返回 None，所以 sorted_lst = lst.sort() 会得到 None——这是新手高频 bug。想要「排序但不改原列表」，用内置函数 sorted(lst)，它适用于任何可迭代对象并返回新列表。",
+      "tags": [
+        "内置函数",
+        "sorted",
+        "sort"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-017",
+      "type": "single",
+      "question": "f.read() 与 f.readline() 的区别是？",
+      "code": null,
+      "options": [
+        "read 读全文，readline 读一行",
+        "两者完全等价，可互换",
+        "readline 一定总是更快",
+        "read 一次只能读 1024 字节"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "read() 不带参数时把文件剩余内容一次读成字符串；readline() 每次读到换行符为止（返回的字符串末尾带 \\n）。read(n) 可以限制最多读 n 个字符。文件读到哪里有「游标」记录，连续调用会接着上次的位置。",
+      "tags": [
+        "文件",
+        "read"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-018",
+      "type": "fill",
+      "question": "把 print 的输出写进文件而不是终端：print('日志', ____=open('log.txt', 'a'))。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "file"
+        ]
+      },
+      "explain": "print 的 file 参数指定输出目标，默认是 sys.stdout（终端）；传入打开的文件对象即可把内容写进文件，配合追加模式 'a' 可快速做日志。更正规的日志方案是 logging 模块，但 print 重定向在脚本调试里很方便。",
+      "tags": [
+        "文件",
+        "print"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-019",
+      "type": "single",
+      "question": "print('2026', '11', '16', sep='-') 的输出是？",
+      "code": null,
+      "options": [
+        "2026 11 16（空格分隔）",
+        "2026-11-16",
+        "报 TypeError",
+        "2026/11/16"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "sep 参数指定多个值之间的分隔符，默认是空格，这里改成 '-' 就输出 2026-11-16。想完全无缝连接传 sep=''。与之配套的 end 参数控制结尾字符，默认 '\\n'。",
+      "tags": [
+        "输入输出",
+        "print"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-020",
+      "type": "single",
+      "question": "f.readlines() 的返回结果是？",
+      "code": null,
+      "options": [
+        "整个文件的一个大字符串",
+        "由每行（含换行符）组成的列表",
+        "一个惰性迭代器",
+        "字节对象 bytes"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "readlines() 把文件全部读入并按行拆成列表，每行末尾保留换行符（最后一行可能没有）。它一次性把文件装进内存，大文件慎用；逐行处理时更推荐 for line in f 这种惰性迭代。",
+      "tags": [
+        "文件",
+        "readlines"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-021",
+      "type": "single",
+      "question": "执行 lst = [1]; lst.extend('ab') 之后，lst 的值是？",
+      "code": null,
+      "options": [
+        "[1, 'ab']（整体作为一个元素）",
+        "[1, 'a', 'b']（展开）",
+        "报 TypeError",
+        "['ab', 1]"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "extend 接受任意可迭代对象并逐个展开元素：字符串 'ab' 被迭代成两个字符分别加入。append('ab') 才会把整个字符串当一个元素。extend 遇到字典时加入的是键、遇到集合时顺序不定，传入前要想清楚迭代出来的是什么。",
+      "tags": [
+        "列表方法",
+        "extend"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-022",
+      "type": "single",
+      "question": "lst = [1, 2, 3]; lst.insert(1, 9) 之后，lst 的值是？",
+      "code": null,
+      "options": [
+        "[9, 1, 2, 3]",
+        "[1, 9, 2, 3]",
+        "[1, 2, 9, 3]",
+        "[1, 2, 3, 9]"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "insert(i, x) 把 x 插到下标 i 之前：原来的 lst[1]（值 2）及其后元素整体右移，得到 [1, 9, 2, 3]。i 为 0 即插到最前；i 超过长度时插到末尾，不会报错。",
+      "tags": [
+        "列表方法",
+        "insert"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-023",
+      "type": "multi",
+      "question": "下列哪些是删除列表元素的合法方式？",
+      "code": null,
+      "options": [
+        "lst.remove(x)：删除第一个值为 x 的元素",
+        "del lst[0]：删除下标 0 的元素",
+        "lst.pop()：删除并返回末尾元素",
+        "lst.delete(0)：删除下标 0 的元素"
+      ],
+      "answer": {
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "explain": "三种删除各有分工：remove 按「值」找第一个匹配项删除（不存在则 ValueError）；del 语句按下标删除；pop 按下标删除并把删掉的值返回（默认末尾）。列表没有 delete 方法，那是 NumPy 数组的接口。",
+      "tags": [
+        "列表方法",
+        "删除"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-024",
+      "type": "single",
+      "question": "关于列表方法 lst.sort()，下列说法正确的是？",
+      "code": null,
+      "options": [
+        "返回一个排好序的新列表",
+        "原地排序并返回 None",
+        "只能对纯数字列表使用",
+        "排序前先自动复制原列表"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "sort 是原地操作：直接重排 lst 自身并返回 None，支持 key 与 reverse 参数。混有无法比较的类型（如数字和字符串）会抛 TypeError。想保留原列表就用 sorted(lst) 拿一份排序后的新列表。",
+      "tags": [
+        "列表方法",
+        "sort"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-025",
+      "type": "single",
+      "question": "round(2.5) 与 round(3.5) 的值分别是？",
+      "code": null,
+      "options": [
+        "2 和 4",
+        "3 和 4",
+        "2 和 3",
+        "3 和 3"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "Python 的 round 采用银行家舍入（round half to even）：恰好在中间时向最近的偶数取整，所以 2.5 → 2、3.5 → 4。这与很多人直觉的「四舍五入」不同，财务场景需要精确控制时应使用 decimal 模块。",
+      "tags": [
+        "内置函数",
+        "round"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-026",
+      "type": "fill",
+      "question": "想一次同时拿到 7 除以 2 的商和余数，写 q, r = ____(7, 2)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "divmod"
+        ]
+      },
+      "explain": "divmod(a, b) 返回元组 (a // b, a % b)，一次调用同时得到整除的商和余数，比分开写两个运算符更简洁。分页计算（总数 ÷ 每页条数 → 页数与剩余条数）是它的典型使用场景。",
+      "tags": [
+        "内置函数",
+        "divmod"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-027",
+      "type": "single",
+      "question": "pow(2, 10, 1000) 的结果是 24，第三个参数的作用是？",
+      "code": null,
+      "options": [
+        "控制结果的输出精度",
+        "指定输出的数值进制",
+        "限制内部的循环次数",
+        "先乘方再对第三参数取模"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "pow(x, y, m) 等价于 (x ** y) % m，但内部用快速幂边乘边取模，不会真的构造 2 的 10 次方再取模——大指数时既快又不溢出。RSA 等密码算法里的模幂运算用的正是这个三参数形式。",
+      "tags": [
+        "内置函数",
+        "pow"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-028",
+      "type": "single",
+      "question": "abs(3 - 4j) 的值是？",
+      "code": null,
+      "options": [
+        "报 TypeError",
+        "5.0",
+        "3",
+        "4"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "abs 对复数返回模长：|3 - 4j| = √(3² + 4²) = 5.0，即复平面上到原点的距离。对 int、float 则是常见的绝对值。这体现了 abs 的多态性：数值类型各自定义「绝对值」的含义。",
+      "tags": [
+        "内置函数",
+        "abs",
+        "复数"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-029",
+      "type": "single",
+      "question": "isinstance(3, (int, float)) 返回 True，第二个参数传元组表示？",
+      "code": null,
+      "options": [
+        "对象必须本身是元组",
+        "匹配元组中任意类型即可",
+        "这是非法写法",
+        "必须同时是所有类型"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "isinstance 的第二个参数可以是类型元组，只要对象匹配其中任意一个类型（含其子类）就返回 True。这是「接受多种类型」的惯用检查方式，比 or 连接多个 isinstance 更简洁。",
+      "tags": [
+        "内置函数",
+        "isinstance"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-030",
+      "type": "judge",
+      "question": "isinstance(True, int) 的结果是 True。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "bool 是 int 的子类，因此 True 同时「是一个」int——这解释了 True + True == 2，也意味着用 isinstance(x, int) 过滤数字时会把布尔值一起放行。需要排除 bool 时得先单独判断 type(x) is bool。",
+      "tags": [
+        "内置函数",
+        "isinstance",
+        "bool"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-031",
+      "type": "single",
+      "question": "a = [1, 2]; b = a，此时 a is b 为 True，根本原因是？",
+      "code": null,
+      "options": [
+        "两个列表的值恰好相等",
+        "两者绑定同一对象，id 相同",
+        "两者的类型恰好相同",
+        "解释器的随机巧合导致"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "is 比较的是同一性（CPython 中体现为 id 即对象地址相同）：b = a 没有复制数据，两个名字指向同一个列表对象，所以 is 为真。值相等用 == 判断——[1, 2] == [1, 2] 为真，但 is 为假，因为是两个对象。",
+      "tags": [
+        "内置函数",
+        "id",
+        "is"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-032",
+      "type": "single",
+      "question": "下列哪个对象不可哈希，hash() 调用会直接报错？",
+      "code": null,
+      "options": [
+        "元组 (1, 2)",
+        "字符串 'abc'",
+        "列表 [1, 2]",
+        "整数 42"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "可哈希要求对象不可变且生命周期内哈希值稳定：数字、字符串、元素全部可哈希的元组都可以；列表是可变对象，hash([1, 2]) 抛 TypeError。不可哈希的对象不能当字典的键或集合的元素。",
+      "tags": [
+        "内置函数",
+        "hash"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-033",
+      "type": "single",
+      "question": "len('你好世界') 的值是？",
+      "code": null,
+      "options": [
+        "4",
+        "8",
+        "取决于文件编码",
+        "12"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "len 数的是「元素个数」：字符串按字符计，与编码无关，'你好世界' 是 4 个字符。如果先 encode('utf-8') 变成 bytes，len 就变成字节数（12）。len 对列表、字典、集合同样数元素个数。",
+      "tags": [
+        "内置函数",
+        "len"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-034",
+      "type": "fill",
+      "question": "想生成 0、1、2、3、4 这个序列，应写 range(____)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "5"
+        ]
+      },
+      "explain": "range(结束) 从 0 开始生成到「结束值之前」的整数，因此 range(5) 给出 0~4。range 是惰性序列，只记录起止与步长，需要时再逐个产出，所以 range(10**9) 也不会真的占用巨量内存。",
+      "tags": [
+        "内置函数",
+        "range"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-035",
+      "type": "single",
+      "question": "for i, ch in enumerate('ab', 1): 第一轮循环中 i 和 ch 的值分别是？",
+      "code": null,
+      "options": [
+        "0 和 'a'",
+        "1 和 'b'",
+        "报 TypeError",
+        "1 和 'a'"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "enumerate 产出 (下标, 元素) 对，第二个参数是下标的起始值：enumerate('ab', 1) 依次给出 (1, 'a')、(2, 'b')。需要「从 1 开始的序号」时给它传 1，比手写 i += 1 简洁。",
+      "tags": [
+        "内置函数",
+        "enumerate"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-036",
+      "type": "single",
+      "question": "list(zip([1, 2, 3], 'ab')) 的结果是？",
+      "code": null,
+      "options": [
+        "[(1, 'a'), (2, 'b'), (3, None)]",
+        "报 ValueError",
+        "[(1, 'a'), (2, 'b'), (3, 'c')]",
+        "[(1, 'a'), (2, 'b')]"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "zip 把多个可迭代对象按位置配对，并在最短的那个耗尽时停止，因此 3 被丢弃，不会补 None。需要「按最长对齐、缺失补默认值」时用 itertools.zip_longest。zip 也常用于把两个列表合成字典：dict(zip(keys, values))。",
+      "tags": [
+        "内置函数",
+        "zip"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-037",
+      "type": "single",
+      "question": "s = {1, 2}，执行 s.discard(9)（9 不在集合中）会发生什么？",
+      "code": null,
+      "options": [
+        "抛出 KeyError",
+        "什么都不发生，安静返回",
+        "返回 False",
+        "随机删除一个元素"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "discard 与 remove 都按值删除元素，差别只在「元素不存在」时：remove 抛 KeyError，discard 静默通过。不确定元素是否存在时用 discard 可以省掉先 in 判断的一步。",
+      "tags": [
+        "集合方法",
+        "discard"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-038",
+      "type": "single",
+      "question": "{1, 2} | {2, 3} 与 {1, 2} - {2, 3} 的结果分别是？",
+      "code": null,
+      "options": [
+        "{1, 2, 3} 和 {1}",
+        "{2} 和 {1}",
+        "{1, 2, 3} 和 {3}",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "| 是并集（两边所有元素去重），- 是差集（左边有而右边没有的）。配套的还有 & 交集、^ 对称差集；它们都有对应的方法写法（union、difference、intersection、symmetric_difference），方法版接受任意可迭代对象。",
+      "tags": [
+        "集合方法",
+        "运算符"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-039",
+      "type": "single",
+      "question": "用 list(set(lst)) 给列表去重，需要付出的代价是？",
+      "code": null,
+      "options": [
+        "顺序可能丢失，元素须可哈希",
+        "完全没有额外代价",
+        "原列表会被同时清空",
+        "结果一定占用更多内存"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "集合无序，list(set(lst)) 之后的顺序不保证与原列表一致；同时元素必须可哈希（列表、字典不能直接进 set）。需要保序去重时可用 dict.fromkeys(lst)，它利用 dict 保序的特性一步完成。",
+      "tags": [
+        "集合方法",
+        "去重"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-040",
+      "type": "fill",
+      "question": "判断两个集合是否完全没有公共元素，可用 s1.____(s2)（无交集时返回 True）。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "isdisjoint"
+        ]
+      },
+      "explain": "isdisjoint 在两个集合没有公共元素时返回 True，等效于 not (s1 & s2)，但不需要先构造交集，效率更高。相关的子集/超集判断是 issubset（<=）与 issuperset（>=）。",
+      "tags": [
+        "集合方法",
+        "isdisjoint"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-041",
+      "type": "single",
+      "question": "'hello'.find('x') 的结果是？",
+      "code": null,
+      "options": [
+        "抛出 ValueError",
+        "-1",
+        "None",
+        "0"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "find 找不到子串时返回 -1，找不到也「不报警」，适合写 if s.find('x') == -1: 的防御式判断。它的兄弟方法 index 行为不同：找不到时抛出 ValueError。两者找到时都返回首次出现的下标。",
+      "tags": [
+        "字符串方法",
+        "find"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-042",
+      "type": "single",
+      "question": "'{}-{}'.format('a', 'b') 与 f'{\"a\"}-{\"b\"}' 的关系是？",
+      "code": null,
+      "options": [
+        "结果相同，都是字符串格式化",
+        "format 的结果带引号",
+        "f-string 里不能写表达式",
+        "format 已在 Python 3 中移除"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "str.format 与 f-string 是同一套格式化思想的两种写法：花括号是占位符，运行时用值替换。f-string 在定义处就地求值、可读性更好，是新代码的首选；format 在模板需要延迟填充（先存模板后填值）时仍然好用。",
+      "tags": [
+        "字符串方法",
+        "格式化"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-043",
+      "type": "judge",
+      "question": "'ABC'.lower() 会把原字符串 'ABC' 就地改成 'abc'。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": false
+      },
+      "explain": "字符串不可变，lower、upper、strip、replace 等方法都不会改动原对象，而是返回一个新字符串。不写 s = s.lower() 的话原变量仍指向旧值——「调用方法却没生效」几乎都是忘了接返回值。",
+      "tags": [
+        "字符串方法",
+        "不可变性"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-044",
+      "type": "single",
+      "question": "'123'.isdigit() 与 '12a'.isdigit() 的结果分别是？",
+      "code": null,
+      "options": [
+        "True 和 False",
+        "True 和 True",
+        "False 和 False",
+        "都抛出异常"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "isdigit 要求整个字符串只由数字字符构成：'123' 通过，混入字母的 '12a' 不通过。同类判断方法还有 isalpha（纯字母）、isalnum（字母或数字）、isspace（纯空白）、isupper/islower，做输入校验时很顺手。",
+      "tags": [
+        "字符串方法",
+        "isdigit"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-045",
+      "type": "single",
+      "question": "'a  b   c'.split() 的结果是？",
+      "code": null,
+      "options": [
+        "含空串：['a', '', 'b', '', 'c']",
+        "干净的三个元素：['a', 'b', 'c']",
+        "不拆分，仍是整个字符串",
+        "报 ValueError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "不传参数时，split 按任意连续空白（空格、制表符、换行）拆分，并且自动丢弃空段，因此多个空格不会产生空字符串。与之对比：'a,,b'.split(',') 指定分隔符后会保留中间的空串 ''，两种行为要分清。",
+      "tags": [
+        "字符串方法",
+        "split"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-046",
+      "type": "single",
+      "question": "'a,b,c,d'.split(',', 2) 的结果是？",
+      "code": null,
+      "options": [
+        "完全拆开：['a', 'b', 'c', 'd']",
+        "只切两刀：['a', 'b', 'c,d']",
+        "切成两段：['a,b', 'c,d']",
+        "切一刀：['a', 'b,c,d']"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "第二个参数 maxsplit 限制「最多切几刀」：切 2 刀得到 3 段，第三个逗号留在最后一段里。处理「键=值=可能含等号」这类数据时，s.split('=', 1) 只切第一刀是惯用写法。",
+      "tags": [
+        "字符串方法",
+        "split"
+      ],
+      "difficulty": 2,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-047",
+      "type": "single",
+      "question": "'a/b/c.txt'.rsplit('/', 1)[-1] 的结果是？",
+      "code": null,
+      "options": [
+        "'a'（首段）",
+        "'c.txt'（文件名）",
+        "'a/b'（目录）",
+        "'txt'（后缀）"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "rsplit 从字符串右侧开始切：rsplit('/', 1) 只切最后一刀，得到 ['a/b', 'c.txt']，取 [-1] 即文件名部分。从右边取「最后一个分隔符之后的内容」正是 rsplit 的主场；取后缀还可以用 pathlib 的 Path(...).suffix。",
+      "tags": [
+        "字符串方法",
+        "rsplit"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    },
+    {
+      "id": "py-builtins-048",
+      "type": "fill",
+      "question": "把列表 ['a', 'b'] 用连字符拼成 'a-b'，写法是 '-'.____(['a', 'b'])。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "join"
+        ]
+      },
+      "explain": "join 是字符串的方法：以调用它的字符串为「胶水」，把可迭代对象里的字符串逐个粘连。方向常让初学者困惑——是 '-'.join(parts) 而不是 parts.join('-')。注意所有元素必须是 str，数字要先转换。",
+      "tags": [
+        "字符串方法",
+        "join"
+      ],
+      "difficulty": 1,
+      "deckId": "py-builtins"
+    }
+  ]
+}

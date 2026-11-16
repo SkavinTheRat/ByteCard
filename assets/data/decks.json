@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 8,
   "removed": [],
   "minAppVersion": "1.0.0",
   "decks": [
@@ -82,6 +82,38 @@
       "description": "检索质量、工具恢复、记忆冲突、重规划与可靠性",
       "accent": "#34D399",
       "sortOrder": 10
+    },
+    {
+      "id": "py-basic",
+      "name": "Python 基础",
+      "code": "PY-BASE",
+      "description": "语法、流程控制、数据类型与容器",
+      "accent": "#34D399",
+      "sortOrder": 11
+    },
+    {
+      "id": "py-advanced",
+      "name": "Python 进阶",
+      "code": "PY-PRO",
+      "description": "函数、文件 I/O、OOP、模块与复杂度",
+      "accent": "#22D3EE",
+      "sortOrder": 12
+    },
+    {
+      "id": "py-builtins",
+      "name": "Python 内置方法",
+      "code": "PY-BUILTIN",
+      "description": "内置函数与 str/list/dict/set 常用方法",
+      "accent": "#FBBF24",
+      "sortOrder": 13
+    },
+    {
+      "id": "py-internals",
+      "name": "CPython 底层",
+      "code": "PY-CORE",
+      "description": "对象模型、引用计数、帧对象、字节码与 GIL",
+      "accent": "#A78BFA",
+      "sortOrder": 14
     }
   ]
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
 import { meStyles as styles } from './MeSettingsStyles';
 import { SettingsRow } from './SettingsRow';
+import { DeckTree } from './DeckTree';
 import { zh } from '@/i18n/zh';
 import { colors } from '@/theme';
 import type { Deck } from '@/types';
@@ -41,6 +42,7 @@ export function buildLimitSelector(
 type Props = {
   decks: Deck[];
   enabled: Set<string>;
+  learned: Set<string>;
   newLimit: number;
   reviewLimit: number;
   reviewCycleDays: number;
@@ -48,6 +50,7 @@ type Props = {
   reminderTime: string;
   onLimit: (key: LimitKey) => void;
   onDeck: (id: string, value: boolean) => void;
+  onToggleLearned: (id: string, value: boolean) => void;
   onReminder: (value: boolean) => void;
   onTagOrder: () => void;
 };
@@ -55,6 +58,7 @@ type Props = {
 export function MeLearningSettings({
   decks,
   enabled,
+  learned,
   newLimit,
   reviewLimit,
   reviewCycleDays,
@@ -62,6 +66,7 @@ export function MeLearningSettings({
   reminderTime,
   onLimit,
   onDeck,
+  onToggleLearned,
   onReminder,
   onTagOrder,
 }: Props) {
@@ -86,22 +91,13 @@ export function MeLearningSettings({
           onPress={() => onLimit('review_cycle_days')}
         />
         <SettingsRow label={zh.me.tagOrder} onPress={onTagOrder} />
-        <SettingsRow label={zh.me.decks} last={decks.length === 0} />
-        {decks.map((deck, index) => (
-          <SettingsRow
-            accessory={
-              <Switch
-                onValueChange={(value) => onDeck(deck.id, value)}
-                thumbColor={enabled.has(deck.id) ? colors.primary : colors.textMute}
-                trackColor={{ false: colors.border, true: colors.primaryDim }}
-                value={enabled.has(deck.id)}
-              />
-            }
-            key={deck.id}
-            label={`${deck.code} ${deck.name}`}
-            last={index === decks.length - 1}
-          />
-        ))}
+        <DeckTree
+          decks={decks}
+          enabled={enabled}
+          learned={learned}
+          onToggle={onDeck}
+          onToggleLearned={onToggleLearned}
+        />
         <SettingsRow
           accessory={
             <Switch

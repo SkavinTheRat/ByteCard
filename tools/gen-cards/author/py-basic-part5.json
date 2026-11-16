@@ -1,0 +1,98 @@
+[
+  {
+    "topicId": "py-basic-break",
+    "type": "single",
+    "question": "循环中 break 与 continue 的区别是？",
+    "code": null,
+    "options": ["break 结束整个循环，continue 只跳过本次", "两者效果完全相同，可互换", "break 跳过本次，continue 结束整个循环", "continue 只能在 while 循环里用"],
+    "answer": { "index": 0 },
+    "explain": "break 立即跳出整个循环，后续轮次不再执行；continue 只跳过本轮剩余语句，回到循环开头继续下一轮。两者对 for 和 while 都适用。找到目标就 break、遇到不合格数据就 continue，是最常见的两种用法。",
+    "tags": ["循环", "break"],
+    "difficulty": 1,
+    "sourcePoint": "break 与 continue 的区别"
+  },
+  {
+    "topicId": "py-basic-break",
+    "type": "judge",
+    "question": "当循环正常结束（没有被 break 打断）时，for/while 的 else 子句会执行。",
+    "code": null,
+    "options": null,
+    "answer": { "value": true },
+    "explain": "循环的 else 与「是否被 break 打断」绑定：循环因条件不满足或迭代耗尽而自然结束时执行 else；被 break 提前终止则跳过 else。判断素数、查找元素等「找到就 break、没找到走 else」的场景是它的经典用途。",
+    "tags": ["循环", "else 子句"],
+    "difficulty": 2,
+    "sourcePoint": "循环 else 子句的触发条件"
+  },
+  {
+    "topicId": "py-basic-break",
+    "type": "single",
+    "question": "for/while 的 else 子句最典型的用途是？",
+    "code": null,
+    "options": ["替代 try/except 捕获异常", "找到就 break，else 处理没找到", "提高循环的整体执行速度", "只是语法糖，没有实际作用"],
+    "answer": { "index": 1 },
+    "explain": "以判断素数为例：for 遍历可能的因子，找到因子就 break；循环自然结束（else）说明没找到因子，即可判定为素数。没有循环 else 时，往往需要额外引入标志变量记录「是否找到」，else 子句把这个模式收敛成了一处结构。",
+    "tags": ["循环", "else 子句"],
+    "difficulty": 2,
+    "sourcePoint": "循环 else 子句的触发条件"
+  },
+  {
+    "topicId": "py-basic-break",
+    "type": "single",
+    "question": "下列哪个循环一定会成为死循环？",
+    "code": null,
+    "options": ["while i < 10: i += 1", "for x in range(10): pass", "while False: pass", "while True: 且循环体里没有 break"],
+    "answer": { "index": 3 },
+    "explain": "while True 的条件永远为真，循环体里又没有 break（或 return、异常）打断，就会无限执行下去。避免死循环要检查两点：条件表达式里的变量是否被正确更新、退出条件是否真的能到达。调试时先用 print 观察循环变量是最直接的排障手段。",
+    "tags": ["循环", "死循环"],
+    "difficulty": 2,
+    "sourcePoint": "避免死循环的常见手段"
+  },
+  {
+    "topicId": "py-basic-io",
+    "type": "single",
+    "question": "print('a', 'b') 的输出结果是？",
+    "code": null,
+    "options": ["ab（无空格）", "a b（中间一个空格）", "a,b（用逗号分隔）", "报 TypeError"],
+    "answer": { "index": 1 },
+    "explain": "print 可以接受任意多个值，默认用空格分隔（sep=' '），并在结尾追加换行（end='\\n'）。想改分隔符写 print('a', 'b', sep='-') 得到 a-b；想去掉结尾换行写 end=''。",
+    "tags": ["输入输出", "print"],
+    "difficulty": 1,
+    "sourcePoint": "print 的多值输出"
+  },
+  {
+    "topicId": "py-basic-io",
+    "type": "fill",
+    "question": "想让两次 print 的内容输出在同一行（第一次 print 不换行），应设置 print 的参数 ____=''。",
+    "code": null,
+    "options": null,
+    "answer": { "accept": ["end"] },
+    "explain": "print 默认在末尾输出换行符，因为 end 参数的默认值是 '\\n'。把它改成空串（end=''）或空格、制表符，后续输出就会接在同一行。配合 sep 控制值之间的分隔，可以实现大多数命令行排版需求。",
+    "tags": ["输入输出", "print"],
+    "difficulty": 1,
+    "sourcePoint": "print 的多值输出"
+  },
+  {
+    "topicId": "py-basic-io",
+    "type": "single",
+    "question": "name = '李明'; age = 20，f'{name}今年{age}岁' 的值是？",
+    "code": null,
+    "options": ["报 SyntaxError", "李明今年20岁", "原样输出带花括号的文本", "name今年age岁"],
+    "answer": { "index": 1 },
+    "explain": "以 f 开头的字符串是 f-string：花括号里的表达式会被求值并替换进字符串，因此得到「李明今年20岁」。花括号里可以放任意表达式，如 f'{age + 1}岁'；去掉 f 前缀，花括号就只是普通字符。",
+    "tags": ["输入输出", "f-string"],
+    "difficulty": 1,
+    "sourcePoint": "f-string 格式化"
+  },
+  {
+    "topicId": "py-basic-io",
+    "type": "single",
+    "question": "f'{3.14159:.2f}' 的结果是？",
+    "code": null,
+    "options": ["'3.14159'", "'3.14'", "'3.15'", "报 ValueError"],
+    "answer": { "index": 1 },
+    "explain": "花括号内冒号之后是格式说明符：.2f 表示按定点小数保留两位，3.14159 四舍五入为 3.14。常用说明符还有 >10（宽度 10 右对齐）、.3s（截取 3 个字符）、,（千分位），足以覆盖日常排版。",
+    "tags": ["输入输出", "格式说明符"],
+    "difficulty": 2,
+    "sourcePoint": "格式说明符控制精度与对齐"
+  }
+]

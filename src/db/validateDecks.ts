@@ -56,6 +56,10 @@ const minimumCards: Record<string, number> = {
   'llm-advanced': 250,
   'agent-basic': 250,
   'agent-advanced': 250,
+  'py-basic': 60,
+  'py-advanced': 60,
+  'py-builtins': 40,
+  'py-internals': 45,
 };
 
 function validateSingleAnswerDistribution(cards: unknown[]): string[] {

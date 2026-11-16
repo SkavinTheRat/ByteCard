@@ -1,0 +1,1578 @@
+{
+  "cards": [
+    {
+      "id": "py-basic-001",
+      "type": "single",
+      "question": "下列哪个值在布尔判断中被视为 False（假值）？",
+      "code": null,
+      "options": [
+        "字符串 '0'",
+        "数字 0",
+        "列表 [0]",
+        "字符串 'False'"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "假值包括 False、None、数值 0、空字符串 '' 以及空容器（[]、{}、()、set()）。'0' 和 'False' 都是非空字符串，[0] 是含一个元素的列表，它们都为 True。判断依据是「空或零为假」，与字面长什么样无关。",
+      "tags": [
+        "布尔",
+        "真值规则"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-002",
+      "type": "judge",
+      "question": "表达式 3 < 5 < 7 在 Python 中合法，并且等价于 (3 < 5) and (5 < 7)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "Python 支持链式比较：a < b < c 会按 (a < b) and (b < c) 求值，并且带有短路特性。这与 C/Java 不同——在那里 3 < 5 先算出 1 或 true 再与 7 比较，含义完全走样。",
+      "tags": [
+        "比较运算",
+        "链式比较"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-003",
+      "type": "single",
+      "question": "判断变量 x 是否为 None，推荐的写法是？",
+      "code": null,
+      "options": [
+        "x == None",
+        "x = None",
+        "x is None",
+        "x.equals(None)"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "None 是单例对象，全程序只有一个，判断时应使用 is 比较同一性。x == None 依赖类的 __eq__ 实现，可能被自定义类改写出意外结果；x = None 是赋值而不是比较；Python 对象没有 equals 方法，那是 Java 的写法。",
+      "tags": [
+        "None",
+        "is 判断"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-004",
+      "type": "single",
+      "question": "表达式 0 or 'hello' 与 '' or [] 的值分别是？",
+      "code": null,
+      "options": [
+        "0 和空字符串 ''",
+        "'hello' 和空列表 []",
+        "True 和 False",
+        "'hello' 和空字符串 ''"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "or 是短路运算：从左往右返回第一个真值，如果全是假值就返回最后一个。0 为假，所以第一个式子返回 'hello'；'' 为假，第二个式子返回最后的 []。and 正好相反，返回第一个假值或最后一个真值。",
+      "tags": [
+        "逻辑运算",
+        "短路求值"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-005",
+      "type": "single",
+      "question": "循环中 break 与 continue 的区别是？",
+      "code": null,
+      "options": [
+        "break 结束整个循环，continue 只跳过本次",
+        "两者效果完全相同，可互换",
+        "break 跳过本次，continue 结束整个循环",
+        "continue 只能在 while 循环里用"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "break 立即跳出整个循环，后续轮次不再执行；continue 只跳过本轮剩余语句，回到循环开头继续下一轮。两者对 for 和 while 都适用。找到目标就 break、遇到不合格数据就 continue，是最常见的两种用法。",
+      "tags": [
+        "循环",
+        "break"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-006",
+      "type": "judge",
+      "question": "当循环正常结束（没有被 break 打断）时，for/while 的 else 子句会执行。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "循环的 else 与「是否被 break 打断」绑定：循环因条件不满足或迭代耗尽而自然结束时执行 else；被 break 提前终止则跳过 else。判断素数、查找元素等「找到就 break、没找到走 else」的场景是它的经典用途。",
+      "tags": [
+        "循环",
+        "else 子句"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-007",
+      "type": "single",
+      "question": "for/while 的 else 子句最典型的用途是？",
+      "code": null,
+      "options": [
+        "替代 try/except 捕获异常",
+        "找到就 break，else 处理没找到",
+        "提高循环的整体执行速度",
+        "只是语法糖，没有实际作用"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "以判断素数为例：for 遍历可能的因子，找到因子就 break；循环自然结束（else）说明没找到因子，即可判定为素数。没有循环 else 时，往往需要额外引入标志变量记录「是否找到」，else 子句把这个模式收敛成了一处结构。",
+      "tags": [
+        "循环",
+        "else 子句"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-008",
+      "type": "single",
+      "question": "下列哪个循环一定会成为死循环？",
+      "code": null,
+      "options": [
+        "while i < 10: i += 1",
+        "for x in range(10): pass",
+        "while False: pass",
+        "while True: 且循环体里没有 break"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "while True 的条件永远为真，循环体里又没有 break（或 return、异常）打断，就会无限执行下去。避免死循环要检查两点：条件表达式里的变量是否被正确更新、退出条件是否真的能到达。调试时先用 print 观察循环变量是最直接的排障手段。",
+      "tags": [
+        "循环",
+        "死循环"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-009",
+      "type": "single",
+      "question": "表达式 [x * x for x in range(4)] 的结果是？",
+      "code": null,
+      "options": [
+        "[1, 4, 9, 16]",
+        "[0, 1, 2, 3]",
+        "[0, 1, 4, 9]",
+        "报 SyntaxError"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "列表推导式依次从 range(4)（即 0、1、2、3）取出 x，计算 x * x 后收集成新列表，得到 [0, 1, 4, 9]。推导式的执行顺序是「先 for 后表达式」，理解为把 for 循环的结果逐个装进列表。",
+      "tags": [
+        "推导式",
+        "列表"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-010",
+      "type": "single",
+      "question": "表达式 [x for x in range(6) if x % 2 == 0] 的结果是？",
+      "code": null,
+      "options": [
+        "[1, 3, 5]",
+        "[0, 1, 2, 3, 4, 5]",
+        "[2, 4, 6]",
+        "[0, 2, 4]"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "末尾的 if 是筛选条件：只有让条件为真的元素才会进入结果。range(6) 中满足偶数条件的是 0、2、4。条件放在 for 之后、表达式位置只写 x 时，做的就是「过滤」；想对每个元素做变换，把 x 换成计算式即可。",
+      "tags": [
+        "推导式",
+        "筛选"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-011",
+      "type": "fill",
+      "question": "已有 d = {'a': 1, 'b': 2}，想得到键值互换的新字典 {1: 'a', 2: 'b'}，写 {v: k for k, v in d.____()}。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "items"
+        ]
+      },
+      "explain": "d.items() 产出 (键, 值) 对，循环中用 k, v 解包后按 {v: k ...} 组装，就把值变成键、键变成值。字典推导式的骨架与列表推导式相同，只是结果用花括号并以 k: v 的形式给出每个元素。",
+      "tags": [
+        "推导式",
+        "字典"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-012",
+      "type": "single",
+      "question": "下列哪段代码与 [x + 1 for x in nums] 完全等价？",
+      "code": null,
+      "options": [
+        "先建空列表，循环中逐个执行 append(x + 1)",
+        "直接对整个列表计算 nums + 1",
+        "循环中写 x + 1 但不保存结果",
+        "for x in nums: nums[0] = x + 1"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "推导式本质是一个「建空列表 → 遍历 → 逐个 append」的语法糖，因此第一种写法与之完全等价。nums + 1 对列表是非法运算（列表只能与列表相加做拼接）；只计算不保存会丢弃结果；改 nums[0] 则破坏了原列表且逻辑不同。",
+      "tags": [
+        "推导式",
+        "等价改写"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-013",
+      "type": "fill",
+      "question": "把字符串 '42' 转换成整数，应当调用 ____('42')。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "int"
+        ]
+      },
+      "explain": "int('42') 把数字字符串解析为整数 42。类似的转换函数还有 float('3.14') 转浮点、str(42) 转字符串。类型转换在 Python 里基本都是「用类型名当函数调用」，转换失败会抛出 ValueError。",
+      "tags": [
+        "类型转换",
+        "int"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-014",
+      "type": "single",
+      "question": "表达式 int('3.5') 的结果是什么？",
+      "code": null,
+      "options": [
+        "得到整数 3（向下取整）",
+        "得到整数 4（四舍五入）",
+        "得到浮点数 3.5",
+        "抛出 ValueError"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "int() 解析字符串时只接受整数字面形式，'3.5' 带小数点会直接抛 ValueError。注意区分：int(3.5) 是对浮点数截断取整得 3，这是合法的；想得到 3.5 应使用 float('3.5')。",
+      "tags": [
+        "类型转换",
+        "异常"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-015",
+      "type": "single",
+      "question": "表达式 True + True + 1 的值是？",
+      "code": null,
+      "options": [
+        "3",
+        "2",
+        "'TrueTrue1'",
+        "抛出 TypeError"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "bool 是 int 的子类，True 的值就是 1、False 就是 0，可以直接参与算术运算，因此 True + True + 1 等于 3。这种隐式转换也解释了为什么 sum(bool_list) 常用来统计满足条件的元素个数。",
+      "tags": [
+        "类型转换",
+        "隐式转换"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-016",
+      "type": "single",
+      "question": "关于内置函数 input()，下列说法正确的是？",
+      "code": null,
+      "options": [
+        "返回类型随用户输入内容自动变化",
+        "input 可以直接返回 int 类型",
+        "input 在 Python 3 中已被移除",
+        "返回值总是 str，需要数值时要显式转换"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "input() 无论用户输入什么都返回 str。想要数字必须显式转换，例如 age = int(input('年龄：'))。如果用户输入的不是合法数字，int() 会抛 ValueError，健壮程序应当捕获或先校验，这是新手最常见的崩溃点之一。",
+      "tags": [
+        "input",
+        "类型转换"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-017",
+      "type": "single",
+      "question": "下列哪个对象不能作为字典的键？",
+      "code": null,
+      "options": [
+        "字符串 'name'",
+        "数字 42",
+        "元组 (1, 2)",
+        "列表 [1, 2]"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "字典的键必须可哈希，即可变对象不能当键。字符串、数字、元组（且元组内元素也可哈希）都可以；列表是可变对象，作为键会抛 TypeError: unhashable type。想表达「一组值当键」，应先转成元组。",
+      "tags": [
+        "字典",
+        "键的类型"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-018",
+      "type": "single",
+      "question": "d = {'a': 1}; d['a'] = 2; d['b'] = 3 之后，d 的值是？",
+      "code": null,
+      "options": [
+        "{'a': 1, 'b': 3}",
+        "{'a': 2, 'b': 3}",
+        "报 KeyError",
+        "{'a': 2}"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "对已有键赋值是「改」，对新键赋值是「增」，同一个键在字典里只会保留一份。因此 d['a'] = 2 覆盖了原来的 1，d['b'] = 3 新增一个键值对，最终得到 {'a': 2, 'b': 3}。",
+      "tags": [
+        "字典",
+        "增删改查"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-019",
+      "type": "fill",
+      "question": "读取字典里可能不存在的键，又不想触发 KeyError，应使用 d.____('key', 0)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "get"
+        ]
+      },
+      "explain": "d.get('key', 0) 在键存在时返回对应值，不存在时返回默认值 0（不写默认值则返回 None）。相比之下 d['key'] 在键不存在时直接抛 KeyError。统计词频、按组归并等场景里 get 是最常用的字典方法。",
+      "tags": [
+        "字典",
+        "get"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-020",
+      "type": "multi",
+      "question": "下列哪些是遍历字典的正确方式？",
+      "code": null,
+      "options": [
+        "for k in d: 依次得到每个键",
+        "for k, v in d.items(): 同时得到键和值",
+        "for v in d.values(): 依次得到每个值",
+        "for k, v in d: 直接对字典解包出键值对"
+      ],
+      "answer": {
+        "indices": [
+          0,
+          1,
+          2
+        ]
+      },
+      "explain": "直接迭代字典得到的是键；d.items() 产出 (键, 值) 对，可同时解包；d.values() 只产出值，d.keys() 只产出键。for k, v in d 不合法——字典迭代出来的是单个键，无法拆成两个变量，会抛 ValueError。",
+      "tags": [
+        "字典",
+        "遍历"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-021",
+      "type": "single",
+      "question": "关于 Python 字典（dict），下列说法正确的是？",
+      "code": null,
+      "options": [
+        "按键值对存储，通过键可以快速查到值",
+        "允许两个完全相同的键同时存在",
+        "任何版本都保证元素按插入顺序排列",
+        "所有值必须是同一种数据类型"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "dict 底层是哈希表，按键查找平均 O(1)。键唯一，重复赋值只会覆盖；值可以是任意类型、互相不同。插入顺序是从 Python 3.7 起才成为语言保证的，更早版本不保证顺序。",
+      "tags": [
+        "字典",
+        "基本概念"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-022",
+      "type": "single",
+      "question": "关于 if/elif/else 结构，下列说法正确的是？",
+      "code": null,
+      "options": [
+        "else 分支必须写出来",
+        "elif 最多只能写一个",
+        "elif 在前面条件都不成立时才判断",
+        "if 后面的条件必须加括号"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "Python 按从上到下的顺序判断条件，命中第一个真条件就执行对应块并跳过其余分支，elif 可以有任意多个，else 可省略。条件不需要括号（加了也合法），这是与 C/Java 的表面差异之一。",
+      "tags": [
+        "分支",
+        "elif"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-023",
+      "type": "fill",
+      "question": "把分支写成一行：result = 'pos' ____ x > 0 else 'non-pos'，横线处应填哪个关键字？",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "if"
+        ]
+      },
+      "explain": "条件表达式（三元写法）的结构是「值1 if 条件 else 值2」：条件为真取值1，否则取值2。它本身是一个表达式，可以直接参与赋值或放进更大的表达式里，适合简单的二选一；分支逻辑复杂时仍应使用多行的 if/else 保持可读。",
+      "tags": [
+        "分支",
+        "条件表达式"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-024",
+      "type": "judge",
+      "question": "在 if 语句中，空列表 [] 作为条件等价于 False。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "if 会把条件表达式转成布尔值：空容器（[]、{}、()、set()、''）、数值 0、None 都被视为假，非空容器与非零数值为真。因此 if items: 是「列表非空才处理」的惯用写法，比 if len(items) > 0: 更简洁。",
+      "tags": [
+        "分支",
+        "真值规则"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-025",
+      "type": "single",
+      "question": "score = 85，执行 if score >= 60: 记'及格' elif score >= 90: 记'优秀' else: 记'不及格'，结果是？",
+      "code": null,
+      "options": [
+        "优秀",
+        "及格",
+        "不及格",
+        "报 SyntaxError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "条件按书写顺序匹配，85 先命中 >= 60，后面的「优秀」分支根本不会被判断——这是一个典型的条件顺序 bug。划分区间时应当从高到低写（先 >= 90 再 >= 60），或显式写出区间下界，避免宽条件把窄条件挡住。",
+      "tags": [
+        "分支",
+        "条件顺序"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-026",
+      "type": "single",
+      "question": "print('a', 'b') 的输出结果是？",
+      "code": null,
+      "options": [
+        "ab（无空格）",
+        "a b（中间一个空格）",
+        "a,b（用逗号分隔）",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "print 可以接受任意多个值，默认用空格分隔（sep=' '），并在结尾追加换行（end='\\n'）。想改分隔符写 print('a', 'b', sep='-') 得到 a-b；想去掉结尾换行写 end=''。",
+      "tags": [
+        "输入输出",
+        "print"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-027",
+      "type": "fill",
+      "question": "想让两次 print 的内容输出在同一行（第一次 print 不换行），应设置 print 的参数 ____=''。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "end"
+        ]
+      },
+      "explain": "print 默认在末尾输出换行符，因为 end 参数的默认值是 '\\n'。把它改成空串（end=''）或空格、制表符，后续输出就会接在同一行。配合 sep 控制值之间的分隔，可以实现大多数命令行排版需求。",
+      "tags": [
+        "输入输出",
+        "print"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-028",
+      "type": "single",
+      "question": "name = '李明'; age = 20，f'{name}今年{age}岁' 的值是？",
+      "code": null,
+      "options": [
+        "报 SyntaxError",
+        "李明今年20岁",
+        "原样输出带花括号的文本",
+        "name今年age岁"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "以 f 开头的字符串是 f-string：花括号里的表达式会被求值并替换进字符串，因此得到「李明今年20岁」。花括号里可以放任意表达式，如 f'{age + 1}岁'；去掉 f 前缀，花括号就只是普通字符。",
+      "tags": [
+        "输入输出",
+        "f-string"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-029",
+      "type": "single",
+      "question": "f'{3.14159:.2f}' 的结果是？",
+      "code": null,
+      "options": [
+        "'3.14159'",
+        "'3.14'",
+        "'3.15'",
+        "报 ValueError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "花括号内冒号之后是格式说明符：.2f 表示按定点小数保留两位，3.14159 四舍五入为 3.14。常用说明符还有 >10（宽度 10 右对齐）、.3s（截取 3 个字符）、,（千分位），足以覆盖日常排版。",
+      "tags": [
+        "输入输出",
+        "格式说明符"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-030",
+      "type": "single",
+      "question": "从运行方式看，Python 属于哪一类语言？",
+      "code": null,
+      "options": [
+        "编译为机器码后直接执行的编译型语言",
+        "由解释器逐条执行的解释型语言",
+        "只能运行在浏览器里的网页脚本语言",
+        "必须先汇编再链接的低级语言"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "Python 源码由解释器读入并逐条执行（CPython 内部会先编译成字节码再解释），不需要像 C/C++ 那样预先编译链接成机器码。这带来开发快、可交互的优点，代价是纯解释执行通常比原生机器码慢。",
+      "tags": [
+        "语言特性",
+        "解释器"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-031",
+      "type": "single",
+      "question": "在交互式解释器（REPL）中输入 1 + 2 并回车，会发生什么？",
+      "code": null,
+      "options": [
+        "立即求值并显示 3，可继续输入",
+        "什么都不显示，直接跳过",
+        "报错，要求先写 print",
+        "生成一个可执行文件"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "REPL 是「读入—求值—打印—循环」的交互环境，每输入一条语句立即求值并把表达式结果显示出来，适合做快速试验。与之相对的是脚本方式：把代码存入 .py 文件后整体交给解释器按顺序执行，适合完整程序。",
+      "tags": [
+        "解释器",
+        "REPL"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-032",
+      "type": "judge",
+      "question": "可读性是 Python 设计哲学的重要目标，在解释器中执行 import this 可以看到《Python 之禅》。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "《Python 之禅》（The Zen of Python）由 Tim Peters 撰写，在解释器中执行 import this 即可查看。其中「优美优于丑陋」「明了优于晦涩」「可读性很重要」等条目直接塑造了 Python 的语法风格，例如强制缩进、拒绝过度技巧化的写法。",
+      "tags": [
+        "语言特性",
+        "Python之禅"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-033",
+      "type": "multi",
+      "question": "关于用 uv 管理 Python 项目，下列说法正确的有？",
+      "code": null,
+      "options": [
+        "uv 可以为项目创建虚拟环境",
+        "uv 可以安装并锁定第三方依赖版本",
+        "uv 会把依赖直接装进系统 Python，避免隔离",
+        "uv 用 pyproject.toml 记录项目依赖"
+      ],
+      "answer": {
+        "indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      "explain": "uv 是新一代 Python 项目管理工具：为每个项目创建独立虚拟环境，按 pyproject.toml 安装依赖并生成锁定文件，保证不同机器上环境一致。把依赖装进系统 Python 恰恰是虚拟环境要避免的做法，容易造成版本冲突与环境污染。",
+      "tags": [
+        "开发环境",
+        "uv"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-034",
+      "type": "single",
+      "question": "关于 Python 2 与 Python 3，下列说法正确的是？",
+      "code": null,
+      "options": [
+        "Python 2 仍在官方维护并推荐用于新项目",
+        "Python 3 与 Python 2 完全兼容，代码无需修改",
+        "Python 2 已停止官方维护，新代码应使用 Python 3",
+        "两者的 print 用法完全相同"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "Python 2 已于 2020 年停止官方维护，Python 3 是当前唯一推荐版本。两者并不完全兼容，典型差异包括 print 从语句变成函数、整数除法结果不同、字符串默认编码从 ASCII 转为 Unicode，老代码直接搬到 Python 3 常常需要修改。",
+      "tags": [
+        "语言特性",
+        "版本"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-035",
+      "type": "fill",
+      "question": "把多条 Python 语句保存在扩展名为 ____ 的文件中，就可以在终端用 python 命令整体运行。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          ".py",
+          "py"
+        ]
+      },
+      "explain": "Python 源文件约定使用 .py 扩展名。把语句写入 hello.py 后，在终端执行 python hello.py（Windows 也可用 py hello.py），解释器会从第一行开始顺序执行整个文件，这与 REPL 中逐条输入的交互方式互补。",
+      "tags": [
+        "开发环境",
+        "脚本运行"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-036",
+      "type": "single",
+      "question": "对 lst = [10, 20, 30, 40]，lst[-1] 的值是？",
+      "code": null,
+      "options": [
+        "40",
+        "10",
+        "30",
+        "越界，抛出 IndexError"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "负索引从右往左数：-1 是最后一个元素，-2 是倒数第二个。lst[-1] 等价于 lst[len(lst) - 1]，因此取到 40。下标从 0 开始的正索引与从 -1 开始的负索引可以混用，越界才会抛 IndexError。",
+      "tags": [
+        "列表",
+        "索引"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-037",
+      "type": "single",
+      "question": "lst = [1, 2]; lst.append([3, 4]) 之后，lst 的值是？",
+      "code": null,
+      "options": [
+        "一维列表 [1, 2, 3, 4]",
+        "两个子列表并排：[[1, 2], [3, 4]]",
+        "[1, 2] 里面套着子列表 [3, 4]",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "append 把参数整体当作一个元素追加到末尾，列表 [3, 4] 因此成为 lst 的第三个元素，结果是 [1, 2, [3, 4]]。想把另一个列表的元素逐个并入，应使用 extend 或 +=，它们做的是「展开合并」。",
+      "tags": [
+        "列表",
+        "append"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-038",
+      "type": "fill",
+      "question": "想把 [3, 4] 中的每个元素逐个追加到 lst 末尾（而不是作为一个整体），应调用 lst.____([3, 4])。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "extend"
+        ]
+      },
+      "explain": "extend 接受一个可迭代对象，把其中每个元素依次追加到列表末尾，[1, 2] 经过 extend([3, 4]) 变成 [1, 2, 3, 4]，效果与 += [3, 4] 相同。对比记忆：append 加一个整体，extend 加一批元素。",
+      "tags": [
+        "列表",
+        "extend"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-039",
+      "type": "single",
+      "question": "m = [[1, 2], [3, 4]]，表达式 m[1][0] 的值是？",
+      "code": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "列表可以嵌套：m[1] 先取到第二个子列表 [3, 4]，再对它取下标 [0] 得到 3。这种「逐层取下标」的方式也适用于列表套字典、字典套列表等任意组合结构。",
+      "tags": [
+        "列表",
+        "嵌套"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-040",
+      "type": "multi",
+      "question": "执行 a = [1, 2]; b = a; b.append(3) 后，下列说法正确的有？",
+      "code": null,
+      "options": [
+        "a 的值也变成 [1, 2, 3]",
+        "a 和 b 指向同一个列表对象",
+        "b = a 创建了列表的副本",
+        "想要独立副本可以用 a.copy()"
+      ],
+      "answer": {
+        "indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      "explain": "b = a 只是让两个名字绑定到同一个列表对象（别名），通过 b 做的原地修改从 a 也能看到。b = a 并不复制数据；要得到互不影响的副本，可用 a.copy()、a[:] 或 list(a)，嵌套结构还需要 copy.deepcopy。",
+      "tags": [
+        "列表",
+        "可变性",
+        "别名"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-041",
+      "type": "single",
+      "question": "count = 0; while count < 3: count += 1，循环体一共执行几次？",
+      "code": null,
+      "options": [
+        "2 次",
+        "4 次",
+        "无限次",
+        "3 次"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "while 每轮先检查条件再执行循环体：count 依次为 0、1、2 时条件成立，执行三次后 count 变为 3，条件不再成立，循环结束。计数变量在循环体内自增 1 是避免死循环的关键一步。",
+      "tags": [
+        "循环",
+        "while"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-042",
+      "type": "single",
+      "question": "for ch in 'abc': 循环中，ch 依次取到的值是？",
+      "code": null,
+      "options": [
+        "下标 0、1、2",
+        "ASCII 码 97、98、99",
+        "字符 'a'、'b'、'c'",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "for 直接遍历可迭代对象的元素：字符串按字符逐个给出，列表按元素逐个给出。想要「下标 + 元素」，用 enumerate('abc')；只想要下标序列，用 range(len('abc'))，不过直接遍历元素通常是更符合 Python 风格的写法。",
+      "tags": [
+        "循环",
+        "for"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-043",
+      "type": "fill",
+      "question": "range(1, 10, 2) 生成 1、3、5、7、9；想让序列从 10 倒数到 1，应写 range(10, 0, ____)。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "-1"
+        ]
+      },
+      "explain": "range(开始, 结束, 步长) 中结束值不包含在序列内，步长为负时从大到小生成。range(10, 0, -1) 给出 10、9、…、1；若要倒数到 0，结束值应写 -1。步长不能为 0，否则抛 ValueError。",
+      "tags": [
+        "循环",
+        "range"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-044",
+      "type": "single",
+      "question": "total = 0; for x in [1, 2, 3]: total += x，循环结束后 total 的值是？",
+      "code": null,
+      "options": [
+        "0",
+        "6",
+        "3",
+        "报 NameError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "这是经典的累加模式：循环前把累加器初始化为 0，循环中逐个把元素加进去，1 + 2 + 3 得到 6。同样的模式换个运算符就能做计数、乘积、拼接；忘记初始化 total = 0 会抛 NameError。",
+      "tags": [
+        "循环",
+        "累加"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-045",
+      "type": "single",
+      "question": "Python 中表达式 3 + 0.5 的结果类型是？",
+      "code": null,
+      "options": [
+        "int",
+        "float",
+        "str",
+        "类型不匹配，直接报错"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "int 与 float 混合运算时，Python 会把 int 隐式提升为 float 再计算，因此 3 + 0.5 的结果是浮点数 3.5。规则可以记为：只要参与运算的一方是 float，结果就是 float；两个 int 相除（/）的结果同样是 float。",
+      "tags": [
+        "数字类型",
+        "类型提升"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-046",
+      "type": "single",
+      "question": "表达式 7 // 2 与 7 % 2 的值分别是？",
+      "code": null,
+      "options": [
+        "3 和 1",
+        "3.5 和 1",
+        "4 和 1",
+        "3 和 0"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "// 是整除（向下取整的商），7 // 2 得 3；% 是取余，7 % 2 得 1，两者满足关系 7 = 3 * 2 + 1。注意 / 是真正的除法，7 / 2 返回浮点数 3.5，与整除不是一回事。",
+      "tags": [
+        "运算符",
+        "整除取余"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-047",
+      "type": "single",
+      "question": "为什么 0.1 + 0.2 == 0.3 在 Python 中结果是 False？",
+      "code": null,
+      "options": [
+        "这是 Python 解释器的 bug",
+        "整数运算发生了溢出",
+        "浮点数二进制近似存储，有微小误差",
+        "== 不能用来比较浮点数"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "float 遵循 IEEE 754 标准，0.1、0.2 这类十进制小数在二进制下是无限循环的，只能近似存储，相加后得到约 0.30000000000000004，与 0.3 的近似值不相等。比较浮点数应使用 math.isclose() 或设置容差，而不是直接用 ==。",
+      "tags": [
+        "浮点数",
+        "精度"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-048",
+      "type": "multi",
+      "question": "关于 Python 的数字类型，下列说法正确的有？",
+      "code": null,
+      "options": [
+        "int 可以表示任意大的整数",
+        "复数字面量可以写成 3 + 4j",
+        "float 能精确表示所有十进制小数",
+        "大整数运算比普通小整数慢"
+      ],
+      "answer": {
+        "indices": [
+          0,
+          1,
+          3
+        ]
+      },
+      "explain": "Python 的 int 按需扩展，可表示任意大整数（只受内存限制），但大整数运算相对较慢，课件建议数值范围固定时可考虑 NumPy 加速；复数用 3 + 4j 表示，类型是 complex；float 基于 IEEE 754 二进制浮点，只能近似表示大多数小数。",
+      "tags": [
+        "数字类型",
+        "大整数",
+        "复数"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-049",
+      "type": "single",
+      "question": "s = {1, 2, 2, 3}，len(s) 的值是？",
+      "code": null,
+      "options": [
+        "4",
+        "2",
+        "报 TypeError",
+        "3"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "集合自动去重：字面量里的两个 2 只会保留一个，因此 s 实际是 {1, 2, 3}，长度为 3。利用这个特性，set(lst) 常被用来给列表去重，但要注意集合是无序的，去重后原顺序不保证保留。",
+      "tags": [
+        "集合",
+        "去重"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-050",
+      "type": "single",
+      "question": "表达式 {1, 2, 3} & {2, 3, 4} 的结果是？",
+      "code": null,
+      "options": [
+        "{1, 2, 3, 4}",
+        "{2, 3}",
+        "{1, 4}",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "& 是交集：两个集合共有的元素，即 {2, 3}。相关运算符还有 |（并集，全部元素）、-（差集，左边独有的元素）、^（对称差集，只在一边出现的元素）。这些运算都返回新集合，不修改原集合。",
+      "tags": [
+        "集合",
+        "交并差"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-051",
+      "type": "judge",
+      "question": "列表可以直接作为集合的元素。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": false
+      },
+      "explain": "集合元素必须可哈希，而列表是可变对象，不可哈希，{[1, 2]} 会抛 TypeError: unhashable type。想把「一组值」放进集合，应改用不可变的元组。同理，集合也不能作为另一个集合的元素，但 frozenset 可以。",
+      "tags": [
+        "集合",
+        "可哈希"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-052",
+      "type": "single",
+      "question": "关于 Python 集合（set），下列说法正确的是？",
+      "code": null,
+      "options": [
+        "元素有序且允许重复",
+        "支持用下标 s[0] 访问元素",
+        "元素无序、不重复，基于哈希实现",
+        "空集合可以直接写成 {}"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "set 基于哈希表：元素无序、不重复，成员判断 in 平均 O(1)，因此不支持按下标访问。创建空集合必须写 set()——{} 是空字典，这是从「字典先于集合出现」的历史沿下来的语法。",
+      "tags": [
+        "集合",
+        "基本概念"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-053",
+      "type": "single",
+      "question": "s = 'python'，表达式 s[1] 与 s[-2] 的值分别是？",
+      "code": null,
+      "options": [
+        "'y' 和 'o'",
+        "'p' 和 'n'",
+        "'y' 和 'n'",
+        "'o' 和 'y'"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "正索引从 0 开始往右数，s[1] 是第二个字符 'y'；负索引从 -1 开始往左数，s[-2] 是倒数第二个字符 'o'。字符串、列表、元组都遵循同一套索引规则。",
+      "tags": [
+        "索引",
+        "序列"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-054",
+      "type": "fill",
+      "question": "取列表 lst 的前三个元素（下标 0、1、2），切片写法是 lst[____]。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          ":3",
+          "0:3"
+        ]
+      },
+      "explain": "切片的完整形式是 [开始:结束:步长]，结束下标不包含在结果里，因此 lst[:3] 取下标 0、1、2。开始为 0 可以省略；同理 lst[3:] 表示从下标 3 到末尾，lst[:] 得到整份浅拷贝。",
+      "tags": [
+        "切片",
+        "序列"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-055",
+      "type": "single",
+      "question": "lst = [1, 2, 3]，表达式 lst[1:100] 的结果是？",
+      "code": null,
+      "options": [
+        "抛出 IndexError",
+        "[2, 3]",
+        "[1, 2, 3]",
+        "[2, 3, None]"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "切片对越界非常宽容：结束下标超出范围时自动截断到末尾，返回 [2, 3]，不会报错。只有「单元素下标」越界（如 lst[100]）才抛 IndexError。写切片时通常不需要先做长度检查，这是与单下标访问的重要区别。",
+      "tags": [
+        "切片",
+        "越界"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-056",
+      "type": "single",
+      "question": "表达式 [1, 2, 3, 4][::-1] 的结果是？",
+      "code": null,
+      "options": [
+        "[4, 3, 2, 1]",
+        "[1, 2, 3, 4]",
+        "报 ValueError",
+        "[4]"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "步长为 -1 表示从右往左取元素，省略开始与结束表示覆盖整个序列，于是得到反转后的新列表 [4, 3, 2, 1]。字符串同理：'abc'[::-1] 得到 'cba'。这是 Python 里最常用的反转写法。",
+      "tags": [
+        "切片",
+        "反转"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-057",
+      "type": "single",
+      "question": "下列哪些写法可以创建包含换行的字符串？",
+      "code": null,
+      "options": [
+        "'a\\nb' 与三引号都可以",
+        "只有三引号字符串才可以",
+        "只有双引号字符串才可以",
+        "任何写法都不行"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "转义序列 \\n 在普通单双引号字符串里就表示换行；三引号（''' 或 \"\"\"）字符串则允许直接书写多行内容，其中的回车会原样保留。两种写法得到的是同一种 str 对象，引号形式不影响字符串的类型。",
+      "tags": [
+        "字符串",
+        "转义字符"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-058",
+      "type": "single",
+      "question": "表达式 'ab' * 3 的结果是？",
+      "code": null,
+      "options": [
+        "'ab3'",
+        "'aabb'",
+        "报 TypeError",
+        "'ababab'"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "字符串支持两个序列运算：+ 做拼接，* 做重复。'ab' * 3 把 'ab' 重复三次得到 'ababab'。字符串不能与整数相加，'ab' + 3 才会抛 TypeError，需要先 str(3) 转换。",
+      "tags": [
+        "字符串",
+        "运算符"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-059",
+      "type": "fill",
+      "question": "想让字符串里的反斜杠不被当作转义字符，可以在引号前加前缀 ____。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "accept": [
+          "r",
+          "R"
+        ]
+      },
+      "explain": "原始字符串 r'...' 中的反斜杠按字面保留，常用于 Windows 路径（r'C:\\new' 与 r'C:\\new' 之争因此消失）和正则表达式。普通字符串里 \\n 表示换行、\\\\ 才表示一个真正的反斜杠，写路径时容易踩坑。",
+      "tags": [
+        "字符串",
+        "原始字符串"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-060",
+      "type": "single",
+      "question": "执行 s = 'abc' 后，下列哪个操作会抛出异常？",
+      "code": null,
+      "options": [
+        "读取 s + 'd' 拼接结果",
+        "读取 s[0] 下标元素",
+        "执行 s[0] = 'A' 赋值",
+        "调用 len(s) 求长度"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "字符串是不可变对象：读取下标、拼接、求长度都合法，但试图给 s[0] 赋值会抛出 TypeError。要「修改」字符串只能构造新对象，例如 s = 'A' + s[1:]，原来的 'abc' 对象本身不变。",
+      "tags": [
+        "字符串",
+        "不可变性"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-061",
+      "type": "single",
+      "question": "「计算思维」（Computational Thinking）这一概念最早由谁在 2006 年《ACM 会刊》上系统阐述？",
+      "code": null,
+      "options": [
+        "艾伦·图灵",
+        "周以真",
+        "高德纳",
+        "吉多·范罗苏姆"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "2006 年 CMU 的周以真（Jeannette Wing）教授在《ACM 会刊》发表文章《计算思维》，提出计算思维是运用计算机科学的基本概念进行问题求解、系统设计和理解人类行为的思维方式。它把程序设计学习的意义从「学一门语言」提升到「学一种思考方式」。",
+      "tags": [
+        "计算思维",
+        "程序设计概念"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-062",
+      "type": "judge",
+      "question": "按照课程观点，智能体时代程序设计的最小工作单元正从「一行代码」变成「一个任务」。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "补全时代 AI 的产出粒度是一行代码或一个函数，人仍逐字审查；上下文时代 AI 能读取整个仓库、跨文件修改；进入智能体时代后，人把任务整体交给 AI 执行，自己负责定义任务与验收结果，工作单元因此上移为「任务」。",
+      "tags": [
+        "计算思维",
+        "智能体"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-063",
+      "type": "single",
+      "question": "在「人负责问题，AI 负责实现」的新分工中，下列哪项工作更适合交给 AI？",
+      "code": null,
+      "options": [
+        "需求拆解与任务分析",
+        "技术栈选型与权衡",
+        "按明确指令生成实现代码",
+        "创造性问题求解"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "需求拆解、代码审查、系统设计、创造性求解被列为人的职责，因为它们需要判断与担责；AI 适合在清晰指令下完成实现、调试、提交等可验证的执行性工作。课程强调「可验证性决定可委托性」：越能被自动验证的事，越适合交给智能体。",
+      "tags": [
+        "智能体",
+        "人机分工"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-064",
+      "type": "single",
+      "question": "课程认为 AI 编程普及之后，学习程序设计为什么反而更重要？",
+      "code": null,
+      "options": [
+        "语法知识将会成为稀缺资源",
+        "手写代码会比 AI 更快",
+        "审查验收 AI 产出靠程序设计素养",
+        "编程语言数量将大幅增加"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "AI 出错是常态，人需要审查其产出、重新引导并验收结果，这些能力恰恰建立在程序设计训练之上；同时需求拆解与系统设计本身也被视作程序设计。因此智能体时代不是「不用学」，而是学习重心从写代码转向定义问题与把关质量。",
+      "tags": [
+        "计算思维",
+        "学习动机"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-065",
+      "type": "judge",
+      "question": "元组创建之后，不能再增删或替换其中的元素。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": true
+      },
+      "explain": "tuple 是不可变序列，创建后不能增、删、改元素，对 t[0] 赋值会抛 TypeError。注意细节：如果某个元素本身是可变对象（例如列表），该列表内部仍可以修改——不可变的是「绑定关系」，不保证元素内部不被改动。",
+      "tags": [
+        "元组",
+        "不可变性"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-066",
+      "type": "single",
+      "question": "下列哪种场景更适合用元组而不是列表？",
+      "code": null,
+      "options": [
+        "需要频繁增删元素的场景",
+        "需要反复排序的场景",
+        "存储百万级数据的场景",
+        "数据不应被修改，或用作字典键"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "元组不可变，因此可哈希，能作为字典的键或集合元素，也能向调用者传达「这份数据不该被改」的意图；列表可变，适合需要增删改的场景。两者的读取性能差异很小，选择依据主要是语义而非速度。",
+      "tags": [
+        "元组",
+        "数据结构选择"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-067",
+      "type": "single",
+      "question": "执行 x, y = (3, 5) 之后，y 的值是？",
+      "code": null,
+      "options": [
+        "5",
+        "3",
+        "(3, 5)",
+        "报 TypeError"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "这是序列解包：右边元组的元素按位置依次赋给左边的名字，x 得 3、y 得 5。左右数量必须一致（或用 * 收集多余项）。利用解包可以一行完成交换：a, b = b, a，无需临时变量。",
+      "tags": [
+        "元组",
+        "解包"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-068",
+      "type": "single",
+      "question": "执行 x = 5 之后，对变量 x 最准确的理解是？",
+      "code": null,
+      "options": [
+        "x 是一块固定存放整数的内存盒子",
+        "x 是一个名字，被绑定到值为 5 的对象上",
+        "x 是常量，之后不能再赋值",
+        "x 的类型必须在赋值前声明"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "Python 的变量是「名字绑定到对象」：x = 5 先得到整数对象 5，再把名字 x 贴上去。之后 x = 'hello' 合法，x 改为绑定字符串对象，类型随对象走、无需事先声明，这就是动态类型的含义。",
+      "tags": [
+        "变量",
+        "动态类型"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-069",
+      "type": "single",
+      "question": "下列哪个是合法的 Python 变量名？",
+      "code": null,
+      "options": [
+        "2count",
+        "my-var",
+        "_total",
+        "class"
+      ],
+      "answer": {
+        "index": 2
+      },
+      "explain": "标识符只能由字母、数字、下划线组成，且不能以数字开头，因此 2count 非法；连字符会被当成减号，my-var 非法；class 是关键字不能用作变量名。以下划线开头的 _total 完全合法，还常用于表示「内部使用」的约定。",
+      "tags": [
+        "变量",
+        "命名规则"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-070",
+      "type": "single",
+      "question": "关于 Python 的注释，下列说法正确的是？",
+      "code": null,
+      "options": [
+        "单行注释用 // 开头",
+        "多行注释必须用三引号写在字符串里才算注释",
+        "注释会增加程序的运行开销",
+        "# 之后到行尾的内容会被解释器忽略"
+      ],
+      "answer": {
+        "index": 3
+      },
+      "explain": "Python 的单行注释以 # 开始，# 到行尾的内容会被解释器完全忽略，也不产生运行开销。Python 没有独立的块注释语法，连续多行 # 是惯例；三引号字符串本质是字符串字面量，只是未被使用时效果接近注释。",
+      "tags": [
+        "注释",
+        "语法基础"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-071",
+      "type": "judge",
+      "question": "在 Python 中，缩进只是排版习惯，不缩进的代码也能正常运行。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": false
+      },
+      "explain": "缩进是 Python 语法的一部分：if、for、def 等语句用冒号加缩进块来表示从属关系，同一层级的语句必须有相同缩进。缩进错误或混用 Tab 与空格会直接抛出 IndentationError，因此「不缩进也能运行」在 Python 中不成立。",
+      "tags": [
+        "缩进",
+        "语法基础"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-072",
+      "type": "single",
+      "question": "「Vibe Coding（氛围编程）」最接近下列哪种开发方式？",
+      "code": null,
+      "options": [
+        "完全不借助工具手写每行代码",
+        "描述意图生成代码，人验证迭代",
+        "只复制粘贴现成代码不修改",
+        "先在纸上写伪代码再照抄"
+      ],
+      "answer": {
+        "index": 1
+      },
+      "explain": "Vibe Coding 指开发者用自然语言描述想要的功能，由大模型生成代码，人把精力放在描述意图、运行验证和迭代反馈上，而不是逐行敲代码。该词由 Andrej Karpathy 在 2025 年前后推广，核心是「工作单元从一行代码变成一个任务」。",
+      "tags": [
+        "Vibe Coding",
+        "智能体"
+      ],
+      "difficulty": 1,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-073",
+      "type": "single",
+      "question": "Vibe Coding 的典型工作流是下列哪一个循环？",
+      "code": null,
+      "options": [
+        "描述意图 → 生成 → 运行 → 验证 → 迭代",
+        "写需求文档 → 等待交付 → 验收付款",
+        "画流程图 → 手写代码 → 直接提交",
+        "生成代码 → 不做检查直接上线"
+      ],
+      "answer": {
+        "index": 0
+      },
+      "explain": "课程给出的 Vibe Coding 工作流是：先用自然语言把意图讲清楚，让 AI 生成代码，然后运行、验证结果是否符合预期，不符合就把问题反馈给 AI 继续迭代。「生成后直接上线」跳过了验证，正是 Vibe Coding 最常见的翻车方式。",
+      "tags": [
+        "Vibe Coding",
+        "工作流"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    },
+    {
+      "id": "py-basic-074",
+      "type": "judge",
+      "question": "在 Vibe Coding 中，只要 AI 能生成代码，人就可以不再验证运行结果。",
+      "code": null,
+      "options": null,
+      "answer": {
+        "value": false
+      },
+      "explain": "验证是 Vibe Coding 的底线：AI 会一本正经地产出看似合理但错误的代码，不运行、不测试就把产出当成果，等于把质量交给运气。课程强调「可验证性决定可委托性」，人必须保留运行、测试与验收环节，才能把 AI 的生产力变成可靠产出。",
+      "tags": [
+        "Vibe Coding",
+        "验证"
+      ],
+      "difficulty": 2,
+      "deckId": "py-basic"
+    }
+  ]
+}

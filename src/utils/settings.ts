@@ -12,6 +12,20 @@ export function parseEnabledDecks(value: string | null): Set<string> {
   return new Set(['ds', 'co', 'os', 'cn', 'ai', 'agent']);
 }
 
+export function parseLearnedDecks(value: string | null): Set<string> {
+  try {
+    const parsed: unknown = JSON.parse(value ?? '[]');
+    if (Array.isArray(parsed)) {
+      return new Set(
+        parsed.filter((item): item is string => typeof item === 'string'),
+      );
+    }
+  } catch {
+    // 无效设置回落到「都未学会」。
+  }
+  return new Set();
+}
+
 export function parseLearningTagOrder(
   value: string | null,
 ): Record<string, string[]> {
