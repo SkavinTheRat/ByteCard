@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { zh } from '@/i18n/zh';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import type { Deck } from '@/types';
 
 export type DeckTreeProps = {
@@ -20,6 +20,7 @@ export function DeckTree({
   onToggle,
   onToggleLearned,
 }: DeckTreeProps) {
+  const { styles } = useThemedStyles(staticStyles);
   return (
     <View>
       <View style={styles.rootRow}>
@@ -61,6 +62,7 @@ function DeckTreeRow({
   onToggle,
   onToggleLearned,
 }: DeckTreeRowProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   function handleCheck() {
     if (!learned) {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -103,7 +105,7 @@ function DeckTreeRow({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   rootRow: {
     minHeight: 48,
     paddingHorizontal: space.lg,

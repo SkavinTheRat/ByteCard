@@ -42,11 +42,11 @@ bytecard/
 │   │   ├── index.tsx           # 今日（首页：进度环 + 开始学习）
 │   │   ├── study.tsx           # 刷卡学习（核心页，全屏无 Tab 也可）
 │   │   ├── stats.tsx           # 统计 / 打卡
-│   │   └── me.tsx              # 我的：设置、AI Key、题库管理、关于
+│   │   └── me.tsx              # 我的学习：计划、标记、统计、日历；二级“偏好与数据”
 │   └── card/[id].tsx           # 单卡详情（可选：错题回看）
 ├── src/
 │   ├── theme/
-│   │   ├── tokens.ts           # 唯一色板/字号/间距来源（见 spec/03-design-tokens.md）
+│   │   ├── tokens.ts           # 字号/间距来源；themes.ts 为三主题色板（见 spec/03-design-tokens.md）
 │   │   └── index.ts
 │   ├── db/
 │   │   ├── schema.ts           # 建表 SQL + 版本号
@@ -97,7 +97,7 @@ tools/gen-cards/                # 阶段 8：离线题库生产线
 ## 4. 代码规范
 
 - 函数组件 + Hooks，**禁止 class 组件**（错误边界除外，用 `ErrorBoundary` 也行）。
-- 样式用 `StyleSheet.create`；**颜色、字号、间距、圆角一律取自 `src/theme/tokens.ts`**，
+- 样式用 `StyleSheet.create`；**颜色取自 `src/theme/themes.ts`，字号/间距/圆角取自 `src/theme/tokens.ts`**，
   业务代码里出现 `#RRGGBB` 字面量视为错误。
 - 单个文件不超过 250 行，超了就拆组件。
 - 所有用户可见字符串走 `src/i18n/zh.ts`，先单语言但集中管理（便于以后加英文）。
@@ -107,10 +107,12 @@ tools/gen-cards/                # 阶段 8：离线题库生产线
 
 ## 5. 设计风格（硬性）
 
-**深色极客风。** 深色底 + 霓虹青绿点缀 + 等宽字体呈现代码与数字。
-完整 token 见 `spec/03-design-tokens.md`，实现时必须逐项对齐，不要自行发挥配色。
+**暖色三主题。** 深色为暖炭黑/可可棕/柔金，浅色为珍珠白/暖灰/淡桃灰，
+中世纪为纸白/泥金/朱砂。主题色板集中在 `src/theme/themes.ts`，由 Zustand 持久化切换；
+完整 token 见 `spec/03-design-tokens.md` 与 `docs/ui-reference/`，不要自行发挥配色。
 
-要点：卡片是「终端窗口」的隐喻——深灰底、细边框、顶部一条标题栏带三个点。
+要点：选项是完整实色大圆角卡片，禁止渐隐、渐变选项背景和边缘虚化；
+页面背景可用 SVG 渐变。代码保留等宽字体、行号与缩进；中世纪仅拉丁字符使用 Pirata One。
 
 **两条来自真机的硬约束（Android / ColorOS 上必然踩到）：**
 

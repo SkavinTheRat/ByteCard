@@ -2,6 +2,134 @@
   "version": 1,
   "topics": [
     {
+      "id": "ds-l08-adt",
+      "deckId": "ds",
+      "name": "L08 线性表与 ADT",
+      "points": [
+        "L08 线性表与 ADT"
+      ]
+    },
+    {
+      "id": "ds-l08-arrays",
+      "deckId": "ds",
+      "name": "L08 数组与动态数组",
+      "points": [
+        "L08 数组与动态数组"
+      ]
+    },
+    {
+      "id": "ds-l08-list-ops",
+      "deckId": "ds",
+      "name": "L08 list 操作与效率",
+      "points": [
+        "L08 list 操作与效率"
+      ]
+    },
+    {
+      "id": "ds-l08-sorting",
+      "deckId": "ds",
+      "name": "L08 冒泡选择归并",
+      "points": [
+        "L08 冒泡选择归并"
+      ]
+    },
+    {
+      "id": "ds-l08-linked-list",
+      "deckId": "ds",
+      "name": "L08 链表",
+      "points": [
+        "L08 链表"
+      ]
+    },
+    {
+      "id": "ds-l08-stack",
+      "deckId": "ds",
+      "name": "L08 栈与表达式",
+      "points": [
+        "L08 栈与表达式"
+      ]
+    },
+    {
+      "id": "ds-l08-queue",
+      "deckId": "ds",
+      "name": "L08 队列与 deque",
+      "points": [
+        "L08 队列与 deque"
+      ]
+    },
+    {
+      "id": "ds-l09-tree",
+      "deckId": "ds",
+      "name": "L09 树基础",
+      "points": [
+        "L09 树基础"
+      ]
+    },
+    {
+      "id": "ds-l09-storage",
+      "deckId": "ds",
+      "name": "L09 树的存储",
+      "points": [
+        "L09 树的存储"
+      ]
+    },
+    {
+      "id": "ds-l09-binary",
+      "deckId": "ds",
+      "name": "L09 二叉树",
+      "points": [
+        "L09 二叉树"
+      ]
+    },
+    {
+      "id": "ds-l09-traversal",
+      "deckId": "ds",
+      "name": "L09 表达式树与遍历",
+      "points": [
+        "L09 表达式树与遍历"
+      ]
+    },
+    {
+      "id": "ds-l09-search",
+      "deckId": "ds",
+      "name": "L09 查找与 BST",
+      "points": [
+        "L09 查找与 BST"
+      ]
+    },
+    {
+      "id": "ds-l09-graph",
+      "deckId": "ds",
+      "name": "L09 图基础与存储",
+      "points": [
+        "L09 图基础与存储"
+      ]
+    },
+    {
+      "id": "ds-l09-dfs-bfs",
+      "deckId": "ds",
+      "name": "L09 DFS 与 BFS",
+      "points": [
+        "L09 DFS 与 BFS"
+      ]
+    },
+    {
+      "id": "ds-l09-shortest-path",
+      "deckId": "ds",
+      "name": "L09 最短路径",
+      "points": [
+        "L09 最短路径"
+      ]
+    },
+    {
+      "id": "ds-l09-algorithm-choice",
+      "deckId": "ds",
+      "name": "L09 算法选择",
+      "points": [
+        "L09 算法选择"
+      ]
+    },
+    {
       "id": "ds-linear-list",
       "deckId": "ds",
       "name": "顺序表与链表",

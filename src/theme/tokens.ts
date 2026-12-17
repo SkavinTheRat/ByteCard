@@ -1,43 +1,6 @@
-export const colors = {
-  bg: '#0A0D13',
-  surface: '#11151E',
-  surfaceAlt: '#161B26',
-  surfaceHigh: '#1D2431',
-  border: '#232A38',
-  borderStrong: '#313B4F',
+import { darkColors } from './themes';
 
-  text: '#E8EDF7',
-  textDim: '#9AA5BC',
-  textMute: '#5D687D',
-
-  primary: '#22D3EE',
-  primaryDim: '#0E7490',
-  success: '#34D399',
-  danger: '#F87171',
-  warning: '#FBBF24',
-  info: '#A78BFA',
-
-  deck: {
-    ds: '#22D3EE',
-    co: '#A78BFA',
-    os: '#34D399',
-    cn: '#FBBF24',
-    ai: '#F472B6',
-    agent: '#60A5FA',
-  },
-
-  primarySoft: '#22D3EE1A',
-  dangerSoft: '#F871711A',
-  successSoft: '#34D3991A',
-  warningSoft: '#FBBF241A',
-  backdrop: '#0A0D13F2',
-  heat: {
-    low: '#0E7490',
-    medium: '#22D3EE',
-    high: '#67E8F9',
-    max: '#A5F3FC',
-  },
-} as const;
+export const colors = darkColors;
 
 export const fonts = {
   regular: 'Inter_400Regular',

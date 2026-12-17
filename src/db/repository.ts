@@ -57,6 +57,7 @@ export {
   type AICardSummary,
 } from './aiRepository';
 export {
+  buildLearningRecordExport,
   getActiveDeckId,
   getLibrarySummary,
   getRecentConsolidateSessions,
@@ -66,6 +67,13 @@ export {
   setSetting,
 } from './settingsRepository';
 export { submitAnswer } from './reviewRepository';
+export {
+  getBookmarkCount,
+  listBookmarkedCardIds,
+  listBookmarkedCards,
+  setCardBookmarked,
+  type BookmarkedCardItem,
+} from './bookmarkRepository';
 export { buildSessionQueue } from './sessionQueueRepository';
 export {
   completeReviewCycle,
@@ -142,23 +150,44 @@ export async function getTodayStats(deckId: string): Promise<TodayDashboard> {
     getDeckLearningProgress(deckId),
     getReviewCycleStatus(),
   ]);
-  const doneRow = await db.getFirstAsync<{ done: number }>(
-    `SELECT COUNT(DISTINCT l.card_id) AS done
-     FROM review_logs l
-     JOIN cards c ON c.id = l.card_id
-     WHERE l.day = ? AND c.deck_id = ?`,
-    todayKey(),
-    deckId,
-  );
+  const [doneRow, newDoneRow] = await Promise.all([
+    db.getFirstAsync<{ done: number }>(
+      `SELECT COUNT(DISTINCT l.card_id) AS done
+       FROM review_logs l
+       JOIN cards c ON c.id = l.card_id
+       WHERE l.day = ? AND c.deck_id = ?`,
+      todayKey(),
+      deckId,
+    ),
+    // 今日答过且今天之前从未答过的卡 = 今日新学，目标公式需要把新卡/复习分开。
+    db.getFirstAsync<{ done: number }>(
+      `SELECT COUNT(DISTINCT l.card_id) AS done
+       FROM review_logs l
+       JOIN cards c ON c.id = l.card_id
+       WHERE l.day = ? AND c.deck_id = ?
+         AND NOT EXISTS (
+           SELECT 1 FROM review_logs p
+           WHERE p.card_id = l.card_id AND p.day < ?
+         )`,
+      todayKey(),
+      deckId,
+      todayKey(),
+    ),
+  ]);
   const newLimit = Number((await getSetting('daily_new_limit')) ?? 15);
   const reviewLimit = Number((await getSetting('daily_review_limit')) ?? 80);
   const doneToday = doneRow?.done ?? 0;
-  const remaining =
-    Math.min(progress.due, reviewLimit) + Math.min(progress.newCards, newLimit);
+  const newDoneToday = newDoneRow?.done ?? 0;
+  const reviewsDoneToday = doneToday - newDoneToday;
+  // 目标 = 今天开始时应学的新卡 + 应复习的卡（各受每日上限约束）。
+  // 分子分母同步增减，目标一天内稳定，完成后首页才能显示“今日目标已完成”。
+  const targetToday =
+    Math.min(newLimit, progress.newCards + newDoneToday) +
+    Math.min(reviewLimit, progress.due + reviewsDoneToday);
   return {
     deckId,
     doneToday,
-    targetToday: doneToday + remaining,
+    targetToday,
     learned: progress.learned,
     mastered: progress.mastered,
     newCards: progress.newCards,

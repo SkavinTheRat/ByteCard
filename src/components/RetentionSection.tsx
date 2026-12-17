@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { RetentionCurve } from '@/components/RetentionCurve';
 import { zh } from '@/i18n/zh';
 import type { RetentionPoint } from '@/srs/retention';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type RetentionSectionProps = {
   points: RetentionPoint[];
@@ -10,6 +10,7 @@ type RetentionSectionProps = {
 };
 
 export function RetentionSection({ points, averageNow }: RetentionSectionProps) {
+  const { styles } = useThemedStyles(staticStyles);
   return (
     <View style={styles.section}>
       <View style={styles.headerRow}>
@@ -25,7 +26,7 @@ export function RetentionSection({ points, averageNow }: RetentionSectionProps) 
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   section: {
     padding: space.lg,
     gap: space.md,

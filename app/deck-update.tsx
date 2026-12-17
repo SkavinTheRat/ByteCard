@@ -20,9 +20,11 @@ import { checkRemoteDeckUpdate, type UpdateResult } from '@/db/remoteUpdate';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 
 export default function DeckUpdateScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const insets = useSafeAreaInsets();
   const [url, setUrl] = useState('');
   const [version, setVersion] = useState(0);
@@ -98,6 +100,7 @@ export default function DeckUpdateScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.back()}>
           <Ionicons color={colors.text} name="arrow-back" size={24} />
@@ -145,7 +148,7 @@ export default function DeckUpdateScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: { minHeight: 56, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center' },
   title: { ...type.title, color: colors.text, flex: 1, textAlign: 'center' },

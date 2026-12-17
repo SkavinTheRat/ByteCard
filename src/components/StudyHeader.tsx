@@ -6,29 +6,40 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
 import type { Deck } from '@/types';
 import { zh } from '@/i18n/zh';
-import { colors, space, stroke, type } from '@/theme';
+import { space, stroke, type, useTheme } from '@/theme';
 
 type StudyHeaderProps = {
   deck: Deck;
-  position: number;
-  total: number;
+  done: number;
+  remaining: number;
+  previousDisabled: boolean;
+  marked: boolean;
+  onPrevious: () => void;
+  onToggleBookmark: () => void;
   onClose: () => void;
 };
 
 export function StudyHeader({
   deck,
-  position,
-  total,
+  done,
+  remaining,
+  previousDisabled,
+  marked,
+  onPrevious,
+  onToggleBookmark,
   onClose,
 }: StudyHeaderProps) {
-  const progress = useSharedValue(total > 0 ? position / total : 0);
+  const total = done + remaining;
+  const { colors, fonts } = useTheme();
+  const progress = useSharedValue(total > 0 ? done / total : 0);
   useEffect(() => {
-    progress.value = withTiming(total > 0 ? position / total : 0, {
+    progress.value = withTiming(total > 0 ? done / total : 0, {
       duration: 220,
     });
-  }, [position, progress, total]);
+  }, [done, progress, total]);
   const progressStyle = useAnimatedStyle(() => ({
     width: `${progress.value * 100}%`,
   }));
@@ -36,13 +47,6 @@ export function StudyHeader({
   return (
     <View style={styles.wrapper}>
       <View style={styles.row}>
-        <View style={styles.deckLine}>
-          <Text style={[styles.code, { color: deck.accent }]}>{deck.code}</Text>
-          <Text numberOfLines={1} style={styles.name}>
-            {deck.name}
-          </Text>
-        </View>
-        <Text style={styles.counter}>{zh.study.progress(position, total)}</Text>
         <Pressable
           accessibilityLabel={zh.common.close}
           accessibilityRole="button"
@@ -50,11 +54,56 @@ export function StudyHeader({
           onPress={onClose}
           style={styles.close}
         >
-          <Ionicons color={colors.textDim} name="close" size={24} />
+          <Ionicons color={colors.textDim} name="chevron-back" size={20} />
+        </Pressable>
+        <Text
+          accessibilityLabel={`${deck.name}，${zh.study.progressLabel(done, remaining)}`}
+          style={[
+            styles.counter,
+            { color: colors.textDim, fontFamily: fonts.displayLatin },
+          ]}
+        >
+          {zh.study.remainingProgress(done, remaining)}
+        </Text>
+        <View style={styles.spacer} />
+        <Pressable
+          accessibilityLabel={zh.study.previous}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: previousDisabled }}
+          disabled={previousDisabled}
+          hitSlop={8}
+          onPress={onPrevious}
+          style={[styles.action, previousDisabled && styles.actionDisabled]}
+        >
+          <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+            <Path
+              d="M9 7 4 12l5 5M5 12h8a6 6 0 0 1 6 6"
+              stroke={colors.textDim}
+              strokeWidth={1.7}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </Svg>
+        </Pressable>
+        <Pressable
+          accessibilityLabel={marked ? zh.study.unmark : zh.study.mark}
+          accessibilityRole="button"
+          accessibilityState={{ selected: marked }}
+          hitSlop={8}
+          onPress={onToggleBookmark}
+          style={styles.action}
+        >
+          <Ionicons
+            color={marked ? colors.primary : colors.textDim}
+            name={marked ? 'star' : 'star-outline'}
+            size={20}
+          />
         </Pressable>
       </View>
-      <View style={styles.track}>
-        <Animated.View style={[styles.fill, progressStyle]} />
+      <View style={[styles.track, { backgroundColor: colors.border }]}>
+        <Animated.View
+          style={[styles.fill, progressStyle, { backgroundColor: colors.primary }]}
+        />
       </View>
     </View>
   );
@@ -68,20 +117,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.sm,
   },
-  deckLine: {
-    flexDirection: 'row',
+  spacer: { flex: 1 },
+  action: {
+    width: 44,
+    minHeight: 44,
     alignItems: 'center',
-    gap: space.sm,
-    flex: 1,
+    justifyContent: 'center',
   },
-  code: { ...type.micro, fontWeight: '700' },
-  name: { ...type.small, color: colors.textDim, flexShrink: 1 },
-  counter: { ...type.micro, color: colors.textDim },
-  close: { padding: space.xs },
+  actionDisabled: { opacity: 0.35 },
+  counter: { ...type.card },
+  close: {
+    width: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: -space.sm,
+  },
   track: {
-    height: 2,
-    backgroundColor: colors.border,
+    height: 1,
     overflow: 'hidden',
   },
-  fill: { height: stroke.thick, backgroundColor: colors.primary },
+  fill: { height: stroke.thick },
 });

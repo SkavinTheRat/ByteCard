@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, radius, space, type } from '@/theme';
+import { colors, fonts, radius, space, type, useThemedStyles } from '@/theme';
 
 type PrimaryButtonProps = {
   label: string;
@@ -14,6 +14,7 @@ export function PrimaryButton({
   disabled = false,
   tone = 'primary',
 }: PrimaryButtonProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const backgroundColor =
     disabled || tone === 'danger' ? colors.surfaceHigh : colors.primary;
   const textColor =
@@ -44,7 +45,7 @@ export function PrimaryButton({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   button: {
     minHeight: 54,
     alignItems: 'center',

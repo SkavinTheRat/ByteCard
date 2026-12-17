@@ -2,9 +2,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useToastStore } from '@/store/toastStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 export function ToastHost() {
+  const { styles } = useThemedStyles(staticStyles);
   const insets = useSafeAreaInsets();
   const visible = useToastStore((state) => state.visible);
   const message = useToastStore((state) => state.message);
@@ -20,7 +21,7 @@ export function ToastHost() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   layer: {
     position: 'absolute',
     left: space.xl,

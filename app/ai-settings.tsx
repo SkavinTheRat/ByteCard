@@ -15,9 +15,11 @@ import { testDeepSeekConnection } from '@/ai/deepseek';
 import { getSetting, setSetting } from '@/db/repository';
 import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 
 export default function AISettingsScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const [key, setKey] = useState('');
   const [model, setModel] = useState('deepseek-chat');
   const [baseUrl, setBaseUrl] = useState('https://api.deepseek.com');
@@ -78,6 +80,7 @@ export default function AISettingsScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable
           accessibilityLabel={zh.common.back}
@@ -168,7 +171,7 @@ export default function AISettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: {
     minHeight: 56,

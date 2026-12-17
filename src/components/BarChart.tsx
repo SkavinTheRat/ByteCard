@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { DailyStat } from '@/types';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import { todayKey } from '@/utils/date';
 
 function dayKey(offset: number): string {
@@ -14,6 +14,7 @@ function dayKey(offset: number): string {
 }
 
 export function BarChart({ data }: { data: DailyStat[] }) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const map = new Map(data.map((item) => [item.day, item]));
   const days = Array.from({ length: 7 }, (_, index) => {
     const day = dayKey(index - 6);
@@ -61,7 +62,7 @@ export function BarChart({ data }: { data: DailyStat[] }) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   container: { gap: space.md },
   header: { flexDirection: 'row', justifyContent: 'space-between' },
   total: { ...type.micro, color: colors.text },

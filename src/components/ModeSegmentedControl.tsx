@@ -10,7 +10,7 @@ import Animated, {
 import { Ionicons } from '@expo/vector-icons';
 import { zh } from '@/i18n/zh';
 import type { SessionMode } from '@/store/sessionStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type ModeSegmentedControlProps = {
   mode: SessionMode;
@@ -23,6 +23,7 @@ export function ModeSegmentedControl({
   mode,
   onChange,
 }: ModeSegmentedControlProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const [trackWidth, setTrackWidth] = useState(0);
   const progress = useSharedValue(mode === 'consolidate' ? 1 : 0);
 
@@ -117,7 +118,7 @@ export function ModeSegmentedControl({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   track: {
     width: 168,
     flexDirection: 'row',

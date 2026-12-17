@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '@/theme';
+import { colors, radius, space, useThemedStyles } from '@/theme';
 
 export function LoadingSkeleton() {
+  const { styles } = useThemedStyles(staticStyles);
   return (
     <View style={styles.container}>
       <View style={[styles.block, styles.short]} />
@@ -12,7 +13,7 @@ export function LoadingSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', gap: space.xl },
   block: {
     backgroundColor: colors.surfaceAlt,

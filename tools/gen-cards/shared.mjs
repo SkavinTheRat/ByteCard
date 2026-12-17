@@ -32,10 +32,29 @@ export async function findJsonFiles(directory) {
 }
 
 export async function readDeckCards(deckId) {
-  const path = join(decksDir, `${deckId}.json`);
   try {
-    const data = await readJson(path);
-    return Array.isArray(data.cards) ? data.cards : [];
+    const entries = await readdir(decksDir, { withFileTypes: true });
+    const names = [`${deckId}.json`];
+    names.push(
+      ...entries
+        .filter(
+          (entry) =>
+            entry.isFile() &&
+            entry.name.startsWith(`${deckId}-lecture`) &&
+            entry.name.endsWith('.json'),
+        )
+        .map((entry) => entry.name)
+        .sort(),
+    );
+    const groups = [];
+    for (const name of names) {
+      const data = await readJson(join(decksDir, name)).catch((error) => {
+        if (name !== `${deckId}.json` && error?.code === 'ENOENT') return null;
+        throw error;
+      });
+      if (data && Array.isArray(data.cards)) groups.push(...data.cards);
+    }
+    return groups;
   } catch (error) {
     if (error && typeof error === 'object' && error.code === 'ENOENT') {
       return [];

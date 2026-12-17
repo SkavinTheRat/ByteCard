@@ -13,12 +13,14 @@ import {
 import { zh } from '@/i18n/zh';
 import { resolveTagOrder } from '@/srs/learningQueue';
 import { showToast } from '@/store/toastStore';
-import { colors } from '@/theme';
+import { colors, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 import type { Deck } from '@/types';
 import { parseLearningTagOrder } from '@/utils/settings';
-import { tagOrderStyles as styles } from '@/components/TagOrderStyles';
+import { tagOrderStyles } from '@/components/TagOrderStyles';
 
 export default function TagOrderScreen() {
+  const { styles, colors } = useThemedStyles(tagOrderStyles);
   const [decks, setDecks] = useState<Deck[]>([]);
   const [deckId, setDeckId] = useState('');
   const [order, setOrder] = useState<string[]>([]);
@@ -127,6 +129,7 @@ export default function TagOrderScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable
           accessibilityLabel={zh.common.back}

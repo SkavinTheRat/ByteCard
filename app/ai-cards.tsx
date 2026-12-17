@@ -22,7 +22,8 @@ import { findWeakestTopic } from '@/ai/topics';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 import type { Deck } from '@/types';
 import { AICardExportActions } from '@/components/AICardExportActions';
 
@@ -36,6 +37,7 @@ function dateLabel(value: string | null): string {
 }
 
 export default function AICardsScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const insets = useSafeAreaInsets();
   const [decks, setDecks] = useState<Deck[]>([]);
   const [cards, setCards] = useState<AICardSummary[]>([]);
@@ -106,6 +108,7 @@ export default function AICardsScreen() {
   const visibleCards = showAll ? cards : cards.slice(0, 5);
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
           <Ionicons color={colors.text} name="arrow-back" size={24} />
@@ -199,7 +202,7 @@ export default function AICardsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: { minHeight: 56, paddingHorizontal: space.lg, flexDirection: 'row', alignItems: 'center' },
   title: { ...type.title, color: colors.text, flex: 1, textAlign: 'center' },

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { MultiCard } from '@/types';
 import { OptionButton, type OptionState } from '@/components/OptionButton';
-import { PrimaryButton } from '@/components/PrimaryButton';
+import { TextAction } from '@/components/TextAction';
 import { zh } from '@/i18n/zh';
 import { space } from '@/theme';
 import { draftToIndices, type AnswerViewProps } from '../../registry';
@@ -60,8 +60,8 @@ export function MultiAnswerView({
         ))}
       </View>
       {!answered ? (
-        <PrimaryButton
-          label={selected.length === 0 ? zh.study.selectPrompt : zh.study.confirm}
+        <TextAction
+          label={zh.study.confirm}
           disabled={selected.length === 0}
           onPress={() => onSubmit({ kind: 'indices', value: selected })}
         />

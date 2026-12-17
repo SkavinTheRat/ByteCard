@@ -72,7 +72,7 @@ export async function getStatsOverview(): Promise<StatsOverview> {
   };
 }
 
-export async function getDailySeries(days: 7 | 30 | 35): Promise<DailyStat[]> {
+export async function getDailySeries(days: number): Promise<DailyStat[]> {
   const db = await getDatabase();
   return db.getAllAsync<DailyStat>(
     `SELECT day, COUNT(*) AS done, COALESCE(SUM(is_correct), 0) AS correct

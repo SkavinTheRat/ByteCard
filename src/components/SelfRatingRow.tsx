@@ -3,11 +3,11 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { zh } from '@/i18n/zh';
 import type { SelfRating } from '@/srs/selfAssessment';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type SelfRatingRowProps = {
   selected: SelfRating | null;
-  disabled: boolean;
+  disabled?: boolean;
   onSelect: (rating: SelfRating) => void;
 };
 
@@ -44,7 +44,8 @@ const OPTIONS: ReadonlyArray<RatingOption> = [
   },
 ];
 
-export function SelfRatingRow({ selected, disabled, onSelect }: SelfRatingRowProps) {
+export function SelfRatingRow({ selected, disabled = false, onSelect }: SelfRatingRowProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   return (
     <View style={styles.block} testID="self-rating-row">
       <Text style={styles.title}>{zh.selfRating.title}</Text>
@@ -90,7 +91,7 @@ export function SelfRatingRow({ selected, disabled, onSelect }: SelfRatingRowPro
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   block: { gap: space.sm },
   title: { ...type.small, color: colors.textDim },
   row: { flexDirection: 'row', gap: space.sm },

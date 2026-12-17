@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import { zh } from '@/i18n/zh';
 import type { RetentionPoint } from '@/srs/retention';
-import { colors, fonts, space, type } from '@/theme';
+import { colors, fonts, space, type, useThemedStyles } from '@/theme';
 
 type RetentionCurveProps = {
   points: RetentionPoint[];
@@ -18,6 +18,7 @@ const PAD_BOTTOM = 20;
 const PAD_X = 20;
 
 export function RetentionCurve({ points, height = 140 }: RetentionCurveProps) {
+  const { styles, colors, fonts } = useThemedStyles(staticStyles);
   const [width, setWidth] = useState(0);
 
   function onLayout(event: LayoutChangeEvent) {
@@ -111,7 +112,7 @@ export function RetentionCurve({ points, height = 140 }: RetentionCurveProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   emptyWrap: {
     minHeight: 72,
     alignItems: 'center',

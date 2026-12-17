@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors } from '@/theme';
+import { colors, useThemedStyles } from '@/theme';
 
 export type ProgressSegment = {
   value: number;
@@ -15,6 +15,7 @@ export function StackedProgressBar({
   segments,
   height = 8,
 }: StackedProgressBarProps) {
+  const { styles } = useThemedStyles(staticStyles);
   const total = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0);
   return (
     <View
@@ -36,7 +37,7 @@ export function StackedProgressBar({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   track: {
     flexDirection: 'row',
     overflow: 'hidden',

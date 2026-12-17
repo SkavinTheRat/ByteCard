@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Card } from '@/types';
 import { PrimaryButton } from './PrimaryButton';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, type } from '@/theme';
+import { colors, radius, space, type, useThemedStyles } from '@/theme';
 
 export function UnsupportedCard({
   card,
@@ -11,6 +11,7 @@ export function UnsupportedCard({
   card: Card;
   onSkip: () => void;
 }) {
+  const { styles } = useThemedStyles(staticStyles);
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{zh.study.unsupported}</Text>
@@ -20,7 +21,7 @@ export function UnsupportedCard({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   card: {
     gap: space.md,
     padding: space.lg,

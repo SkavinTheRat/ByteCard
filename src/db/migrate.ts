@@ -5,6 +5,7 @@ import {
   SCHEMA_VERSION,
 } from './schema';
 import { seedIfNeeded } from './seed';
+import { migrateV4, migrateV5 } from './migrationsV4V5';
 
 let initialization: Promise<void> | null = null;
 
@@ -41,28 +42,6 @@ async function addColumnIfMissing(
   const db = await getDatabase();
   await db.execAsync(`ALTER TABLE ${table} ADD COLUMN ${ddl};`);
   columns.add(name);
-}
-
-async function progressRowCounts(): Promise<{
-  cards: number;
-  states: number;
-  logs: number;
-}> {
-  const db = await getDatabase();
-  const row = await db.getFirstAsync<{
-    cards: number;
-    states: number;
-    logs: number;
-  }>(
-    `SELECT (SELECT COUNT(*) FROM cards) AS cards,
-            (SELECT COUNT(*) FROM review_states) AS states,
-            (SELECT COUNT(*) FROM review_logs) AS logs`,
-  );
-  return {
-    cards: row?.cards ?? 0,
-    states: row?.states ?? 0,
-    logs: row?.logs ?? 0,
-  };
 }
 
 async function migrateV1(): Promise<void> {
@@ -171,36 +150,6 @@ async function migrateV3(): Promise<void> {
   });
 }
 
-async function migrateV4(): Promise<void> {
-  const db = await getDatabase();
-  const stateColumns = await tableColumns('review_states');
-  const logColumns = await tableColumns('review_logs');
-  const before = await progressRowCounts();
-  await db.withTransactionAsync(async () => {
-    await addColumnIfMissing(
-      'review_states',
-      stateColumns,
-      'high_quality_streak',
-      'high_quality_streak INTEGER NOT NULL DEFAULT 0',
-    );
-    await addColumnIfMissing(
-      'review_logs',
-      logColumns,
-      'self_rating',
-      'self_rating TEXT',
-    );
-    const after = await progressRowCounts();
-    if (
-      before.cards !== after.cards ||
-      before.states !== after.states ||
-      before.logs !== after.logs
-    ) {
-      throw new Error('v4 迁移后数据量发生变化');
-    }
-    await db.execAsync('PRAGMA user_version = 4;');
-  });
-}
-
 async function runMigration(): Promise<void> {
   const db = await getDatabase();
   await db.execAsync(
@@ -221,6 +170,10 @@ async function runMigration(): Promise<void> {
   }
   if (version < 4) {
     await migrateV4();
+    version = await getUserVersion();
+  }
+  if (version < 5) {
+    await migrateV5();
     version = await getUserVersion();
   }
   if (version > SCHEMA_VERSION) {

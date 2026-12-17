@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, space, stroke, type } from '@/theme';
+import { colors, space, stroke, type, useThemedStyles } from '@/theme';
 
 type SettingsRowProps = {
   label: string;
@@ -20,6 +20,7 @@ export function SettingsRow({
   last = false,
   accessory,
 }: SettingsRowProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const content = (
     <>
       <Text style={[styles.label, disabled && styles.disabled]}>{label}</Text>
@@ -50,7 +51,7 @@ export function SettingsRow({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   row: {
     minHeight: 56,
     paddingHorizontal: space.lg,

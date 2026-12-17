@@ -7,18 +7,22 @@ import {
   type SingleOptionOrder,
 } from '@/utils/singleOptions';
 
-export function useSingleOptionOrder(card: Card | null | undefined): {
+export function useSingleOptionOrder(
+  card: Card | null | undefined,
+  restoredOrder: SingleOptionOrder | null = null,
+): {
   order: SingleOptionOrder | null;
   displayCard: Card | null;
   originalIndexForDisplay: (displayIndex: number) => number | undefined;
 } {
-  const order = useMemo(
+  const generatedOrder = useMemo(
     () =>
       card?.type === 'single'
         ? shuffleSingleOptions(card.options, card.answer.index)
         : null,
     [card],
   );
+  const order = card?.type === 'single' ? (restoredOrder ?? generatedOrder) : null;
   const displayCard = useMemo(
     () =>
       card?.type === 'single' && order

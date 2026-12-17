@@ -1,14 +1,11 @@
 import { useCallback, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { Screen } from '@/components/Screen';
-import { meStyles as styles } from '@/components/MeSettingsStyles';
+import { MyLearningHome } from '@/components/MyLearningHome';
+import { MePreferences } from '@/components/MePreferences';
 import {
   buildLimitSelector,
-  MeLearningSettings,
   type LimitSelector,
 } from '@/components/MeLearningSettings';
-import { MeDataSettings } from '@/components/MeDataSettings';
 import { MeScreenSheets } from '@/components/MeScreenSheets';
 import {
   advanceAllDueByOneDay,
@@ -29,6 +26,7 @@ import { disableDailyReminder, enableDailyReminder } from '@/notifications/remin
 
 export default function MeScreen() {
   const ready = useSettingsStore((state) => state.ready);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [decks, setDecks] = useState<Deck[]>([]);
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [learned, setLearned] = useState<Set<string>>(new Set());
@@ -51,19 +49,8 @@ export default function MeScreen() {
     }
     setFailed(false);
     try {
-      const [
-        deckRows,
-        library,
-        newValue,
-        reviewValue,
-        cycleValue,
-        enabledValue,
-        learnedValue,
-        reminderValue,
-        reminderTimeValue,
-        generation,
-      ] =
-        await Promise.all([
+      const [deckRows, library, newValue, reviewValue, cycleValue, enabledValue,
+        learnedValue, reminderValue, reminderTimeValue, generation] = await Promise.all([
           listDecks(),
           getLibrarySummary(),
           getSetting('daily_new_limit'),
@@ -91,11 +78,7 @@ export default function MeScreen() {
     }
   }, [ready]);
 
-  useFocusEffect(
-    useCallback(() => {
-      void load();
-    }, [load]),
-  );
+  useFocusEffect(useCallback(() => void load(), [load]));
 
   async function saveLimit(key: LimitSelector['key'], value: number) {
     try {
@@ -206,61 +189,55 @@ export default function MeScreen() {
     }
   }
 
-  return (
-    <Screen padded={false}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{zh.me.title}</Text>
-        <Text style={styles.description}>{zh.me.description}</Text>
-        {failed ? <Text style={styles.error}>{zh.me.loadError}</Text> : null}
+  function clearCache(): void {
+    void clearAICache()
+      .then(() => showToast(zh.me.cacheCleared))
+      .catch((error: unknown) => {
+        console.warn('AI 缓存清理失败', error); showToast(zh.me.loadError);
+      });
+  }
 
-        <MeLearningSettings
+  function openLimit(key: LimitSelector['key']): void { setSelector(buildLimitSelector(key, { newLimit, reviewLimit, reviewCycleDays })); }
+
+  return (
+    <>
+      {settingsOpen ? (
+        <MePreferences
           decks={decks}
           enabled={enabled}
           learned={learned}
           newLimit={newLimit}
-          onDeck={(id, value) => void toggleDeck(id, value)}
-          onToggleLearned={(id, value) => void toggleLearned(id, value)}
-          onLimit={(key) =>
-            setSelector(
-              buildLimitSelector(key, { newLimit, reviewLimit, reviewCycleDays }),
-            )
-          }
-          onReminder={(value) => void toggleReminder(value)}
-          onTagOrder={() => router.push('/tag-order')}
+          reviewLimit={reviewLimit}
+          reviewCycleDays={reviewCycleDays}
           reminderEnabled={reminderEnabled}
           reminderTime={reminderTime}
-          reviewCycleDays={reviewCycleDays}
-          reviewLimit={reviewLimit}
-        />
-        <MeDataSettings
-          cards={summary.cards}
-          decks={summary.decks}
-          onAISettings={() => router.push('/ai-settings')}
+          summary={summary}
           aiGeneration={aiGeneration}
-          onAICards={() => router.push('/ai-cards')}
-          onDeckUpdate={() => router.push('/deck-update')}
-          onClearAI={() => {
-            void clearAICache()
-              .then(() => showToast(zh.me.cacheCleared))
-              .catch((error: unknown) => {
-                console.warn('AI 缓存清理失败', error);
-                showToast(zh.me.loadError);
-              });
-          }}
-          onRegenerate={() => router.push('/study')}
+          failed={failed}
+          onBack={() => setSettingsOpen(false)}
+          onLimit={openLimit}
+          onDeck={(id, value) => void toggleDeck(id, value)}
+          onToggleLearned={(id, value) => void toggleLearned(id, value)}
+          onReminder={(value) => void toggleReminder(value)}
+          onClearAI={clearCache}
           onReset={() => setResetOpen(true)}
           onShiftDue={() => void shiftDue()}
         />
-      </ScrollView>
+      ) : (
+        <MyLearningHome
+          decks={decks}
+          newLimit={newLimit}
+          onAdjust={() => openLimit('daily_new_limit')}
+          onSettings={() => setSettingsOpen(true)}
+        />
+      )}
       <MeScreenSheets
         onPermissionClose={() => setPermissionOpen(false)}
         onReminderGuideClose={() => setReminderGuideOpen(false)}
         onResetClose={() => setResetOpen(false)}
         onResetConfirm={() => void doReset()}
         onSelectLimit={(value) => {
-          if (selector) {
-            void saveLimit(selector.key, value);
-          }
+          if (selector) void saveLimit(selector.key, value);
         }}
         onSelectorClose={() => setSelector(null)}
         permissionOpen={permissionOpen}
@@ -268,6 +245,6 @@ export default function MeScreen() {
         resetOpen={resetOpen}
         selector={selector}
       />
-    </Screen>
+    </>
   );
 }

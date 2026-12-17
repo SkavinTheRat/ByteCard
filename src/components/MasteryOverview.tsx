@@ -2,13 +2,14 @@ import { StyleSheet, Text, View } from 'react-native';
 import { StackedProgressBar } from '@/components/StackedProgressBar';
 import { zh } from '@/i18n/zh';
 import type { DeckLearningProgress } from '@/db/repository';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type MasteryOverviewProps = {
   progress: DeckLearningProgress | null;
 };
 
 export function MasteryOverview({ progress }: MasteryOverviewProps) {
+  const { styles } = useThemedStyles(staticStyles);
   const masteryPercent = progress
     ? Math.round(progress.masteryPercent * 100)
     : null;
@@ -45,7 +46,7 @@ export function MasteryOverview({ progress }: MasteryOverviewProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   section: {
     padding: space.lg,
     gap: space.md,

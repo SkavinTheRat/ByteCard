@@ -35,7 +35,7 @@ import {
   buildRetentionCurve,
   type RetentionPoint,
 } from '@/srs/retention';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import type { DailyStat } from '@/types';
 
 type StatsData = {
@@ -51,6 +51,7 @@ type StatsData = {
 };
 
 export default function StatsScreen() {
+  const { styles } = useThemedStyles(staticStyles);
   const [data, setData] = useState<StatsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -191,7 +192,7 @@ export default function StatsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   loadingLine: {
     height: 2,
     backgroundColor: colors.primary,

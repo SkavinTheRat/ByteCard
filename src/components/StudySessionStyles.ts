@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { colors, space, stroke, type } from '@/theme';
+import { colors, space, type } from '@/theme';
 
 export const studySessionStyles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.bg },
+  safe: { flex: 1 },
   flex: { flex: 1 },
   headerWrap: { paddingHorizontal: space.lg, paddingTop: space.sm },
   content: {
@@ -11,11 +11,10 @@ export const studySessionStyles = StyleSheet.create({
     paddingBottom: space.xxxl,
   },
   bottom: {
+    minHeight: 64,
     paddingHorizontal: space.lg,
-    paddingTop: space.md,
-    borderTopWidth: stroke.hair,
-    borderTopColor: colors.border,
-    backgroundColor: colors.bg,
+    paddingTop: space.sm,
+    backgroundColor: 'transparent',
   },
   ratingHint: {
     ...type.micro,

@@ -2,9 +2,10 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from './PrimaryButton';
-import { aiCardStyles as styles } from './AICardStyles';
+import { aiCardStyles } from './AICardStyles';
+import { GradientBackground } from './GradientBackground';
 import { zh } from '@/i18n/zh';
-import { colors } from '@/theme';
+import { colors, useThemedStyles } from '@/theme';
 
 export function AICardLoading({
   slow,
@@ -13,8 +14,10 @@ export function AICardLoading({
   slow: boolean;
   onClose: () => void;
 }) {
+  const { styles, colors } = useThemedStyles(aiCardStyles);
   return (
     <SafeAreaView style={styles.safe}>
+      <GradientBackground />
       <View style={styles.center}>
         <Text style={styles.generating}>{zh.aiCard.generating}</Text>
         <View style={styles.dots}>
@@ -42,8 +45,10 @@ export function AICardFailure({
   onRetry: () => void;
   onBack: () => void;
 }) {
+  const { styles, colors } = useThemedStyles(aiCardStyles);
   return (
     <SafeAreaView style={styles.safe}>
+      <GradientBackground />
       <View style={styles.errorWrap}>
         <Text style={styles.errorTitle}>{zh.aiCard.loadFailed}</Text>
         <Text style={styles.errorBody}>

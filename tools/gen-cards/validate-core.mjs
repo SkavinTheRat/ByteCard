@@ -92,9 +92,12 @@ export function validateCard(card, context = {}) {
     return { errors, warnings };
   }
 
-  const questionLength = countChars(card.question) + countChars(card.code);
-  if (questionLength < 8 || questionLength > (card.code ? 200 : 120)) {
-    warnings.push('题干长度不在 8~120 字（含 code 可到 200）');
+  const questionLength = countChars(card.question);
+  if (questionLength < 8 || questionLength > 120) {
+    warnings.push('题干长度不在 8~120 字');
+  }
+  if (countChars(card.code) > 2000) {
+    warnings.push('代码长度超过 2000 字，需要拆分课件片段');
   }
   const explainLength = countChars(card.explain);
   const maximumExplain = card.difficulty === 3 ? 600 : 250;
@@ -136,6 +139,7 @@ export function validateCard(card, context = {}) {
     if (
       existing &&
       existing.question &&
+      existing.id !== card.id &&
       existing.file !== context.file &&
       jaccard(card.question, existing.question) > 0.75
     ) {
@@ -143,7 +147,7 @@ export function validateCard(card, context = {}) {
     }
   }
   for (const existing of context.existingCards ?? []) {
-    if (existing?.question && jaccard(card.question, existing.question) > 0.75) {
+    if (existing?.question && existing.id !== card.id && jaccard(card.question, existing.question) > 0.75) {
       errors.push(`与已有题库重复：${existing.question.slice(0, 24)}`);
     }
   }

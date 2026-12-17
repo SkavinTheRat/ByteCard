@@ -4,7 +4,7 @@ import { PrimaryButton } from './PrimaryButton';
 import { Screen } from './Screen';
 import { getNextDueSummary } from '@/db/repository';
 import { zh } from '@/i18n/zh';
-import { colors, space, type } from '@/theme';
+import { colors, space, type, useThemedStyles } from '@/theme';
 
 type StudyFinishedProps = {
   correct: number;
@@ -33,6 +33,7 @@ export function StudyFinished({
   onAgain,
   onHome,
 }: StudyFinishedProps) {
+  const { styles } = useThemedStyles(staticStyles);
   const accuracy = total > 0 ? correct / total : 0;
   const [tomorrow, setTomorrow] = useState<number | null>(null);
 
@@ -80,7 +81,7 @@ export function StudyFinished({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   content: { flex: 1, paddingVertical: space.xxl },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md },
   eyebrow: { ...type.micro, color: colors.textMute },

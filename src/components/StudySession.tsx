@@ -20,19 +20,19 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { getCardDef, type RawAnswer } from '@/cards';
+import type { RawAnswer } from '@/cards';
 import type { Card, Deck } from '@/types';
 import { zh } from '@/i18n/zh';
 import { useSessionStore } from '@/store/sessionStore';
-import { colors, space } from '@/theme';
-import { formatUserAnswer } from '@/utils/formatUserAnswer';
+import { space, useTheme } from '@/theme';
+import { GradientBackground } from './GradientBackground';
 import { useSingleOptionOrder } from '@/hooks/useSingleOptionOrder';
-import { AnswerPanel } from './AnswerPanel';
+import { useCardBookmarks } from '@/hooks/useCardBookmarks';
 import { EndSessionSheet } from './EndSessionSheet';
 import { KnowledgeCard } from './KnowledgeCard';
-import { PrimaryButton } from './PrimaryButton';
+import { StudyFooter } from './StudyFooter';
 import { StudyHeader } from './StudyHeader';
-import { UnsupportedCard } from './UnsupportedCard';
+import { StudyAnswer } from './StudyAnswer';
 import { studySessionStyles as styles } from './StudySessionStyles';
 
 type StudySessionProps = {
@@ -42,20 +42,19 @@ type StudySessionProps = {
 };
 
 export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const queue = useSessionStore((state) => state.queue);
   const index = useSessionStore((state) => state.index);
   const phase = useSessionStore((state) => state.phase);
-  const draft = useSessionStore((state) => state.draft);
   const result = useSessionStore((state) => state.result);
   const doneCount = useSessionStore((state) => state.doneCount);
-  const selfRating = useSessionStore((state) => state.selfRating);
-  const selfRatingPending = useSessionStore(
-    (state) => state.selfRatingPending,
-  );
-  const setDraft = useSessionStore((state) => state.setDraft);
+  const submitting = useSessionStore((state) => state.submitting);
+  const optionOrder = useSessionStore((state) => state.optionOrder);
+  const selfRatingPending = useSessionStore((state) => state.selfRatingPending);
   const submit = useSessionStore((state) => state.submit);
-  const setSelfRating = useSessionStore((state) => state.setSelfRating);
+  const setOptionOrder = useSessionStore((state) => state.setOptionOrder);
+  const previous = useSessionStore((state) => state.previous);
   const next = useSessionStore((state) => state.next);
   const endSession = useSessionStore((state) => state.end);
   const [closeOpen, setCloseOpen] = useState(false);
@@ -70,18 +69,26 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
     order: singleOrder,
     displayCard: orderedCard,
     originalIndexForDisplay,
-  } = useSingleOptionOrder(currentCard);
+  } = useSingleOptionOrder(currentCard, optionOrder);
+  const bookmark = useCardBookmarks(queue, currentCard);
+
+  useEffect(() => {
+    if (currentCard?.type === 'single' && singleOrder && !optionOrder) {
+      setOptionOrder(singleOrder);
+    }
+  }, [currentCard, optionOrder, setOptionOrder, singleOrder]);
 
   useEffect(() => {
     if (phase !== 'revealed') {
       return;
     }
-    setElapsedMs(Date.now() - useSessionStore.getState().startedAt);
+    const session = useSessionStore.getState();
+    setElapsedMs(session.pendingElapsedMs || Date.now() - session.startedAt);
     const timer = setTimeout(() => {
       scrollRef.current?.scrollToEnd({ animated: true });
     }, 220);
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [index, phase]);
 
   const advance = useCallback(() => {
     if (index + 1 >= queue.length) {
@@ -92,13 +99,15 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
       scrollRef.current?.scrollTo({ y: 0, animated: false });
     }
     cardX.value = 0;
-    cardY.value = 0;
-    cardOpacity.value = 1;
+    cardY.value = 8;
+    cardOpacity.value = 0;
+    cardY.value = withTiming(0, { duration: 180 });
+    cardOpacity.value = withTiming(1, { duration: 180 });
     setAnimating(false);
   }, [cardOpacity, cardX, cardY, endSession, index, next, onFinish, queue.length]);
 
   function moveNext() {
-    if (animating || phase !== 'revealed' || selfRatingPending) {
+    if (animating || phase !== 'revealed' || selfRatingPending || submitting) {
       return;
     }
     setAnimating(true);
@@ -147,7 +156,6 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
   }
   const originalCard = currentCard;
   const displayCard: Card = orderedCard ?? originalCard;
-  const definition = getCardDef(originalCard.type);
   const isLast = index + 1 >= queue.length;
 
   function submitFromDisplay(raw: RawAnswer) {
@@ -163,47 +171,50 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safe, { backgroundColor: colors.bg }]}
+      edges={['top', 'left', 'right']}
+    >
+      <GradientBackground />
       <KeyboardAvoidingView behavior="padding" style={styles.flex}>
         <View style={styles.headerWrap}>
           <StudyHeader
             deck={deck}
-            position={index + 1}
-            total={queue.length}
+            done={doneCount}
+            remaining={Math.max(queue.length - doneCount, 0)}
+            previousDisabled={
+              index <= 0 || submitting || selfRatingPending || animating
+            }
+            marked={bookmark.marked}
+            onPrevious={() => {
+              previous();
+              scrollRef.current?.scrollTo({ y: 0, animated: false });
+            }}
+            onToggleBookmark={() => void bookmark.toggle()}
             onClose={requestClose}
           />
         </View>
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[
+            styles.content,
+            { paddingBottom: insets.bottom + space.xxxl },
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           <Animated.View style={animatedCardStyle}>
-            <KnowledgeCard
-              accent={deck.accent}
-              card={displayCard}
-              deckCode={deck.code}
-              position={index + 1}
-              total={queue.length}
-            />
+            <KnowledgeCard card={displayCard} />
           </Animated.View>
-          {definition ? (
-            <definition.AnswerView
-              card={displayCard}
-              phase={phase}
-              draft={draft}
-              result={result}
-              onDraftChange={setDraft}
-              onSubmit={submitFromDisplay}
-              onInputFocus={() => {
-                setTimeout(() => {
-                  scrollRef.current?.scrollToEnd({ animated: true });
-                }, 180);
-              }}
-            />
-          ) : (
-            <UnsupportedCard
-              card={currentCard}
+          <StudyAnswer
+            card={currentCard}
+            displayCard={displayCard}
+            elapsedMs={elapsedMs}
+            onSubmit={submitFromDisplay}
+            onInputFocus={() => {
+              setTimeout(() => {
+                scrollRef.current?.scrollToEnd({ animated: true });
+              }, 180);
+            }}
             onSkip={() => {
               if (isLast) {
                 endSession();
@@ -212,38 +223,16 @@ export function StudySession({ deck, onFinish, onExit }: StudySessionProps) {
                 next();
               }
             }}
-            />
-          )}
-          {phase === 'revealed' && result ? (
-            <AnswerPanel
-              card={currentCard}
-              elapsedMs={elapsedMs}
-              explain={currentCard.explain}
-              onSelfRating={(rating) => void setSelfRating(rating)}
-              result={result}
-              selfRating={selfRating}
-              selfRatingPending={selfRatingPending}
-              tags={currentCard.tags}
-              userAnswer={formatUserAnswer(displayCard, draft)}
-            />
-          ) : null}
+          />
         </ScrollView>
         {phase === 'revealed' ? (
-          <View
-            style={[
-              styles.bottom,
-              { paddingBottom: Math.max(insets.bottom, space.lg) },
-            ]}
-          >
-            <PrimaryButton
-              disabled={selfRatingPending}
-              label={isLast ? zh.study.finish : zh.study.next}
-              onPress={moveNext}
-            />
-            {selfRatingPending ? (
-              <Text style={styles.ratingHint}>{zh.selfRating.pickFirst}</Text>
-            ) : null}
-          </View>
+          <StudyFooter
+            bottom={insets.bottom}
+            last={isLast}
+            pending={selfRatingPending}
+            submitting={submitting}
+            onPress={moveNext}
+          />
         ) : null}
       </KeyboardAvoidingView>
       <EndSessionSheet

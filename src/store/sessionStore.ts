@@ -1,76 +1,32 @@
 import * as Haptics from 'expo-haptics';
 import { create } from 'zustand';
-import { getCardDef, type GradeResult, type RawAnswer } from '@/cards';
+import {
+  MAX_AI_REQUESTS,
+  prepareSubmission,
+  type SessionMode,
+  type SessionSource,
+  type SessionState,
+} from './sessionSubmission';
 import { submitAnswer } from '@/db/repository';
-import { applySelfRating, type SelfRating } from '@/srs/selfAssessment';
 import type { Card } from '@/types';
+import {
+  freshSessionView,
+  restoreSessionView,
+  saveCurrentView,
+} from './sessionHistory';
+import { persistSelfRating } from './sessionPersistence';
 
-export type SessionSource = 'mode' | 'review-cycle';
-export type SessionMode = 'learning' | 'consolidate';
+export type { SessionMode, SessionSource } from './sessionSubmission';
 
-type SessionStartOptions = {
-  source?: SessionSource;
-  mode?: SessionMode;
-  deckId?: string;
-};
-
-type SessionState = {
-  queue: Card[];
-  index: number;
-  startedAt: number;
-  phase: 'answering' | 'revealed';
-  draft: unknown;
-  draftText: string;
-  result: GradeResult | null;
-  selfRating: SelfRating | null;
-  selfRatingPending: boolean;
-  pendingElapsedMs: number;
-  pendingAnswerRaw: string;
-  doneCount: number;
-  correctCount: number;
-  unsavedCount: number;
-  aiRequestCount: number;
-  active: boolean;
-  source: SessionSource;
-  mode: SessionMode;
-  deckId: string;
-  start: (queue: Card[], options?: SessionStartOptions) => void;
-  selectOption: (index: number) => void;
-  setDraft: (draft: unknown) => void;
-  setDraftText: (text: string) => void;
-  submit: (raw: RawAnswer) => Promise<void>;
-  setSelfRating: (rating: SelfRating) => Promise<void>;
-  next: () => void;
-  end: () => void;
-  consumeAIRequest: () => boolean;
-};
-
-export const MAX_AI_REQUESTS = 30;
-
-export function prepareSubmission(
-  card: Card,
-  raw: RawAnswer,
-  elapsedMs: number,
-): GradeResult | null {
-  const definition = getCardDef(card.type);
-  if (!definition) {
-    return null;
-  }
-  return definition.grade({ card, raw, elapsedMs });
-}
+export { MAX_AI_REQUESTS, prepareSubmission } from './sessionSubmission';
 
 const initialSession = {
+  ...freshSessionView(),
   queue: [] as Card[],
   index: 0,
-  startedAt: Date.now(),
-  phase: 'answering' as const,
-  draft: null,
-  draftText: '',
-  result: null,
-  selfRating: null as SelfRating | null,
-  selfRatingPending: false,
-  pendingElapsedMs: 0,
-  pendingAnswerRaw: '',
+  maxIndex: 0,
+  views: [],
+  submitting: false,
   doneCount: 0,
   correctCount: 0,
   unsavedCount: 0,
@@ -81,10 +37,24 @@ const initialSession = {
   deckId: '',
 };
 
-export const useSessionStore = create<SessionState>((set, get) => ({
-  ...initialSession,
-  start: (queue, options) => {
-    set({
+export const useSessionStore = create<SessionState>((set, get) => {
+  function flushSelfRating(): void {
+    const submission = persistSelfRating(get());
+    if (!submission) {
+      return;
+    }
+    set({ currentPersisted: true });
+    void submission.catch((error: unknown) => {
+      console.warn('答题记录写入失败', error);
+      set({ unsavedCount: get().unsavedCount + 1 });
+    });
+  }
+
+  return {
+    ...initialSession,
+    start: (queue, options) => {
+      flushSelfRating();
+      set({
       ...initialSession,
       queue,
       startedAt: Date.now(),
@@ -101,15 +71,23 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       draftText: typeof draft === 'string' ? draft : get().draftText,
     }),
   setDraftText: (draftText) => set({ draftText, draft: draftText }),
+  setOptionOrder: (optionOrder) => set({ optionOrder }),
   submit: async (raw) => {
     const state = get();
     const card = state.queue[state.index];
-    if (!card || state.phase === 'revealed') {
+    if (
+      !card ||
+      state.phase === 'revealed' ||
+      state.submitting ||
+      state.index < state.maxIndex
+    ) {
       return;
     }
+    set({ submitting: true });
     const elapsedMs = Math.max(0, Date.now() - state.startedAt);
     const result = prepareSubmission(card, raw, elapsedMs);
     if (!result) {
+      set({ submitting: false });
       return;
     }
     await Haptics.impactAsync(
@@ -119,7 +97,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     ).catch(() => undefined);
 
     if (result.isCorrect) {
-      // 答对先展示解析，等用户自评后才落库（见 setSelfRating）。
+      // 答对先展示解析，等用户自评；落库延迟到翻页/结束（见 flushSelfRating），
+      // 这样翻页前可以反复改选自评，以最后一次为准。
       set({
         phase: 'revealed',
         result,
@@ -127,6 +106,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
         selfRatingPending: true,
         pendingElapsedMs: elapsedMs,
         pendingAnswerRaw: JSON.stringify(raw),
+        currentPersisted: false,
+        submitting: false,
       });
       return;
     }
@@ -134,6 +115,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     set({
       phase: 'revealed',
       result,
+      pendingElapsedMs: elapsedMs,
+      pendingAnswerRaw: JSON.stringify(raw),
       doneCount: state.doneCount + 1,
     });
     try {
@@ -149,72 +132,98 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     } catch (error: unknown) {
       console.warn('答题记录写入失败', error);
       set({ unsavedCount: get().unsavedCount + 1 });
+    } finally {
+      set({ currentPersisted: true, submitting: false });
     }
   },
-  setSelfRating: async (rating) => {
+  setSelfRating: (rating) => {
     const state = get();
     const card = state.queue[state.index];
     const result = state.result;
-    if (!card || !result || !state.selfRatingPending) {
+    // 只在「答对且已出解析」时接受自评；翻页前改选只更新本地状态。
+    if (
+      !card ||
+      !result?.isCorrect ||
+      state.phase !== 'revealed' ||
+      state.currentPersisted ||
+      state.index < state.maxIndex
+    ) {
       return;
     }
-    const quality = applySelfRating({
-      isCorrect: result.isCorrect,
-      baseQuality: result.quality,
-      rating,
-    });
     set({
       selfRating: rating,
       selfRatingPending: false,
-      doneCount: state.doneCount + 1,
-      correctCount: state.correctCount + (result.isCorrect ? 1 : 0),
+      doneCount: state.selfRatingPending
+        ? state.doneCount + 1
+        : state.doneCount,
+      correctCount: state.selfRatingPending
+        ? state.correctCount + 1
+        : state.correctCount,
     });
-    try {
-      await submitAnswer({
-        cardId: card.id,
-        deckId: card.deckId,
-        quality,
-        isCorrect: result.isCorrect,
-        elapsedMs: state.pendingElapsedMs,
-        answerRaw: state.pendingAnswerRaw,
-        grade: result,
-        selfRating: rating,
-      });
-    } catch (error: unknown) {
-      console.warn('答题记录写入失败', error);
-      set({ unsavedCount: get().unsavedCount + 1 });
+  },
+  previous: () => {
+    const state = get();
+    if (state.index <= 0 || state.submitting || state.selfRatingPending) {
+      return;
     }
+    flushSelfRating();
+    const current = get();
+    const previousView = current.views[current.index - 1];
+    if (!previousView) {
+      return;
+    }
+    const views = saveCurrentView(current);
+    set({
+      ...restoreSessionView(previousView),
+      index: current.index - 1,
+      views,
+    });
   },
   next: () => {
     const state = get();
-    if (state.selfRatingPending) {
+    if (state.selfRatingPending || state.submitting) {
       return;
     }
     const nextIndex = state.index + 1;
+    if (state.index < state.maxIndex) {
+      const nextView = state.views[nextIndex];
+      if (!nextView) {
+        return;
+      }
+      const views = saveCurrentView(state);
+      set({ ...restoreSessionView(nextView), index: nextIndex, views });
+      return;
+    }
+    flushSelfRating();
+    const views = saveCurrentView(get());
     if (nextIndex >= state.queue.length) {
-      set({ index: state.queue.length, active: false });
+      set({ index: state.queue.length, active: false, views });
       return;
     }
     set({
+      ...freshSessionView(),
       index: nextIndex,
-      startedAt: Date.now(),
-      phase: 'answering',
-      draft: null,
-      draftText: '',
-      result: null,
-      selfRating: null,
-      selfRatingPending: false,
-      pendingElapsedMs: 0,
-      pendingAnswerRaw: '',
+      maxIndex: nextIndex,
+      views,
     });
   },
-  end: () => set({ index: get().queue.length, active: false }),
-  consumeAIRequest: () => {
-    const count = get().aiRequestCount;
-    if (count >= MAX_AI_REQUESTS) {
-      return false;
-    }
-    set({ aiRequestCount: count + 1 });
-    return true;
+  end: () => {
+    flushSelfRating();
+    set({
+      index: get().queue.length,
+      active: false,
+      maxIndex: 0,
+      views: [],
+      optionOrder: null,
+    });
   },
-}));
+    consumeAIRequest: () => {
+      const count = get().aiRequestCount;
+      if (count >= MAX_AI_REQUESTS) {
+        return false;
+      }
+      set({ aiRequestCount: count + 1 });
+      return true;
+    },
+  };
+});

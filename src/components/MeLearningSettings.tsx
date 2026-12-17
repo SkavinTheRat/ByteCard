@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
-import { meStyles as styles } from './MeSettingsStyles';
+import { meStyles } from './MeSettingsStyles';
 import { SettingsRow } from './SettingsRow';
 import { DeckTree } from './DeckTree';
 import { zh } from '@/i18n/zh';
-import { colors } from '@/theme';
+import { colors, useThemedStyles } from '@/theme';
 import type { Deck } from '@/types';
 
 export type LimitKey =
@@ -70,6 +70,7 @@ export function MeLearningSettings({
   onReminder,
   onTagOrder,
 }: Props) {
+  const { styles, colors } = useThemedStyles(meStyles);
   const [guideOpen, setGuideOpen] = useState(false);
   return (
     <>

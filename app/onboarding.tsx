@@ -18,12 +18,14 @@ import { listDecks, setSetting } from '@/db/repository';
 import { zh } from '@/i18n/zh';
 import { useSettingsStore } from '@/store/settingsStore';
 import { showToast } from '@/store/toastStore';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 import type { Deck } from '@/types';
 
 const pageKeys = ['intro', 'how', 'decks'] as const;
 
 export default function OnboardingScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const setOnboarded = useSettingsStore((state) => state.setOnboarded);
@@ -84,6 +86,7 @@ export default function OnboardingScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <FlatList
         data={pageKeys}
         getItemLayout={(_, index) => ({
@@ -184,7 +187,7 @@ export default function OnboardingScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   list: { flex: 1 },
   page: { flex: 1, paddingHorizontal: space.xxl, paddingTop: space.xxl },

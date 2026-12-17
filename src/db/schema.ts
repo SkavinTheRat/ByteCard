@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const CREATE_DECKS = `
 CREATE TABLE IF NOT EXISTS decks (
@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS review_logs (
 CREATE INDEX IF NOT EXISTS idx_logs_day ON review_logs(day);
 CREATE INDEX IF NOT EXISTS idx_logs_card ON review_logs(card_id);`;
 
+export const CREATE_CARD_BOOKMARKS = `
+CREATE TABLE IF NOT EXISTS card_bookmarks (
+  card_id   TEXT PRIMARY KEY REFERENCES cards(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL
+);`;
+
 export const CREATE_SETTINGS = `
 CREATE TABLE IF NOT EXISTS settings (
   key   TEXT PRIMARY KEY,
@@ -73,6 +79,7 @@ export const CREATE_TABLES = [
   CREATE_CARDS,
   CREATE_REVIEW_STATES,
   CREATE_REVIEW_LOGS,
+  CREATE_CARD_BOOKMARKS,
   CREATE_SETTINGS,
 ].join('\n');
 
@@ -96,4 +103,6 @@ export const DEFAULT_SETTINGS: ReadonlyArray<readonly [string, string]> = [
   ['learning_tag_order', '{}'],
   ['recent_consolidate_ids', '[]'],
   ['onboarded', 'false'],
+  ['appearance_theme', 'dark'],
+  ['calendar_visible', 'true'],
 ];

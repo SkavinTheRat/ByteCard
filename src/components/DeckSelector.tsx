@@ -3,7 +3,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import type { Deck } from '@/types';
 
 type DeckSelectorProps = {
@@ -17,6 +17,7 @@ export function DeckSelector({
   activeDeckId,
   onSelect,
 }: DeckSelectorProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const active = decks.find((deck) => deck.id === activeDeckId);
@@ -78,7 +79,7 @@ export function DeckSelector({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   chip: {
     minHeight: 40,
     flexDirection: 'row',

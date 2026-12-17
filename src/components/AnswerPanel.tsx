@@ -9,7 +9,7 @@ import type { Card } from '@/types';
 import { useAIExplanation } from '@/hooks/useAIExplanation';
 import { zh } from '@/i18n/zh';
 import type { SelfRating } from '@/srs/selfAssessment';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import { SelfRatingRow } from './SelfRatingRow';
 
 type AnswerPanelProps = {
@@ -20,7 +20,7 @@ type AnswerPanelProps = {
   card: Card;
   userAnswer: string;
   selfRating: SelfRating | null;
-  selfRatingPending: boolean;
+  readOnly?: boolean;
   onSelfRating: (rating: SelfRating) => void;
 };
 
@@ -32,9 +32,10 @@ export function AnswerPanel({
   card,
   userAnswer,
   selfRating,
-  selfRatingPending,
+  readOnly = false,
   onSelfRating,
 }: AnswerPanelProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const ai = useAIExplanation(card, userAnswer);
   const near = result.matchedBy === 'near';
   const tone = result.isCorrect
@@ -78,7 +79,7 @@ export function AnswerPanel({
       ) : null}
       {result.isCorrect ? (
         <SelfRatingRow
-          disabled={!selfRatingPending}
+          disabled={readOnly}
           onSelect={onSelfRating}
           selected={selfRating}
         />
@@ -143,7 +144,7 @@ export function AnswerPanel({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   panel: {
     backgroundColor: colors.surface,
     borderColor: colors.border,

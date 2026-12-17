@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import type { DailyStat } from '@/types';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import { todayKey } from '@/utils/date';
 
 type HeatmapProps = {
@@ -23,23 +23,15 @@ function dayLabel(day: string): string {
   return `${Number(month)} 月 ${Number(date)} 日`;
 }
 
-function heatColor(done: number): string {
-  if (done === 0) {
-    return colors.border;
-  }
-  if (done <= 4) {
-    return colors.heat.low;
-  }
-  if (done <= 9) {
-    return colors.heat.medium;
-  }
-  if (done <= 19) {
-    return colors.heat.high;
-  }
-  return colors.heat.max;
-}
-
 export function Heatmap({ data }: HeatmapProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
+  function heatColor(done: number): string {
+    if (done === 0) return colors.border;
+    if (done <= 4) return colors.heat.low;
+    if (done <= 9) return colors.heat.medium;
+    if (done <= 19) return colors.heat.high;
+    return colors.heat.max;
+  }
   const [selected, setSelected] = useState<DailyStat | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const byDay = new Map(data.map((item) => [item.day, item]));
@@ -119,7 +111,7 @@ export function Heatmap({ data }: HeatmapProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   container: { gap: space.md },
   grid: { width: 108, height: 76, alignSelf: 'center', position: 'relative' },
   cell: {

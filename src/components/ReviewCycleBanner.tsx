@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type ReviewCycleBannerProps = {
   onStart: () => void;
@@ -9,6 +9,7 @@ type ReviewCycleBannerProps = {
 };
 
 export function ReviewCycleBanner({ onStart, onLater }: ReviewCycleBannerProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   return (
     <View style={styles.banner} testID="review-cycle-banner">
       <Ionicons color={colors.warning} name="calendar-outline" size={18} />
@@ -30,7 +31,7 @@ export function ReviewCycleBanner({ onStart, onLater }: ReviewCycleBannerProps) 
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   banner: {
     minHeight: 48,
     flexDirection: 'row',

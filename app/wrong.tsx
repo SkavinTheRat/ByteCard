@@ -5,7 +5,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getWrongCards, type WrongCardItem } from '@/db/repository';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 
 function wrongTime(value: string | null): string {
   if (!value) {
@@ -16,6 +17,7 @@ function wrongTime(value: string | null): string {
 }
 
 export default function WrongBookScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const [items, setItems] = useState<WrongCardItem[]>([]);
   const [failed, setFailed] = useState(false);
 
@@ -35,6 +37,7 @@ export default function WrongBookScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable
           accessibilityLabel={zh.common.back}
@@ -85,7 +88,7 @@ export default function WrongBookScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: {
     minHeight: 56,

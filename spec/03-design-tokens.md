@@ -1,192 +1,86 @@
-# 设计规格：深色极客风
+# 设计规格：暖色三主题
 
-> 这是**唯一**的视觉真相来源。实现时把下面 `tokens.ts` 原样落到 `src/theme/tokens.ts`，
-> 业务代码只允许引用 token，不允许出现颜色字面量。
+> 现行视觉以 `docs/ui-reference/` 为确认稿。完整色板只在 `src/theme/themes.ts`，
+> 布局常量保留在 `src/theme/tokens.ts`。业务代码不直接写颜色字面量，
+> 组件通过 `useTheme()` 或 `useThemedStyles()` 订阅，不在运行时修改全局颜色对象。
 
-## 1. 设计概念
+## 1. 主题与背景
 
-**「把知识装进终端里。」**
-
-卡片的形态借用终端窗口：深色面板 + 1px 冷灰边框 + 顶部一条细标题栏（三个点 + 学科代号）。
-答题是对这段「输出」的判断——答对时边框亮一下青色，答错时抖动并出现红叉。
-用代码块字体（JetBrains Mono）呈现代码、公式、数字、计时，正文用 Inter。
-
-关键词：**冷静、精确、低噪音**。不要卡通插画，不要大面积渐变，不要圆润可爱。
-
-## 2. 色板
-
-```ts
-// src/theme/tokens.ts
-export const colors = {
-  // 背景层次（越靠前越亮）
-  bg:            '#0A0D13',   // 页面底
-  surface:       '#11151E',   // 面板 / 列表行
-  surfaceAlt:    '#161B26',   // 卡片
-  surfaceHigh:   '#1D2431',   // 悬浮 / 按下
-  border:        '#232A38',   // 常规描边
-  borderStrong:  '#313B4F',   // 强调描边（选中态）
-
-  // 文字
-  text:          '#E8EDF7',   // 主文字
-  textDim:       '#9AA5BC',   // 次要文字
-  textMute:      '#5D687D',   // 禁用 / 辅助
-
-  // 主色与语义色
-  primary:       '#22D3EE',   // 霓虹青：主按钮、进度、强调
-  primaryDim:    '#0E7490',   // 主色暗部（渐变/描边）
-  success:       '#34D399',   // 答对
-  danger:        '#F87171',   // 答错
-  warning:       '#FBBF24',   // 待复习 / 提醒
-  info:          '#A78BFA',   // 辅助强调（AI 相关）
-
-  // 学科主题色（与 decks.json 的 accent 一致）
-  deck: {
-    ds:    '#22D3EE',
-    co:    '#A78BFA',
-    os:    '#34D399',
-    cn:    '#FBBF24',
-    ai:    '#F472B6',
-    agent: '#60A5FA',
-  },
-
-  // 半透明叠加（用于高亮背景，统一用 8 位 hex）
-  primarySoft:   '#22D3EE1A',
-  dangerSoft:    '#F871711A',
-  successSoft:   '#34D3991A',
-} as const;
-```
-
-## 3. 字体
-
-```ts
-export const fonts = {
-  regular:  'Inter_400Regular',
-  medium:   'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  mono:     'JetBrainsMono_400Regular',
-  monoBold: 'JetBrainsMono_700Bold',
-} as const;
-```
-
-加载方式（`app/_layout.tsx`）：
-
-```ts
-import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { JetBrainsMono_400Regular, JetBrainsMono_700Bold } from '@expo-google-fonts/jetbrains-mono';
-```
-
-字体未加载完时**返回一个纯色 View 作为 splash**，不要渲染半成品布局（避免字体闪跳）。
-
-## 4. 字号阶梯
-
-```ts
-export const type = {
-  micro:  { fontSize: 11, fontFamily: 'mono',   lineHeight: 15, letterSpacing: 0.6 },  // 标签/计时
-  caption:{ fontSize: 12, fontFamily: 'regular',lineHeight: 17 },
-  small:  { fontSize: 13, fontFamily: 'regular',lineHeight: 19 },
-  body:   { fontSize: 15, fontFamily: 'regular',lineHeight: 23 },  // 题干正文
-  card:   { fontSize: 17, fontFamily: 'semibold',lineHeight: 26 }, // 题干标题
-  title:  { fontSize: 20, fontFamily: 'semibold',lineHeight: 28 },
-  display:{ fontSize: 28, fontFamily: 'monoBold',lineHeight: 34 }, // 大数字（进度/天数）
-} as const;
-```
-
-## 5. 间距 / 圆角 / 描边
-
-```ts
-export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 } as const;
-
-export const radius = { sm: 8, md: 12, lg: 16, xl: 22, pill: 999 } as const;
-
-export const stroke = { hair: 1, thin: 1.5, thick: 2 } as const;
-```
-
-**深色界面不用阴影**（阴影在深色底上几乎看不见，反而脏）。一律用 `borderWidth: 1 + borderColor: colors.border`
-表达层次；需要「浮起」的元素用更亮的 `surfaceHigh` + `borderStrong`。
-
-## 6. 关键组件的视觉规格
-
-### 6.1 知识卡（`components/KnowledgeCard.tsx`）
-
-```
-┌──────────────────────────────────┐  ← radius.lg(16), bg surfaceAlt, border border
-│ ● ● ●   408-DS        03 / 20    │  ← 高 34，上下 padding sm，底部 1px border
-├──────────────────────────────────┤
-│                                  │
-│  在长度为 n 的顺序表中删除第 i    │  ← type.card, text, lineHeight 26
-│  个元素，平均需要移动多少个元素？ │
-│                                  │
-│  ┌────────────────────────────┐  │  ← 可选 code 块：bg #0A0D13, radius.sm, padding md
-│  │ O(n)  vs  O(n²)            │  │     fontFamily mono, color textDim, 左侧 2px primary 竖条
-│  └────────────────────────────┘  │
-└──────────────────────────────────┘
-```
-
-- 顶部三点：直径 6，间距 5，颜色 `textMute`；学科代号 `type.micro` + 该 deck 的 accent 色。
-- 进度 `03 / 20` 用 `type.micro`，`textMute`，右对齐。
-- 卡片水平 padding `lg`，垂直 `xl`。
-
-### 6.2 选项按钮（`components/OptionButton.tsx`）
-
-四种状态，全部靠 `borderColor` + `bg` 变化，不加缩放以外的装饰：
-
-| 状态 | bg | border | 文字 |
+| 主题 | 页面背景 | 表面与正文 | 点缀 |
 | --- | --- | --- | --- |
-| 默认 | `surface` | `border` | `text` |
-| 按下 | `surfaceHigh` | `borderStrong` | `text` |
-| 选中（多选未提交） | `primarySoft` | `primary` | `text` |
-| 正确（提交后） | `successSoft` | `success` | `text` |
-| 错误（提交后） | `dangerSoft` | `danger` | `text` |
+| dark | `#151311 → #1D1917 → #241C1A` | 暖灰表面、`#F0EBE4` | 柔金 `#D4A373` |
+| light | `#F8F1E8 → #F6F1EB → #EFDCCB` | 柔白表面、`#332E2A` | 陶土 `#A96846` |
+| medieval | `#F5F0E6 → #FBF7ED → #E7DDC9` | 纸白表面、`#3B2E24` | 朱砂 `#833F3B`、泥金 `#A7874F` |
 
-- 高 52，radius.md，水平 padding lg。
-- 左侧一个 22×22 的字母标（A/B/C/D）：`mono` 11px，圆形描边 `border`；正确态换成 `✓`、错误态换成 `✕`。
-- 多选态字母标换成方框（radius 5），选中时填充 `primary`。
+- 背景由 `GradientBackground` 使用 `react-native-svg` 绘制纵向渐变和径向柔光。
+  浅色只使用暖白、淡桃和浅暖灰光团，禁止灰黑斑块。
+- `Screen` 承载背景，路由、Tab、Sheet、Toast、Modal 使用同主题不透明兜底。
+- 学科封面颜色仍以 `decks.json` 的 `accent` 为唯一真相，不被主题覆盖。
+- 中世纪使用公共领域《梅斯时辰书》页边；中央纸面与代码区保持干净。
+  素材及 OFL 位于 `assets/medieval/`、`assets/fonts/`，授权登记见
+  `docs/ui-reference/art-sources.md`。
 
-### 6.3 底部主按钮
+## 2. 字体与排版
 
-- 高 54，radius.md，bg `primary`，文字 `#0A0D13`（深底反白，**不要用白色字**），`type.small` + 600。
-- 禁用态：`bg: colors.surfaceHigh`，文字 `textMute`。
-- 位置：固定在 SafeArea 底部上方 16。
+```ts
+regular: Inter_400Regular
+medium: Inter_500Medium
+semibold: Inter_600SemiBold
+mono: JetBrainsMono_400Regular
+monoBold: JetBrainsMono_700Bold
+displayLatin: 中世纪 PirataOne_400Regular；其他主题 monoBold
+displayChinese: 中世纪系统 serif；其他主题 Inter
+```
 
-### 6.4 今日进度环（`components/ProgressRing.tsx`）
+- Pirata One 只用于拉丁字母、数字与装饰性文件名，中文不得回退成缺字哥特体。
+- 代码始终使用 JetBrains Mono；复制不包含行号、参考线或文件名。
+- 字号阶梯：`micro 11/15`、`caption 12/17`、`small 13/19`、`body 15/23`、
+  `card 17/26`、`title 20/28`、`display 28/34`。
+- 文本容器使用 `minHeight`，底部位置取真实 `useSafeAreaInsets().bottom`。
 
-- `react-native-svg` 的 Circle，`strokeLinecap="round"`，起始角 -90°。
-- 轨道 `stroke: colors.border`，宽度 8；进度 `stroke: colors.primary`，宽度 8。
-- 中心显示 `done/target`：分子 `display` 字号 monoBold primary，分母 `caption` textMute。
+## 3. 间距、圆角与描边
 
-### 6.5 统计柱状图（`components/BarChart.tsx`）
+```ts
+space: xs 4, sm 8, md 12, lg 16, xl 20, xxl 24, xxxl 32
+radius: sm 8, md 12, lg 16, xl 22, pill 999
+stroke: hair 1, thin 1.5, thick 2
+```
 
-- 只画柱 + 基线，不画网格背景。
-- 柱宽 = `(width - gap*(n-1)) / n`，`gap = 4`，顶部圆角 3。
-- 达标日（`done >= goal`）用 `primary`，未达标用 `borderStrong`，今天用 `warning` 描边。
-- X 轴只标首尾和今天，`micro` 字号 `textMute`。
+选项统一 `minHeight: 64`、`borderRadius: 16`、水平 padding 20，禁止固定高度裁字。
 
-### 6.6 底部 Tab
+## 4. 学习页
 
-- 无边框线，bg `bg`，高度 56 + safe area。
-- 图标 `Ionicons`，未选中 `textMute`，选中 `primary`；标签 `micro` 字号。
-- Tab 名字：`今日` / `统计` / `我的`（学习页是全屏推入，不占 Tab）。
+- 顶栏为返回、`done/remaining`、小型左向弯箭头与星标；图标命中区域至少 44×44。
+  前者为已完成数，后者为未完成数，无障碍标签读出完整含义。
+- 回退只恢复当前会话内存快照，历史只读，不删日志、不改 SRS、不重复完成。
+- 题干上方不显示学科/内容标签，选项下方不显示“已选择/多选”。
+- 选项为完整实色卡片，无渐变、渐隐、柔边、阴影、字母、勾选框或圆点。
+  选中/答对/漏选正确项为 `#ADE9DF`，答错为 `#F2C4C6`，正误同时由解析文字说明。
+- 多选底部仅居中“确认”；浅色文字 `#252323`，16dp 绿色 `#279A7C` 下划线。
+  单选、多选、填空、判断与下一题沿用题型注册表的提交流程。
+- 新题进入使用 180ms、8dp 淡入；系统减少动态效果时取消动画。
 
-## 7. 动效规范（reanimated）
+## 5. 代码
 
-| 场景 | 效果 | 参数 |
-| --- | --- | --- |
-| 卡片进入 | 淡入 + 上移 12 | 220ms, `Easing.out(Easing.cubic)` |
-| 答对 | 卡片轻微上滑淡出，边框闪一次 `success` | 260ms |
-| 答错 | 水平抖动 ±8px × 3，边框闪 `danger` | 320ms |
-| 选项选中 | `scale` 0.98 → 1 | 120ms |
-| 进度环 | `strokeDashoffset` 动画补间 | 500ms |
-| 页面切换 | 默认 stack 动画即可，不自定义 | — |
+- `CodeView` 逐行渲染，行号右对齐，长行在代码区内横向滚动。
+- 保留换行、空行、连续空格、缩进、续行符和可复制原文；CRLF 显示统一，tab 展开为 4 空格。
+- 深色编辑器以 `#2B2B2B` 为底，关键字 `#CC7832`、字符串 `#6A8759`、
+  函数 `#FFC66D`、数字 `#C59AAF`、行号 `#606366`、参考线 `#3B3F41`。
+- 浅色使用柔白底和高对比语法色；中世纪使用深胡桃木底，装饰不进入字符区。
+- 行高随字体缩放调整，缩进参考线只出现在行首空白区域。
 
-**约束**：所有动画必须在 `300ms` 上下，学习场景里慢动画 = 烦。禁止弹跳（`withSpring` 除非必要）。
+## 6. 我的、统计与日历
 
-## 8. 空状态与错误文案风格
+- 主页面顺序：我的学习与设置入口、计划、标记、统计概览、签到日历。
+- AI、题库更新、提醒、标签顺序、缓存、导出与重置保留在二级“偏好与数据”。
+- 计划使用 `DeckCover` 本地 SVG 线稿，新增 deck 有通用回退。
+- 概览显示连续天数、累计完成和正确率；详细统计仍由底部统计 Tab 承载。
+- 日历周一开头，默认周视图，可展开月视图；`calendar_visible` 持久化折叠状态。
+  关闭后保留标题行与滑块，不新增手工签到数据表。
 
-语气像队友，不像客服：
+## 7. 动效与可访问性
 
-- 今日已学完 → `今天的卡片清空了。` + 副标题 `明天到期 12 张，先歇会儿。`
-- 无错题 → `暂时没有错题，保持住。`
-- AI 未配置 → `还没填 API Key，先看离线解析。`（配一个「去填」按钮）
-- 加载失败 → `读取题库失败，下拉重试。`
-
-不要用「哎呀」「哦豁」「~」这类卖萌语气，不要感叹号堆叠。
+- 主题切换 180ms 淡化，不重挂载 App，不丢学习草稿或当前会话。
+- 日历折叠 160–200ms，减少动态效果时即时切换。
+- 选项与操作有完整序号、选中、正误和禁用状态说明，不能只靠颜色区分。
+- 文字行使用 `minHeight`；Android edge-to-edge 下保留顶部和底部真实 SafeArea。

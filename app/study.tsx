@@ -21,12 +21,14 @@ import {
   type SessionSource,
 } from '@/store/sessionStore';
 import { useSettingsStore } from '@/store/settingsStore';
-import { colors, space, type } from '@/theme';
+import { colors, space, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 import type { Deck } from '@/types';
 
 type StudyStatus = 'loading' | 'studying' | 'finished' | 'empty' | 'error';
 
 export default function StudyScreen() {
+  const { styles } = useThemedStyles(staticStyles);
   const ready = useSettingsStore((state) => state.ready);
   const params = useLocalSearchParams<{ source?: string }>();
   const source: SessionSource =
@@ -114,6 +116,7 @@ export default function StudyScreen() {
   if (status === 'error') {
     return (
       <SafeAreaView style={styles.safe}>
+        <GradientBackground />
         <View style={styles.center}>
           <Text style={styles.error}>{zh.study.loadError}</Text>
           <PrimaryButton
@@ -133,6 +136,7 @@ export default function StudyScreen() {
   if (status === 'loading' || !currentCard || !currentDeck) {
     return (
       <SafeAreaView style={styles.safe}>
+        <GradientBackground />
         <View style={styles.center}>
           <Text style={styles.loading}>{zh.study.loading}</Text>
         </View>
@@ -149,7 +153,7 @@ export default function StudyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   center: {
     flex: 1,

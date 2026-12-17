@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { jaccard } from './similarity.mjs';
-import { decksDir, readJson, root } from './shared.mjs';
+import { decksDir, readDeckCards, readJson, root } from './shared.mjs';
 
 function nextId(deckId, cards) {
   let maximum = 0;
@@ -15,9 +15,10 @@ function nextId(deckId, cards) {
   };
 }
 
-export function cleanCard(card, deckId) {
+export function cleanCard(card, deckId, preserveId = false) {
   const result = { ...card, deckId };
-  delete result.id;
+  if (!preserveId) delete result.id;
+  if (!preserveId) delete result.sortOrder;
   delete result.confidence;
   delete result.skip;
   delete result.reason;
@@ -26,10 +27,10 @@ export function cleanCard(card, deckId) {
   delete result.verified_at;
   delete result.verifiedAt;
   delete result.source;
-  delete result.sortOrder;
   delete result.sourceFile;
   delete result.sourcePoint;
   delete result.sourceRefs;
+  delete result.reviewRequired;
   return result;
 }
 
@@ -40,31 +41,38 @@ export async function mergeCardsIntoDeck({
   dryRun = false,
 }) {
   const cardsPath = join(decksDir, `${deckId}.json`);
-  const deckData = await readJson(cardsPath);
   const decksPath = join(root, 'assets/data/decks.json');
   const decksData = await readJson(decksPath);
-  const existing = Array.isArray(deckData.cards) ? deckData.cards : [];
-  const existingStems = existing.map((card) => card.question);
+  const existing = await readDeckCards(deckId);
   const accepted = [];
   let skipped = 0;
   for (const input of cards) {
     const question = String(input?.question ?? '');
     if (
       !question ||
-      existingStems.some((stem) => jaccard(stem, question) > 0.75) ||
+      existing.some(
+        (card) =>
+          card.id !== input.id && jaccard(card.question, question) > 0.75,
+      ) ||
       accepted.some((card) => jaccard(card.question, question) > 0.75)
     ) {
       skipped += 1;
       continue;
     }
-    accepted.push(cleanCard(input, deckId));
+    const preserveId =
+      typeof input.id === 'string' &&
+      new RegExp(`^${deckId}-l\\d{2}-\\d{3}$`).test(input.id);
+    accepted.push(cleanCard(input, deckId, preserveId));
   }
   const removeSet = new Set(removeIds);
   const removedExisting = existing.filter((card) => removeSet.has(card.id)).length;
   const makeId = nextId(deckId, existing);
-  const addedCards = accepted.map((card) => ({ id: makeId(), ...card }));
+  const addedCards = accepted.map((card) =>
+    card.id ? card : { id: makeId(), ...card },
+  );
+  const acceptedIds = new Set(addedCards.map((card) => card.id));
   const nextCards = existing
-    .filter((card) => !removeSet.has(card.id))
+    .filter((card) => !removeSet.has(card.id) && !acceptedIds.has(card.id))
     .concat(addedCards)
     .sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
   const removed = new Set([
@@ -77,11 +85,28 @@ export async function mergeCardsIntoDeck({
     removed: [...removed],
   };
   if (!dryRun && (accepted.length > 0 || removedExisting > 0)) {
+    const lecturePattern = new RegExp(`^${deckId}-l(\\d{2})-`);
+    const baseCards = nextCards.filter((card) => !lecturePattern.test(card.id));
     await writeFile(
       cardsPath,
-      `${JSON.stringify({ cards: nextCards }, null, 2)}\n`,
+      `${JSON.stringify({ cards: baseCards }, null, 2)}\n`,
       'utf8',
     );
+    const lectureIds = new Set(
+      [...existing, ...nextCards]
+        .map((card) => card.id.match(lecturePattern)?.[1])
+        .filter(Boolean),
+    );
+    for (const lecture of [...lectureIds].sort()) {
+      const lectureCards = nextCards.filter((card) =>
+        card.id.startsWith(`${deckId}-l${lecture}-`),
+      );
+      await writeFile(
+        join(decksDir, `${deckId}-lecture${lecture}.json`),
+        `${JSON.stringify({ cards: lectureCards }, null, 2)}\n`,
+        'utf8',
+      );
+    }
     await writeFile(decksPath, `${JSON.stringify(nextDecks, null, 2)}\n`, 'utf8');
   }
   return {
@@ -96,8 +121,7 @@ export async function readAllDeckCards() {
   const decks = await readJson(join(root, 'assets/data/decks.json'));
   const groups = [];
   for (const deck of decks.decks) {
-    const data = await readJson(join(decksDir, `${deck.id}.json`));
-    groups.push(...data.cards);
+    groups.push(...(await readDeckCards(deck.id)));
   }
   return groups;
 }

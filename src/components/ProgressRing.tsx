@@ -1,18 +1,28 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import Svg, { Circle } from 'react-native-svg';
-import { colors, type } from '@/theme';
+import { zh } from '@/i18n/zh';
+import { colors, type, useThemedStyles } from '@/theme';
 
 type ProgressRingProps = {
   done: number;
   target: number;
+  cleared?: boolean;
   size?: number;
 };
 
-export function ProgressRing({ done, target, size = 168 }: ProgressRingProps) {
+export function ProgressRing({
+  done,
+  target,
+  cleared = false,
+  size = 168,
+}: ProgressRingProps) {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const strokeWidth = 8;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const progress = target > 0 ? Math.min(done / target, 1) : 0;
+  const progress = target > 0 ? Math.min(done / target, 1) : cleared ? 1 : 0;
+  const ringColor = cleared ? colors.success : colors.primary;
 
   return (
     <View style={[styles.wrapper, { width: size, height: size }]}>
@@ -32,7 +42,7 @@ export function ProgressRing({ done, target, size = 168 }: ProgressRingProps) {
           r={radius}
           rotation="-90"
           origin={`${size / 2}, ${size / 2}`}
-          stroke={colors.primary}
+          stroke={ringColor}
           strokeDasharray={`${circumference} ${circumference}`}
           strokeDashoffset={circumference * (1 - progress)}
           strokeLinecap="round"
@@ -40,17 +50,26 @@ export function ProgressRing({ done, target, size = 168 }: ProgressRingProps) {
         />
       </Svg>
       <View style={styles.center}>
-        <Text style={styles.done}>{done}</Text>
-        <Text style={styles.target}>/ {target}</Text>
+        {cleared ? (
+          <>
+            <Ionicons color={colors.success} name="checkmark" size={40} />
+            <Text style={styles.caption}>{zh.today.ringCleared(done)}</Text>
+          </>
+        ) : (
+          <>
+            <Text style={styles.done}>{done}</Text>
+            <Text style={styles.caption}>{zh.today.ringDone}</Text>
+          </>
+        )}
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   wrapper: { alignItems: 'center', justifyContent: 'center' },
   svg: { position: 'absolute' },
   center: { alignItems: 'center' },
   done: { ...type.display, color: colors.primary },
-  target: { ...type.caption, color: colors.textMute },
+  caption: { ...type.micro, color: colors.textMute },
 });

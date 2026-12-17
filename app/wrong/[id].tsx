@@ -12,9 +12,11 @@ import {
 } from '@/db/repository';
 import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
 
 export default function WrongCardDetailScreen() {
+  const { styles, colors } = useThemedStyles(staticStyles);
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const [item, setItem] = useState<WrongCardItem | null>(null);
@@ -48,6 +50,7 @@ export default function WrongCardDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <View style={styles.header}>
         <Pressable
           accessibilityLabel={zh.common.back}
@@ -69,13 +72,7 @@ export default function WrongCardDetailScreen() {
       ) : (
         <>
           <ScrollView contentContainerStyle={styles.content}>
-            <KnowledgeCard
-              accent={colors.info}
-              card={item.card}
-              deckCode={item.card.deckId.toUpperCase()}
-              position={1}
-              total={1}
-            />
+            <KnowledgeCard card={item.card} />
             <View style={styles.explainPanel}>
               <Text style={styles.correct}>{zh.study.revealExplain}</Text>
               <Text style={styles.explain}>{item.card.explain}</Text>
@@ -120,7 +117,7 @@ export default function WrongCardDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   header: {
     minHeight: 56,

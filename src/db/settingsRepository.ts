@@ -83,6 +83,30 @@ export async function recordConsolidateSession(
   await setSetting('recent_consolidate_ids', JSON.stringify(next));
 }
 
+export async function buildLearningRecordExport(): Promise<string> {
+  const db = await getDatabase();
+  const [reviewStates, reviewLogs, settings, bookmarks] = await Promise.all([
+    db.getAllAsync<Record<string, unknown>>('SELECT * FROM review_states'),
+    db.getAllAsync<Record<string, unknown>>('SELECT * FROM review_logs'),
+    db.getAllAsync<{ key: string; value: string }>(
+      "SELECT key, value FROM settings WHERE key <> 'ai_api_key'",
+    ),
+    db.getAllAsync<Record<string, unknown>>('SELECT * FROM card_bookmarks'),
+  ]);
+  return JSON.stringify(
+    {
+      format: 'bytecard-learning-v1',
+      exportedAt: new Date().toISOString(),
+      reviewStates,
+      reviewLogs,
+      settings: Object.fromEntries(settings.map((row) => [row.key, row.value])),
+      bookmarks,
+    },
+    null,
+    2,
+  );
+}
+
 export async function resetProgress(): Promise<void> {
   const db = await getDatabase();
   await db.withTransactionAsync(async () => {

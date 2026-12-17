@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { DeckAccuracyRow } from '@/components/DeckAccuracyRow';
 import type { DeckAccuracy } from '@/db/repository';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import { findWeakestTopic } from '@/ai/topics';
 
 type DeckAccuracySectionProps = {
@@ -11,6 +11,7 @@ type DeckAccuracySectionProps = {
 };
 
 export function DeckAccuracySection({ decks }: DeckAccuracySectionProps) {
+  const { styles } = useThemedStyles(staticStyles);
   async function generateForDeck(deckId: string) {
     const topic = await findWeakestTopic(deckId);
     router.push({
@@ -43,7 +44,7 @@ export function DeckAccuracySection({ decks }: DeckAccuracySectionProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   section: {
     padding: space.lg,
     backgroundColor: colors.surface,

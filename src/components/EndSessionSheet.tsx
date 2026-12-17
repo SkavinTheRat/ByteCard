@@ -2,7 +2,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PrimaryButton } from './PrimaryButton';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type EndSessionSheetProps = {
   visible: boolean;
@@ -17,6 +17,7 @@ export function EndSessionSheet({
   onKeepLearning,
   onEnd,
 }: EndSessionSheetProps) {
+  const { styles } = useThemedStyles(staticStyles);
   const insets = useSafeAreaInsets();
   return (
     <Modal
@@ -53,7 +54,7 @@ export function EndSessionSheet({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   backdrop: {
     flex: 1,
     justifyContent: 'flex-end',

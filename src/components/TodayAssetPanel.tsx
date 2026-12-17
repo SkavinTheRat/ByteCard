@@ -3,7 +3,7 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { StackedProgressBar } from '@/components/StackedProgressBar';
 import type { TodayDashboard } from '@/db/repository';
 import { zh } from '@/i18n/zh';
-import { colors, fonts, space, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 type TodayAssetPanelProps = {
   stats: TodayDashboard;
@@ -11,10 +11,20 @@ type TodayAssetPanelProps = {
 };
 
 export function TodayAssetPanel({ stats, cleared }: TodayAssetPanelProps) {
+  const { styles } = useThemedStyles(staticStyles);
   return (
     <View style={styles.center}>
-      <ProgressRing done={stats.doneToday} target={stats.targetToday} />
-      <Text style={styles.subtitle}>
+      <ProgressRing
+        cleared={cleared}
+        done={stats.doneToday}
+        target={stats.targetToday}
+      />
+      <View style={styles.goalChip}>
+        <Text style={styles.goalChipText}>
+          {zh.today.goalChip(stats.targetToday)}
+        </Text>
+      </View>
+      <Text style={[styles.subtitle, cleared && styles.subtitleDone]}>
         {cleared ? zh.today.cleared : zh.today.subtitle}
       </Text>
       <View style={styles.assetLines}>
@@ -48,9 +58,21 @@ export function TodayAssetPanel({ stats, cleared }: TodayAssetPanelProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md },
+  goalChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: stroke.hair,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
+  },
+  goalChipText: { ...type.micro, color: colors.textDim },
   subtitle: { ...type.small, color: colors.textDim },
+  subtitleDone: { color: colors.success, fontWeight: '600' },
   assetLines: { minHeight: 44, alignItems: 'center', gap: space.xs },
   assetLine: { ...type.micro, color: colors.textDim },
   assetLabel: { ...type.micro, color: colors.textDim },

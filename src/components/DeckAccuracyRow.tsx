@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { DeckAccuracy } from '@/db/repository';
 import { zh } from '@/i18n/zh';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 export function DeckAccuracyRow({
   item,
@@ -11,6 +11,7 @@ export function DeckAccuracyRow({
   item: DeckAccuracy;
   onGenerate?: () => void;
 }) {
+  const { styles } = useThemedStyles(staticStyles);
   const percent = Math.round(item.accuracy * 100);
   return (
     <View style={styles.row}>
@@ -40,7 +41,7 @@ export function DeckAccuracyRow({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   row: { gap: space.sm },
   line: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   code: { ...type.micro, width: 64 },

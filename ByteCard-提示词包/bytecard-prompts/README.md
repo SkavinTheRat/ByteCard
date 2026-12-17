@@ -16,7 +16,7 @@
 | AI | 默认 Mock，填 Key 后切 DeepSeek |
 | 扩展性 | 题型注册表：加新题型 = 新建一个目录 + 一行注册，不动既有文件 |
 | 题库更新 | 内置为主；可选远程热更新（启动 3s 后台检查，不阻塞）；AI 卡可导出回电脑 |
-| 视觉 | 深色极客风（终端窗口隐喻） |
+| 视觉 | 初版深色极客风；阶段 18~23 提案增加极简浅色与中世纪主题 |
 
 ---
 
@@ -43,7 +43,14 @@ bytecard-prompts/
     ├── 09-ai-card-generator.md    ← ★ App 内 AI 出卡（先答再收，审核入库）
     ├── 10-extensibility.md        ← ★ 题型注册表 + 加第 4 种题型（判断题）
     ├── 11-deck-distribution.md    ← ★ 题库分发：导出闭环 + 远程热更新
-    └── 12-android-coloros.md      ← ★ APK 打包 + ColorOS 适配（OPPO 真机）
+    ├── 12-android-coloros.md      ← ★ APK 打包 + ColorOS 适配（OPPO 真机）
+    ├── 13~17                      ← 掌握度、保持率、复习周期与 Python 学科包
+    ├── 18-study-minimal-ui.md     ← 学习页双计数、实色圆角选项与克制动效
+    ├── 19-study-undo-bookmarks.md ← 会话回滚、标记与收藏明细
+    ├── 20-me-library-calendar.md  ← 我的学习、学科封面、概览与签到日历
+    ├── 21-code-editor-presentation.md ← PyCharm 风格代码呈现
+    ├── 22-lecture08-09-content.md ← 第 8–9 讲课件题库扩充
+    └── 23-theme-system-medieval.md ← 浅色、柔和渐变与中世纪主题
 ```
 
 **08~11 是可选阶段**，不受前面顺序约束：
@@ -167,6 +174,12 @@ git init
 | 10  | `10-extensibility.md`     | 加第 4 种题型（判断题）只需新建 1 个目录            | 小~中（取决于是否要重构）      |
 | 11  | `11-deck-distribution.md` | AI 卡能导出回电脑；加卡不用重新打包                | 中                  |
 | 12  | `12-android-coloros.md`   | APK 装到 OPPO 手机上，字体缩放/手势条/强制深色都不出问题 |  中                 |
+| 18  | `18-study-minimal-ui.md`  | 双计数、实色圆角选项与更聚焦的答题页                 | 中                  |
+| 19  | `19-study-undo-bookmarks.md` | 回滚回看、持久化标记与收藏明细               | 中~大               |
+| 20  | `20-me-library-calendar.md` | 精简“我的学习”，补齐封面与可关闭日历           | 大                  |
+| 21  | `21-code-editor-presentation.md` | 保留缩进与语法色的 IDE 代码区              | 中                  |
+| 22  | `22-lecture08-09-content.md` | 线性表、树、图与最短路径课程扩充                | 大（需逐页核对 PDF）  |
+| 23  | `23-theme-system-medieval.md` | 深色/浅色/中世纪三主题与渐变背景             | 大（必须分批迁移）    |
 
 **阶段 2 里有一个「停下来」的节点**：先只生成 `ds.json`（数据结构 20 张），
 你人工看一遍题目质量，确认风格 OK 再让它继续生成剩下 5 个包。
@@ -259,11 +272,29 @@ Codex 感觉开始「忘记前面约定」时（比如突然用 Redux、突然�
 8. **只给「题型」这一根柱子做抽象，其他方向只留接缝。** 你明确会扩的只有题型
    （图片 / 判断 / 代码填空），所以把「数据结构 + 作答 UI + 判分」打包成
    `CardDefinition` 注册表，加题型 = 新建一个目录 + 一行注册。
-   云同步、多端、浅色主题**故意没做抽象**——`spec/04` 第 5 节写清了将来会卡在哪、
-   第一步该改哪，不是没想到，是主动放弃。多加一层间接，DeepSeek 跑 Codex 时就多一处写错的机会。
+   云同步、多端和浅色主题在初版**故意没做抽象**——`spec/04` 第 5 节写清了将来会卡在哪、
+   第一步该改哪。阶段 23 已根据新需求补上三主题方案，但仍要求小批迁移，不多加无意义的间接层。
 9. **热更新不在冷启动时等网络。** 题库更新是「启动 3 秒后的后台动作」，
    有新版本才提示，失败什么都不显示。绝不把「打开就学」变成「打开等网络」——
    这个 App 的全部价值就是那 5 分钟，不该耗在进度条上。
 10. **题库只有一个合并入口 `applyDeckBundle()`。** 内置 seed 和远程下载共用它，
    顺序固定（删墓碑 → UPSERT → 补状态 → 写版本）。两份实现早晚会不一致，
    而不一致的那一次，用户进度就没了。
+
+
+---
+
+## 八、2026-12 视觉与课程升级提案（新增）
+
+阶段 **18~23** 是一次完整的视觉与内容升级任务包，建议按编号执行，仍遵守“一次一个阶段、
+先给文件计划再写代码”的节奏。不要六个阶段一起贴给模型。
+
+- 渲染图与可重绘脚本：`design/README.md`
+- 三主题对比：`design/renders/08-theme-overview.png`
+- 学科封面总览：`design/renders/06-cover-collection.png`
+- L08/L09 原始课件：`references/lecture08.pdf`、`references/lecture09.pdf`
+- 课件逐页核对索引：`references/lecture08-09-page-map.md`
+- 素材来源与授权边界：`references/art-sources.md`
+
+这些 PNG 是概念稿，不代表功能已经接入 App。渲染中的数字均为样例；正式实现必须以
+仓库现有 SRS、SQLite 数据和用户真实复习记录为准，不能用视觉改版覆盖未提交代码。

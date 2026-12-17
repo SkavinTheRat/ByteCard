@@ -1,6 +1,11 @@
 import { PixelRatio, Text, View } from 'react-native';
 import Constants from 'expo-constants';
-import { meStyles as styles } from './MeSettingsStyles';
+import { File, Paths } from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import { buildLearningRecordExport } from '@/db/repository';
+import { showToast } from '@/store/toastStore';
+import { meStyles } from './MeSettingsStyles';
+import { useThemedStyles } from '@/theme';
 import { SettingsRow } from './SettingsRow';
 import { zh } from '@/i18n/zh';
 
@@ -29,11 +34,31 @@ export function MeDataSettings({
   aiGeneration,
   onDeckUpdate,
 }: Props) {
+  const { styles } = useThemedStyles(meStyles);
+
+  async function exportRecords(): Promise<void> {
+    try {
+      const text = await buildLearningRecordExport();
+      const file = new File(Paths.cache, `bytecard-learning-${Date.now()}.json`);
+      file.create({ overwrite: true, intermediates: true });
+      await file.write(text);
+      if (!(await Sharing.isAvailableAsync())) {
+        showToast(zh.me.exportError);
+        return;
+      }
+      await Sharing.shareAsync(file.uri, { mimeType: 'application/json' });
+      showToast(zh.me.exportDone);
+    } catch (error: unknown) {
+      console.warn('学习记录导出失败', error);
+      showToast(zh.me.exportError);
+    }
+  }
+
   return (
     <>
       <Text style={styles.group}>{zh.me.data}</Text>
       <View style={styles.panel}>
-        <SettingsRow disabled label={zh.me.export} />
+        <SettingsRow label={zh.me.export} onPress={() => void exportRecords()} />
         <SettingsRow label={zh.me.reset} last onPress={onReset} />
       </View>
 

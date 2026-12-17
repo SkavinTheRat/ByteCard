@@ -6,7 +6,7 @@ import { PrimaryButton } from './PrimaryButton';
 import { buildAIExport } from '@/utils/aiExport';
 import { zh } from '@/i18n/zh';
 import { showToast } from '@/store/toastStore';
-import { colors, radius, space, stroke, type } from '@/theme';
+import { colors, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 function exportName(): string {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13);
@@ -14,6 +14,7 @@ function exportName(): string {
 }
 
 export function AICardExportActions({ count }: { count: number }) {
+  const { styles } = useThemedStyles(staticStyles);
   if (count === 0) return null;
 
   async function exportFile() {
@@ -66,7 +67,7 @@ export function AICardExportActions({ count }: { count: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   wrap: { gap: space.sm },
   copy: {
     minHeight: 48,

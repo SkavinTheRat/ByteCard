@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { zh } from '@/i18n/zh';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
 
 export type DueSummary = {
   tomorrow: number;
@@ -14,6 +14,7 @@ type ReviewPressureProps = {
 };
 
 export function ReviewPressure({ summary }: ReviewPressureProps) {
+  const { styles } = useThemedStyles(staticStyles);
   const buckets: ReadonlyArray<{ label: string; value: number | null }> = [
     { label: zh.stats.pressureTomorrow, value: summary?.tomorrow ?? null },
     { label: zh.stats.pressureIn3, value: summary?.threeDays ?? null },
@@ -38,7 +39,7 @@ export function ReviewPressure({ summary }: ReviewPressureProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   section: {
     padding: space.lg,
     gap: space.md,

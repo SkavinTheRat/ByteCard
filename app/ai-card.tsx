@@ -19,14 +19,14 @@ import { draftToCard } from '@/utils/cardValidate';
 import { questionSimilarity } from '@/utils/similarity';
 import { useSingleOptionOrder } from '@/hooks/useSingleOptionOrder';
 import { zh } from '@/i18n/zh';
-import { colors, space } from '@/theme';
-import { KnowledgeCard } from '@/components/KnowledgeCard';
-import { PrimaryButton } from '@/components/PrimaryButton';
+import { colors, space, useThemedStyles } from '@/theme';
+import { GradientBackground } from '@/components/GradientBackground';
+import { AICardPreview } from '@/components/AICardPreview';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { AICardFailure, AICardLoading } from '@/components/AICardFallbacks';
 import { showToast } from '@/store/toastStore';
 import type { Deck } from '@/types';
-import { aiCardStyles as styles } from '@/components/AICardStyles';
+import { aiCardStyles } from '@/components/AICardStyles';
 
 type Params = {
   deckId?: string | string[];
@@ -44,6 +44,7 @@ function first(value: string | string[] | undefined): string | undefined {
 }
 
 export default function AICardScreen() {
+  const { styles, colors } = useThemedStyles(aiCardStyles);
   const params = useLocalSearchParams<Params>();
   const deckId = first(params.deckId) ?? 'ds';
   const topicId = first(params.topicId);
@@ -197,6 +198,7 @@ export default function AICardScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <GradientBackground />
       <KeyboardAvoidingView behavior="padding" style={styles.flex}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>{zh.aiCard.title}</Text>
@@ -213,40 +215,21 @@ export default function AICardScreen() {
             <Text style={styles.metaText}>{deck?.name ?? deckId}</Text>
             <Text style={styles.metaText}>{point ?? ready.card.sourcePoint}</Text>
           </View>
-          <KnowledgeCard
-            accent={deck?.accent ?? colors.primary}
-            badge={zh.aiCard.badge}
+          <AICardPreview
             card={displayViewCard}
-            deckCode={deck?.code ?? deckId.toUpperCase()}
-            position={1}
-            total={1}
-          />
-          <definition.AnswerView
-            card={displayViewCard}
+            definition={definition}
             draft={draft}
             phase={phase}
-            result={grade}
+            grade={grade}
+            explain={ready.card.explain}
+            usageText={zh.aiCard.tokenUsage(ready.usage.total, ready.usage.estimated)}
+            saving={saving}
             onDraftChange={setDraft}
             onSubmit={submit}
             onInputFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 150)}
+            onSave={() => void save()}
+            onDiscard={leave}
           />
-          {phase === 'revealed' && grade ? (
-            <View style={styles.explainPanel}>
-              <Text style={[styles.result, { color: grade.isCorrect ? colors.success : colors.danger }]}>
-                {grade.isCorrect ? zh.study.correct : zh.study.incorrect}
-              </Text>
-              <Text style={styles.explain}>{ready.card.explain}</Text>
-              <Text style={styles.hint}>{zh.aiCard.tokenUsage(ready.usage.total, ready.usage.estimated)}</Text>
-              <View style={styles.confirm}>
-                <Text style={styles.confirmTitle}>{zh.aiCard.confirmTitle}</Text>
-                <Text style={styles.confirmBody}>{zh.aiCard.confirmBody}</Text>
-                <PrimaryButton disabled={saving} label={zh.aiCard.save} onPress={() => void save()} />
-                <Pressable accessibilityRole="button" onPress={leave} style={styles.secondary}>
-                  <Text style={styles.secondaryText}>{zh.aiCard.discard}</Text>
-                </Pressable>
-              </View>
-            </View>
-          ) : null}
         </ScrollView>
         <View style={[styles.bottomSpace, { paddingBottom: Math.max(insets.bottom, space.md) }]} />
       </KeyboardAvoidingView>

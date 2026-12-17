@@ -25,8 +25,8 @@ import {
   useSessionStore,
   type SessionMode,
 } from '@/store/sessionStore';
-import { colors } from '@/theme';
-import { homeStyles as styles } from '@/components/HomeStyles';
+import { colors, useThemedStyles } from '@/theme';
+import { homeStyles } from '@/components/HomeStyles';
 import { formatChineseDate } from '@/utils/date';
 import { useRemoteDeckUpdate } from '@/hooks/useRemoteDeckUpdate';
 import type { Deck } from '@/types';
@@ -55,6 +55,7 @@ const EMPTY_STATS: TodayDashboard = {
 };
 
 export default function TodayScreen() {
+  const { styles, colors } = useThemedStyles(homeStyles);
   const ready = useSettingsStore((state) => state.ready);
   const initializationError = useSettingsStore((state) => state.error);
   const initialize = useSettingsStore((state) => state.initialize);
@@ -211,7 +212,11 @@ export default function TodayScreen() {
           <View style={styles.footer}>
             <PrimaryButton
               label={stats.doneToday > 0 ? zh.today.resume : zh.today.start}
-              disabled={dashboard.cards === 0 || cleared || consolidateBlocked}
+              disabled={
+                dashboard.cards === 0 ||
+                (stats.newCards === 0 && stats.due === 0) ||
+                consolidateBlocked
+              }
               onPress={() => router.push('/study')}
             />
             {consolidateBlocked ? (

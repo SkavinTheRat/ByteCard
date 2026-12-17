@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
 import type { ColorValue } from 'react-native';
 import { zh } from '@/i18n/zh';
-import { colors, fonts, type } from '@/theme';
+import { colors, fonts, type, useTheme } from '@/theme';
 import { useSettingsStore } from '@/store/settingsStore';
 
 type TabIconProps = {
@@ -32,6 +32,7 @@ function MeIcon({ color, focused }: TabIconProps) {
 }
 
 export default function TabsLayout() {
+  const { colors } = useTheme();
   const ready = useSettingsStore((state) => state.ready);
   const onboarded = useSettingsStore((state) => state.onboarded);
   if (!ready) {

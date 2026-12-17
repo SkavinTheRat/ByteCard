@@ -1,8 +1,8 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import type { FillCard } from '@/types';
-import { PrimaryButton } from '@/components/PrimaryButton';
+import { TextAction } from '@/components/TextAction';
 import { zh } from '@/i18n/zh';
-import { colors, fonts, radius, space, stroke, type } from '@/theme';
+import { colors, fonts, radius, space, stroke, type, useThemedStyles } from '@/theme';
 import { draftToText, type AnswerViewProps } from '../../registry';
 
 export function FillAnswerView({
@@ -13,6 +13,7 @@ export function FillAnswerView({
   onSubmit,
   onInputFocus,
 }: AnswerViewProps<FillCard>) {
+  const { name, styles, colors } = useThemedStyles(staticStyles);
   const value = draftToText(draft);
   const answered = phase === 'revealed';
 
@@ -23,7 +24,7 @@ export function FillAnswerView({
         autoCapitalize="none"
         autoCorrect={false}
         editable={!answered}
-        keyboardAppearance="dark"
+        keyboardAppearance={name === 'light' ? 'light' : 'dark'}
         placeholder={zh.study.fillPlaceholder}
         placeholderTextColor={colors.textMute}
         selectionColor={colors.primary}
@@ -36,7 +37,7 @@ export function FillAnswerView({
         <Text style={styles.hint}>{zh.study.fillHint(card.answer.hint)}</Text>
       ) : null}
       {!answered ? (
-        <PrimaryButton
+        <TextAction
           label={zh.study.submit}
           disabled={value.trim().length === 0}
           onPress={() => onSubmit({ kind: 'text', value })}
@@ -46,7 +47,7 @@ export function FillAnswerView({
   );
 }
 
-const styles = StyleSheet.create({
+const staticStyles = StyleSheet.create({
   container: { gap: space.md },
   input: {
     minHeight: 52,

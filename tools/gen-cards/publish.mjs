@@ -1,15 +1,14 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { parseArgs, readJson, root } from './shared.mjs';
+import { parseArgs, readDeckCards, readJson, root } from './shared.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const outputDir = resolve(root, args.values.get('out') ?? 'dist');
 const decks = await readJson(join(root, 'assets/data/decks.json'));
 const cards = [];
 for (const deck of decks.decks) {
-  const group = await readJson(join(root, `assets/data/cards/${deck.id}.json`));
-  cards.push(...group.cards);
+  cards.push(...(await readDeckCards(deck.id)));
 }
 const bundle = {
   version: Number(decks.version),
