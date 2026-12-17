@@ -31,11 +31,14 @@ export function DeckCoverGrid({
       transparent
       visible={visible}
     >
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <View
-          style={[styles.sheet, { paddingBottom: insets.bottom + space.xl }]}
-          onStartShouldSetResponder={() => true}
-        >
+      <View style={styles.backdrop}>
+        <Pressable
+          accessibilityLabel={zh.common.close}
+          accessibilityRole="button"
+          onPress={onClose}
+          style={styles.backdropDismiss}
+        />
+        <View style={[styles.sheet, { paddingBottom: insets.bottom + space.xl }]}>
           <View style={styles.header}>
             <Text style={styles.title}>{zh.today.selectDeck}</Text>
             <Pressable
@@ -48,7 +51,12 @@ export function DeckCoverGrid({
               <Ionicons color={colors.textDim} name="close" size={21} />
             </Pressable>
           </View>
-          <ScrollView contentContainerStyle={styles.grid}>
+          <ScrollView
+            nestedScrollEnabled
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.grid}
+            style={styles.gridScroll}
+          >
             {decks.filter((deck) => deck.enabled).map((deck) => (
               <Pressable
                 accessibilityRole="button"
@@ -67,13 +75,15 @@ export function DeckCoverGrid({
             ))}
           </ScrollView>
         </View>
-      </Pressable>
+      </View>
     </Modal>
   );
 }
 
 const staticStyles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.backdrop },
+  backdropDismiss: { ...StyleSheet.absoluteFill },
+  gridScroll: { flexGrow: 0, flexShrink: 1 },
   sheet: {
     maxHeight: '82%',
     backgroundColor: colors.surfaceAlt,

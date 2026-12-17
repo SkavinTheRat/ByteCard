@@ -6,7 +6,7 @@ const verifiedPages = new Set([
   ...[2, 4, 6, 8, 9, 12, 13, 22, 23, 25, 26, 29, 30, 33, 34, 47].map((page) => `lecture08.pdf#page=${page}`),
   ...[5, 6, 9, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 30, 31, 32, 34, 40, 44, 46, 47, 48, 49, 50, 51, 56, 59, 63, 65, 66, 67, 70, 71, 72, 73, 74, 75, 77, 78].map((page) => `lecture09.pdf#page=${page}`),
 ]);
-const files = await findJsonFiles(join(outDir, 'ds'));
+const files = await findJsonFiles(join(outDir, 'ds-l08-l09'));
 const cards = (await Promise.all(files.map((file) => readJson(file)))).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 const formulaCode = cards.filter((card) => card.reviewRequired);
 for (const card of formulaCode) {
@@ -31,6 +31,7 @@ const section = [
   '',
   '- 来源：`references/lecture08.pdf`（48 页）与 `references/lecture09.pdf`（79 页），仅离线使用。',
   '- 数量：L08 70 张、L09 120 张；难度 1/2/3 = 57/76/57。',
+  '- 拆包：v10 起归入独立学科包 `ds-l08-l09`（线性表、树与图）；卡片 id 不变，不复制内容，旧复习记录与收藏按 id 保留。',
   '- 校验：课程范围 190 通过、0 拒绝；`verify-lecture08-09.py` 编译 7 张代码卡并运行关键算法示例，全部通过。',
   `- 公式/代码卡：共 ${formulaCode.length} 张，逐张打开 ${pages.length} 个对应 PDF 原页核对；下表逐卡记录。`,
   `- 抽样审读：L08 ${sample08.length} 张、L09 ${sample09.length} 张，覆盖全部 topic 的题干、选项、答案与解析。`,

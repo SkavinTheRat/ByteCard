@@ -6,15 +6,15 @@
 
 ## 一、内容归属与去重决策
 
-L08/L09 都是数据结构内容，默认 **扩充现有 `ds` 学科包，不新建两个重复 deck**。
+L08/L09 都是数据结构内容。初版曾扩充现有 `ds`；现按用户要求拆为独立 `ds-l08-l09` 学科包，卡片 id 保持不变，不重复保存相同内容，并保留旧复习记录与收藏。
 
 - 每张新增卡 tags 加入 `课程:L08` 或 `课程:L09`，再加 1~2 个知识标签。
 - 卡片 id 使用 `ds-l08-001`、`ds-l09-001`，`sortOrder` 按课件顺序。
-- 内容放 `assets/data/cards/ds-lecture08.json`、`ds-lecture09.json`，按现有 merge/publish 流程合并。
+- 内容放 `assets/data/cards/ds-l08-l09-lecture08.json`、`ds-l08-l09-lecture09.json`，按现有 merge/publish 流程合并。
 - `assets/data/decks.json` 顶层 `version` +1；题库更新只允许 UPSERT，禁止 `INSERT OR REPLACE`。
 - 不因“新课程”清空用户进度，不删除旧卡；确需下架只能走 `removed` 墓碑。
 - 与已有 ds/py-* 卡重复时，优先改写为不同认知层级或合并知识点，不能换几个数字重复出题。
-- 若用户以后明确要求 L08/L09 独立开关，再另做 deck 拆分和封面，不在本阶段擅自重复建包。
+- 独立包复用数据结构 `accent` 与树形封面，选择时只显示这一组课程，便于集中复习。
 
 ## 二、PDF 校验是硬要求
 

@@ -61,7 +61,7 @@ export async function mergeCardsIntoDeck({
     }
     const preserveId =
       typeof input.id === 'string' &&
-      new RegExp(`^${deckId}-l\\d{2}-\\d{3}$`).test(input.id);
+      /^ds-l\d{2}-\d{3}$/.test(input.id);
     accepted.push(cleanCard(input, deckId, preserveId));
   }
   const removeSet = new Set(removeIds);
@@ -85,7 +85,7 @@ export async function mergeCardsIntoDeck({
     removed: [...removed],
   };
   if (!dryRun && (accepted.length > 0 || removedExisting > 0)) {
-    const lecturePattern = new RegExp(`^${deckId}-l(\\d{2})-`);
+    const lecturePattern = /^ds-l(\d{2})-/;
     const baseCards = nextCards.filter((card) => !lecturePattern.test(card.id));
     await writeFile(
       cardsPath,
@@ -99,7 +99,7 @@ export async function mergeCardsIntoDeck({
     );
     for (const lecture of [...lectureIds].sort()) {
       const lectureCards = nextCards.filter((card) =>
-        card.id.startsWith(`${deckId}-l${lecture}-`),
+        card.id.startsWith(`ds-l${lecture}-`),
       );
       await writeFile(
         join(decksDir, `${deckId}-lecture${lecture}.json`),

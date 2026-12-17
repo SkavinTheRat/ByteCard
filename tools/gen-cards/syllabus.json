@@ -513,6 +513,27 @@
         }
       ]
     },
+    "ds-l08-l09": {
+      "name": "线性表、树与图",
+      "topics": [
+        { "id": "ds-l08-adt", "name": "L08 线性表与 ADT", "points": ["L08 线性表与 ADT"], "target": 6, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-arrays", "name": "L08 数组与动态数组", "points": ["L08 数组与动态数组"], "target": 8, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-list-ops", "name": "L08 list 操作与效率", "points": ["L08 list 操作与效率"], "target": 12, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-sorting", "name": "L08 冒泡选择归并", "points": ["L08 冒泡选择归并"], "target": 18, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-linked-list", "name": "L08 链表", "points": ["L08 链表"], "target": 12, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-stack", "name": "L08 栈与表达式", "points": ["L08 栈与表达式"], "target": 8, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l08-queue", "name": "L08 队列与 deque", "points": ["L08 队列与 deque"], "target": 6, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-tree", "name": "L09 树基础", "points": ["L09 树基础"], "target": 12, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-storage", "name": "L09 树的存储", "points": ["L09 树的存储"], "target": 8, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-binary", "name": "L09 二叉树", "points": ["L09 二叉树"], "target": 16, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-traversal", "name": "L09 表达式树与遍历", "points": ["L09 表达式树与遍历"], "target": 20, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-search", "name": "L09 查找与 BST", "points": ["L09 查找与 BST"], "target": 18, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-graph", "name": "L09 图基础与存储", "points": ["L09 图基础与存储"], "target": 14, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-dfs-bfs", "name": "L09 DFS 与 BFS", "points": ["L09 DFS 与 BFS"], "target": 10, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-shortest-path", "name": "L09 最短路径", "points": ["L09 最短路径"], "target": 18, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] },
+        { "id": "ds-l09-algorithm-choice", "name": "L09 算法选择", "points": ["L09 算法选择"], "target": 4, "types": ["single", "multi", "fill", "judge"], "difficulty": [1, 2, 3] }
+      ]
+    },
     "co": {
       "name": "计算机组成原理",
       "topics": [

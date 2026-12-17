@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "tools" / "gen-cards" / "out" / "ds"
+OUT = ROOT / "tools" / "gen-cards" / "out" / "ds-l08-l09"
 cards = [json.loads(path.read_text(encoding="utf-8")) for path in OUT.glob("ds-l*.json")]
 by_id = {card["id"]: card for card in cards}
 assert len(cards) == 190

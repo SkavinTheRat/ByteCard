@@ -7,6 +7,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { applyDeckBundle } from '@/db/applyBundle';
 import { getDatabase } from '@/db/database';
 import { loadBundledDeck } from '@/db/seed';
+import { buildSessionQueue } from '@/db/sessionQueueRepository';
 
 type SqlValue = string | number | null;
 
@@ -95,7 +96,12 @@ describe('v9 题库更新数据保留', () => {
     const previousCards = current.cards.filter(
       (card) => !card.id.startsWith('ds-l08-') && !card.id.startsWith('ds-l09-'),
     );
-    await applyDeckBundle({ ...current, version: 8, cards: previousCards });
+    await applyDeckBundle({
+      ...current,
+      version: 9,
+      cards: previousCards,
+      decks: current.decks.filter((deck) => deck.id !== 'ds-l08-l09'),
+    });
     const db = makeDatabase(sqlite);
     await db.runAsync(
       `UPDATE review_states SET ease = 2.9, reps = 7 WHERE card_id = 'ds-001'`,
@@ -150,7 +156,15 @@ describe('v9 题库更新数据保留', () => {
       await db.getFirstAsync<{ value: string }>(
         `SELECT value FROM settings WHERE key = 'deck_version'`,
       ),
-    ).toEqual({ value: '9' });
+    ).toEqual({ value: '10' });
+    expect(
+      await db.getFirstAsync<{ deck_id: string }>(
+        `SELECT deck_id FROM cards WHERE id = 'ds-l08-001'`,
+      ),
+    ).toEqual({ deck_id: 'ds-l08-l09' });
+    const queue = await buildSessionQueue({ mode: 'learning', deckId: 'ds-l08-l09' });
+    expect(queue.length).toBeGreaterThan(0);
+    expect(queue.every((card) => card.deckId === 'ds-l08-l09')).toBe(true);
     expect(await applyDeckBundle(current)).toBeNull();
   });
 });

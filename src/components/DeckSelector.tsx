@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { zh } from '@/i18n/zh';
@@ -43,7 +43,13 @@ export function DeckSelector({
         transparent
         visible={open}
       >
-        <Pressable onPress={() => setOpen(false)} style={styles.backdrop}>
+        <View style={styles.backdrop}>
+          <Pressable
+            accessibilityLabel={zh.common.close}
+            accessibilityRole="button"
+            onPress={() => setOpen(false)}
+            style={styles.backdropDismiss}
+          />
           <View
             style={[
               styles.sheet,
@@ -51,29 +57,36 @@ export function DeckSelector({
             ]}
           >
             <Text style={styles.sheetTitle}>{zh.today.selectDeck}</Text>
-            {decks
-              .filter((deck) => deck.enabled)
-              .map((deck) => (
-                <Pressable
-                  accessibilityRole="button"
-                  key={deck.id}
-                  onPress={() => {
-                    setOpen(false);
-                    onSelect(deck.id);
-                  }}
-                  style={({ pressed }) => [
-                    styles.deckRow,
-                    deck.id === activeDeckId && styles.deckRowActive,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <View style={[styles.dot, { backgroundColor: deck.accent }]} />
-                  <Text style={styles.deckName}>{deck.name}</Text>
-                  <Text style={styles.deckCode}>{deck.code}</Text>
-                </Pressable>
-              ))}
+            <ScrollView
+              nestedScrollEnabled
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={styles.deckList}
+              style={styles.deckScroll}
+            >
+              {decks
+                .filter((deck) => deck.enabled)
+                .map((deck) => (
+                  <Pressable
+                    accessibilityRole="button"
+                    key={deck.id}
+                    onPress={() => {
+                      setOpen(false);
+                      onSelect(deck.id);
+                    }}
+                    style={({ pressed }) => [
+                      styles.deckRow,
+                      deck.id === activeDeckId && styles.deckRowActive,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <View style={[styles.dot, { backgroundColor: deck.accent }]} />
+                    <Text style={styles.deckName}>{deck.name}</Text>
+                    <Text style={styles.deckCode}>{deck.code}</Text>
+                  </Pressable>
+                ))}
+            </ScrollView>
           </View>
-        </Pressable>
+        </View>
       </Modal>
     </>
   );
@@ -99,7 +112,11 @@ const staticStyles = StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: colors.backdrop,
   },
+  backdropDismiss: { ...StyleSheet.absoluteFill },
+  deckScroll: { flexGrow: 0, flexShrink: 1 },
+  deckList: { gap: space.sm },
   sheet: {
+    maxHeight: '82%',
     backgroundColor: colors.surfaceAlt,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,

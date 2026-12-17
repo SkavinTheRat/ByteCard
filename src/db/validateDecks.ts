@@ -47,6 +47,7 @@ function validateCard(card: unknown): string[] {
 
 const minimumCards: Record<string, number> = {
   ds: 20,
+  'ds-l08-l09': 190,
   co: 18,
   os: 18,
   cn: 18,

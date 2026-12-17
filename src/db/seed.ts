@@ -5,8 +5,8 @@ import aiCards from '../../assets/data/cards/ai.json';
 import cnCards from '../../assets/data/cards/cn.json';
 import coCards from '../../assets/data/cards/co.json';
 import dsCards from '../../assets/data/cards/ds.json';
-import dsLecture08Cards from '../../assets/data/cards/ds-lecture08.json';
-import dsLecture09Cards from '../../assets/data/cards/ds-lecture09.json';
+import dsLecture08Cards from '../../assets/data/cards/ds-l08-l09-lecture08.json';
+import dsLecture09Cards from '../../assets/data/cards/ds-l08-l09-lecture09.json';
 import llmAdvancedCards from '../../assets/data/cards/llm-advanced.json';
 import llmBasicCards from '../../assets/data/cards/llm-basic.json';
 import osCards from '../../assets/data/cards/os.json';
@@ -31,9 +31,9 @@ type DeckMetadata = {
 export function loadBundledDeck(): DeckBundle {
   const metadata = decksData as DeckMetadata;
   const groups: Record<string, CardGroup> = {
-    ds: {
+    ds: dsCards,
+    'ds-l08-l09': {
       cards: [
-        ...dsCards.cards,
         ...dsLecture08Cards.cards,
         ...dsLecture09Cards.cards,
       ],

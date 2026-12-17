@@ -19,7 +19,7 @@ function base(type, question, detail, reason, pitfall, meta = {}) {
   const number = lectureCards.length + 1;
   return {
     id: `ds-l${lecture}-${String(number).padStart(3, '0')}`,
-    deckId: 'ds',
+    deckId: 'ds-l08-l09',
     type,
     question,
     code: meta.code ?? null,
@@ -329,7 +329,7 @@ for (const card of cards) {
   if (!groups.has(lectureId)) groups.set(lectureId, []);
   groups.get(lectureId).push(card);
 }
-const outDirectory = join(root, 'tools/gen-cards/out/ds');
+const outDirectory = join(root, 'tools/gen-cards/out/ds-l08-l09');
 await mkdir(outDirectory, { recursive: true });
 for (const card of cards) {
   await writeFile(

@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "ds-l09-001",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "树的递归定义中，一棵树由哪些部分组成？",
       "code": null,
@@ -25,7 +25,7 @@
     },
     {
       "id": "ds-l09-002",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "树中根节点与其他节点在父节点数量上有何区别？",
       "code": null,
@@ -48,7 +48,7 @@
     },
     {
       "id": "ds-l09-003",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "某节点拥有 3 棵子树，则该节点的度是多少？",
       "code": null,
@@ -71,7 +71,7 @@
     },
     {
       "id": "ds-l09-004",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于树的术语，下列说法正确的有哪些？",
       "code": null,
@@ -99,7 +99,7 @@
     },
     {
       "id": "ds-l09-005",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "路径 A→B→E→H 的长度是多少？",
       "code": null,
@@ -122,7 +122,7 @@
     },
     {
       "id": "ds-l09-006",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "根为第 0 层时，树的高度定义为？",
       "code": null,
@@ -143,7 +143,7 @@
     },
     {
       "id": "ds-l09-007",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "树中只要没有兄弟节点，该节点就是叶节点。",
       "code": null,
@@ -161,7 +161,7 @@
     },
     {
       "id": "ds-l09-008",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "有序树与无序树的区别在于什么？",
       "code": null,
@@ -184,7 +184,7 @@
     },
     {
       "id": "ds-l09-009",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "树的 ADT 中，哪些操作属于结构查询而非修改？",
       "code": null,
@@ -212,7 +212,7 @@
     },
     {
       "id": "ds-l09-010",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "二叉树作为有序树，即使只有一个孩子也要区分左孩子还是右孩子。",
       "code": null,
@@ -230,7 +230,7 @@
     },
     {
       "id": "ds-l09-011",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "若 B 与 C 的父节点都是 A，则 B 与 C 互称什么？",
       "code": null,
@@ -253,7 +253,7 @@
     },
     {
       "id": "ds-l09-012",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "一棵树的节点 A 有 3 个孩子，其他节点的度都不超过 2，这棵树的度是？",
       "code": null,
@@ -276,7 +276,7 @@
     },
     {
       "id": "ds-l09-013",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "嵌套列表表示树时，一个列表的第一个元素通常表示什么？",
       "code": null,
@@ -299,7 +299,7 @@
     },
     {
       "id": "ds-l09-014",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "节点引用表示法中，孩子数量不固定时常用什么保存孩子引用？",
       "code": null,
@@ -322,7 +322,7 @@
     },
     {
       "id": "ds-l09-015",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "频繁查询父节点时，哪种设计更方便？",
       "code": null,
@@ -345,7 +345,7 @@
     },
     {
       "id": "ds-l09-016",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "哪些场景天然适合用树表达层次关系？",
       "code": null,
@@ -373,7 +373,7 @@
     },
     {
       "id": "ds-l09-017",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "博弈树中，MAX 层在子节点回传值后选择哪类值？",
       "code": null,
@@ -395,7 +395,7 @@
     },
     {
       "id": "ds-l09-018",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "不含 parent 信息的嵌套列表，查询任意节点父节点总能 O(1) 完成。",
       "code": null,
@@ -413,7 +413,7 @@
     },
     {
       "id": "ds-l09-019",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "α-β 剪枝在博弈树中的基本直觉是什么？",
       "code": null,
@@ -436,7 +436,7 @@
     },
     {
       "id": "ds-l09-020",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "嵌套列表 [A,[B],[C,[D]]] 中，C 的子树根值是？",
       "code": null,
@@ -457,7 +457,7 @@
     },
     {
       "id": "ds-l09-021",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "下列哪一项是二叉树区别于一般树的特点？",
       "code": null,
@@ -480,7 +480,7 @@
     },
     {
       "id": "ds-l09-022",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "二叉树的五种基本形态包括哪些？",
       "code": null,
@@ -508,7 +508,7 @@
     },
     {
       "id": "ds-l09-023",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "含 n 个节点的非空二叉树共有多少条边？",
       "code": null,
@@ -529,7 +529,7 @@
     },
     {
       "id": "ds-l09-024",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "根为第 0 层，高度为 h 的二叉树至少有多少个节点？",
       "code": null,
@@ -552,7 +552,7 @@
     },
     {
       "id": "ds-l09-025",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "根为第 0 层，高度为 h 的二叉树最多有多少个节点？",
       "code": null,
@@ -575,7 +575,7 @@
     },
     {
       "id": "ds-l09-026",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "含 n 个节点的二叉树，根为第 0 层时高度下界是？",
       "code": null,
@@ -596,7 +596,7 @@
     },
     {
       "id": "ds-l09-027",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "完全二叉树要求每一层都必须排满，包括最后一层。",
       "code": null,
@@ -614,7 +614,7 @@
     },
     {
       "id": "ds-l09-028",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "完全二叉树最后一层的节点排列要求是什么？",
       "code": null,
@@ -637,7 +637,7 @@
     },
     {
       "id": "ds-l09-029",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "完全二叉树从 1 开始编号，节点 i>1 的父节点编号是？",
       "code": null,
@@ -660,7 +660,7 @@
     },
     {
       "id": "ds-l09-030",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "含 n 个节点的完全二叉树中，节点 i 存在左孩子的条件是？",
       "code": null,
@@ -683,7 +683,7 @@
     },
     {
       "id": "ds-l09-031",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于二叉树顺序与链式存储，正确的有哪些？",
       "code": null,
@@ -709,7 +709,7 @@
     },
     {
       "id": "ds-l09-032",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "n=6 的完全二叉树从 1 编号，节点 3 的左孩子编号是？",
       "code": null,
@@ -730,7 +730,7 @@
     },
     {
       "id": "ds-l09-033",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "高度很大的右斜二叉树只有少量节点时，顺序数组仍一定最节省空间。",
       "code": null,
@@ -748,7 +748,7 @@
     },
     {
       "id": "ds-l09-034",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "表达式树中叶节点与内节点通常分别保存什么？",
       "code": null,
@@ -771,7 +771,7 @@
     },
     {
       "id": "ds-l09-035",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "根为第 0 层且高度 h=2 的满二叉树有多少个节点？",
       "code": null,
@@ -794,7 +794,7 @@
     },
     {
       "id": "ds-l09-036",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "一棵根为第 0 层、高度为 h 的完全二叉树，最少节点数的量级是？",
       "code": null,
@@ -817,7 +817,7 @@
     },
     {
       "id": "ds-l09-037",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "前序、中序、后序遍历中的“前、中、后”依据什么命名？",
       "code": null,
@@ -840,7 +840,7 @@
     },
     {
       "id": "ds-l09-038",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "对课件 A 为根、B/C 为孩子且 B 下有 D/E、C 下有 F/G 的树，前序序列是？",
       "code": null,
@@ -863,7 +863,7 @@
     },
     {
       "id": "ds-l09-039",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "同一棵课件示例树的中序序列是？",
       "code": null,
@@ -884,7 +884,7 @@
     },
     {
       "id": "ds-l09-040",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "后序遍历要求先访问右子树，再访问左子树，最后访问根。",
       "code": null,
@@ -902,7 +902,7 @@
     },
     {
       "id": "ds-l09-041",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "释放一棵链式二叉树的节点时，为什么适合后序？",
       "code": null,
@@ -925,7 +925,7 @@
     },
     {
       "id": "ds-l09-042",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于递归遍历的复杂度与边界，正确的有哪些？",
       "code": null,
@@ -951,7 +951,7 @@
     },
     {
       "id": "ds-l09-043",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "层序遍历使用什么辅助数据结构保存待访问节点？",
       "code": null,
@@ -973,7 +973,7 @@
     },
     {
       "id": "ds-l09-044",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "课件 A、B/C、D/E/F/G 示例树的层序序列是？",
       "code": null,
@@ -996,7 +996,7 @@
     },
     {
       "id": "ds-l09-045",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "只给前序和后序序列，通常就能唯一还原任意二叉树。",
       "code": null,
@@ -1014,7 +1014,7 @@
     },
     {
       "id": "ds-l09-046",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "由前序和中序还原二叉树时，前序第一个元素首先用于确定什么？",
       "code": null,
@@ -1037,7 +1037,7 @@
     },
     {
       "id": "ds-l09-047",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "表达式树的前序、中序、后序遍历与表达式形式，正确的有哪些？",
       "code": null,
@@ -1065,7 +1065,7 @@
     },
     {
       "id": "ds-l09-048",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "由后缀表达式构造表达式树时，最后一个 token 最初作为什么？",
       "code": null,
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "ds-l09-049",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "后缀表达式求值遇运算符时，需要弹出两个操作数并按序计算。",
       "code": null,
@@ -1105,7 +1105,7 @@
     },
     {
       "id": "ds-l09-050",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "表达式 ((3+4)*2)-7 的后缀形式是？",
       "code": null,
@@ -1128,7 +1128,7 @@
     },
     {
       "id": "ds-l09-051",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "复制一棵二叉树时，前序复制与后序复制的共同要求是什么？",
       "code": null,
@@ -1151,7 +1151,7 @@
     },
     {
       "id": "ds-l09-052",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "提高前序与中序还原树的效率，正确的做法或结论有哪些？",
       "code": null,
@@ -1177,7 +1177,7 @@
     },
     {
       "id": "ds-l09-053",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "递归遍历函数为什么要在入口先判断 root 为空？",
       "code": "def preorder(tree):\n    if tree is None:\n        return\n    print(tree.key)\n    preorder(tree.left)\n    preorder(tree.right)",
@@ -1200,7 +1200,7 @@
     },
     {
       "id": "ds-l09-054",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "层序遍历的主要辅助空间取决于什么？",
       "code": null,
@@ -1223,7 +1223,7 @@
     },
     {
       "id": "ds-l09-055",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "同一棵课件示例树的后序序列是？",
       "code": null,
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "ds-l09-056",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "对依赖子节点结果才能计算父节点的表达式树，最自然的求值遍历是？",
       "code": null,
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "ds-l09-057",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "静态查找与动态查找的主要区别是什么？",
       "code": null,
@@ -1292,7 +1292,7 @@
     },
     {
       "id": "ds-l09-058",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "平均查找长度 ASL 等概率时的直观含义是什么？",
       "code": null,
@@ -1315,7 +1315,7 @@
     },
     {
       "id": "ds-l09-059",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "顺序查找在长度为 n 的数组上，最坏时间复杂度是？",
       "code": null,
@@ -1337,7 +1337,7 @@
     },
     {
       "id": "ds-l09-060",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "二分查找能够每次排除一半候选区间的前提是什么？",
       "code": null,
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "ds-l09-061",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "二分查找判定树为什么是一棵二叉搜索树？",
       "code": null,
@@ -1383,7 +1383,7 @@
     },
     {
       "id": "ds-l09-062",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于二分查找成功与失败的比较次数，正确的有哪些？",
       "code": null,
@@ -1409,7 +1409,7 @@
     },
     {
       "id": "ds-l09-063",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "长度为 n 的有序数组等概率成功顺序查找，平均比较次数为？",
       "code": null,
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "ds-l09-064",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "只要链表已经排序，二分查找就能保持与有序数组相同的总时间复杂度。",
       "code": null,
@@ -1448,7 +1448,7 @@
     },
     {
       "id": "ds-l09-065",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "对不允许重复关键字的 BST 做中序遍历，会得到什么序列？",
       "code": null,
@@ -1471,7 +1471,7 @@
     },
     {
       "id": "ds-l09-066",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "在课件 BST 中查找 13 时，合理比较路径是？",
       "code": null,
@@ -1494,7 +1494,7 @@
     },
     {
       "id": "ds-l09-067",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于 BST 插入，下列说法正确的有哪些？",
       "code": null,
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "ds-l09-068",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "较平衡的 BST 做查找、插入或删除，平均时间复杂度是？",
       "code": null,
@@ -1544,7 +1544,7 @@
     },
     {
       "id": "ds-l09-069",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "按递增顺序向普通 BST 插入节点，可能使其退化为链表并导致 O(n) 查找。",
       "code": null,
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "ds-l09-070",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "删除 BST 的叶节点时，正确处理是什么？",
       "code": null,
@@ -1585,7 +1585,7 @@
     },
     {
       "id": "ds-l09-071",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "删除只有一个孩子的 BST 节点时，为什么可用该孩子顶替？",
       "code": null,
@@ -1608,7 +1608,7 @@
     },
     {
       "id": "ds-l09-072",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "删除有两个孩子的 BST 节点 z 时，正确的有哪些？",
       "code": null,
@@ -1636,7 +1636,7 @@
     },
     {
       "id": "ds-l09-073",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "普通 BST 的查找、插入和删除复杂度主要由什么决定？",
       "code": null,
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "ds-l09-074",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "AVL 树、红黑树相对普通 BST 的主要价值是什么？",
       "code": null,
@@ -1682,7 +1682,7 @@
     },
     {
       "id": "ds-l09-075",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "图比基本树更适合表达哪类关系？",
       "code": null,
@@ -1705,7 +1705,7 @@
     },
     {
       "id": "ds-l09-076",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "有向边 ⟨u,v⟩ 中，u 与 v 分别表示什么？",
       "code": null,
@@ -1728,7 +1728,7 @@
     },
     {
       "id": "ds-l09-077",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "无向图所有顶点的度之和等于多少？",
       "code": null,
@@ -1750,7 +1750,7 @@
     },
     {
       "id": "ds-l09-078",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于图的路径、回路与连通，正确的有哪些？",
       "code": null,
@@ -1778,7 +1778,7 @@
     },
     {
       "id": "ds-l09-079",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "有向图称为强连通图的条件是什么？",
       "code": null,
@@ -1801,7 +1801,7 @@
     },
     {
       "id": "ds-l09-080",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "无向图的邻接矩阵关于主对角线具有什么性质？",
       "code": null,
@@ -1824,7 +1824,7 @@
     },
     {
       "id": "ds-l09-081",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "含 |V| 个顶点的图，邻接矩阵的空间复杂度是？",
       "code": null,
@@ -1846,7 +1846,7 @@
     },
     {
       "id": "ds-l09-082",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "邻接矩阵只需存储实际存在的边，因此稀疏图空间必为 O(|E|)。",
       "code": null,
@@ -1864,7 +1864,7 @@
     },
     {
       "id": "ds-l09-083",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "使用边集数组判断边 (u,v) 是否存在，通常需要什么操作？",
       "code": null,
@@ -1887,7 +1887,7 @@
     },
     {
       "id": "ds-l09-084",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "结合课件 Vertex/Graph 实现，关于邻接表的说法正确的有哪些？",
       "code": "class Vertex:\n    def __init__(self, key):\n        self.key = key\n        self.visited = False\n        self.neighbours = dict()  # 邻居 -> 权值\n\n    def get_neighbour(self, other):\n        return self.neighbours.get(other, None)\n\n    def set_neighbour(self, other, weight=0):\n        self.neighbours[other] = weight\n\n    def get_allneighbours(self):\n        return self.neighbours.keys()\n\nclass Graph:\n    def __init__(self):\n        self.vertices = {}\n\n    def set_vertex(self, key):\n        self.vertices[key] = Vertex(key)\n\n    def get_vertex(self, key):\n        return self.vertices.get(key, None)\n\n    def add_edge(self, u, v, weight=0):\n        if u not in self.vertices:\n            self.set_vertex(u)\n        if v not in self.vertices:\n            self.set_vertex(v)\n        self.vertices[u].set_neighbour(self.vertices[v], weight)\n\n    def get_vertices(self):\n        return self.vertices.keys()",
@@ -1915,7 +1915,7 @@
     },
     {
       "id": "ds-l09-085",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "稠密图且需要频繁判断任意两点是否有边时，优先考虑哪种存储？",
       "code": null,
@@ -1938,7 +1938,7 @@
     },
     {
       "id": "ds-l09-086",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "有向图邻接矩阵中，顶点 v 的出度与入度通常分别看哪里？",
       "code": null,
@@ -1961,7 +1961,7 @@
     },
     {
       "id": "ds-l09-087",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "有向图使用只存出边的邻接表时，统计所有顶点入度总能像出度一样直接读链表长度。",
       "code": null,
@@ -1979,7 +1979,7 @@
     },
     {
       "id": "ds-l09-088",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "稀疏图需要经常遍历各顶点邻居，优先选择哪种存储？",
       "code": null,
@@ -2002,7 +2002,7 @@
     },
     {
       "id": "ds-l09-089",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "DFS 与 BFS 分别主要使用什么辅助结构？",
       "code": null,
@@ -2025,7 +2025,7 @@
     },
     {
       "id": "ds-l09-090",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "图不连通时，如何保证 DFS 或 BFS 覆盖所有顶点？",
       "code": null,
@@ -2048,7 +2048,7 @@
     },
     {
       "id": "ds-l09-091",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "邻接表存储上，DFS 与 BFS 的总时间复杂度通常写为？",
       "code": null,
@@ -2070,7 +2070,7 @@
     },
     {
       "id": "ds-l09-092",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "DFS 与 BFS 的典型应用对应正确的有哪些？",
       "code": null,
@@ -2096,7 +2096,7 @@
     },
     {
       "id": "ds-l09-093",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "无权图中，BFS 首次到达顶点 v 时得到的 dist[v] 有什么意义？",
       "code": null,
@@ -2119,7 +2119,7 @@
     },
     {
       "id": "ds-l09-094",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "DFS 与 BFS 都不需要 visited 标记，因为图一定没有回路。",
       "code": null,
@@ -2137,7 +2137,7 @@
     },
     {
       "id": "ds-l09-095",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "迭代 DFS 当前栈顶仍有未访问邻居时，下一步通常怎么做？",
       "code": null,
@@ -2160,7 +2160,7 @@
     },
     {
       "id": "ds-l09-096",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "邻接矩阵上的 DFS 或 BFS 为什么常为 O(|V|^2) 时间？",
       "code": null,
@@ -2183,7 +2183,7 @@
     },
     {
       "id": "ds-l09-097",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "对同一图和同一邻接顺序，DFS 与 BFS 的访问序列一定不同。",
       "code": null,
@@ -2201,7 +2201,7 @@
     },
     {
       "id": "ds-l09-098",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "同一图采用 DFS 时，访问序列还会受什么实现细节影响？",
       "code": null,
@@ -2224,7 +2224,7 @@
     },
     {
       "id": "ds-l09-099",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "单源最短路径与多源最短路径的问题差别是什么？",
       "code": null,
@@ -2247,7 +2247,7 @@
     },
     {
       "id": "ds-l09-100",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "多段图最短路径为什么能从后往前做动态规划？",
       "code": null,
@@ -2270,7 +2270,7 @@
     },
     {
       "id": "ds-l09-101",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "多段图中 dist[u] 的递推式应写为？",
       "code": null,
@@ -2291,7 +2291,7 @@
     },
     {
       "id": "ds-l09-102",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "多段图最短路径只需从源点开始，每步选当前最小出边即可保证最优。",
       "code": null,
@@ -2309,7 +2309,7 @@
     },
     {
       "id": "ds-l09-103",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "Dijkstra 中对边 (u,v) 松弛的核心判断是什么？",
       "code": "import heapq\n\ndef dijkstra(graph, s):\n    n = len(graph)\n    dist = [float(\"inf\")] * n\n    prev = [-1] * n\n    done = [False] * n\n    dist[s] = 0\n    pq = [(0, s)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if done[u]:\n            continue\n        done[u] = True\n        for v, w in graph[u]:\n            nd = dist[u] + w\n            if nd < dist[v]:\n                dist[v] = nd\n                prev[v] = u\n                heapq.heappush(pq, (nd, v))\n    return dist, prev",
@@ -2332,7 +2332,7 @@
     },
     {
       "id": "ds-l09-104",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于 Dijkstra 的贪心选择与正确性，正确的有哪些？",
       "code": null,
@@ -2360,7 +2360,7 @@
     },
     {
       "id": "ds-l09-105",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "二叉堆加邻接表实现 Dijkstra 的典型时间复杂度是？",
       "code": null,
@@ -2382,7 +2382,7 @@
     },
     {
       "id": "ds-l09-106",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "图中只要没有负权回路，Dijkstra 就能处理任意负权边。",
       "code": null,
@@ -2400,7 +2400,7 @@
     },
     {
       "id": "ds-l09-107",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "按课件第 65 页执行表，Dijkstra 从 S 出发最终 dist[E] 是？",
       "code": null,
@@ -2423,7 +2423,7 @@
     },
     {
       "id": "ds-l09-108",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "Dijkstra 中 prev[v] 的主要用途是什么？",
       "code": null,
@@ -2446,7 +2446,7 @@
     },
     {
       "id": "ds-l09-109",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "关于 Floyd-Warshall 的状态与循环，正确的有哪些？",
       "code": "class Graph:\n    def __init__(self, n=0):\n        self.n = n\n        self.inf = float(\"inf\")\n        self.W = [[self.inf] * n for _ in range(n)]\n\n    def add_edge(self, u, v, w):\n        self.W[u][v] = w\n\n    def floyd_warshall(self):\n        n = self.n\n        self.D = [row[:] for row in self.W]\n        self.P = [[-1] * n for _ in range(n)]\n\n        for k in range(n):\n            for i in range(n):\n                for j in range(n):\n                    if self.D[i][k] + self.D[k][j] < self.D[i][j]:\n                        self.D[i][j] = self.D[i][k] + self.D[k][j]\n                        self.P[i][j] = k",
@@ -2474,7 +2474,7 @@
     },
     {
       "id": "ds-l09-110",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "fill",
       "question": "Floyd-Warshall 的时间复杂度是？",
       "code": null,
@@ -2496,7 +2496,7 @@
     },
     {
       "id": "ds-l09-111",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "Floyd 可允许负权边，但存在负权回路时某些最短路径无定义。",
       "code": null,
@@ -2514,7 +2514,7 @@
     },
     {
       "id": "ds-l09-112",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "Floyd 路径矩阵在经 k 得到更短路径时应如何更新？",
       "code": null,
@@ -2537,7 +2537,7 @@
     },
     {
       "id": "ds-l09-113",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "选择最短路算法时，下列对应合理的有哪些？",
       "code": null,
@@ -2565,7 +2565,7 @@
     },
     {
       "id": "ds-l09-114",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "多段图若边可以跨越多层但仍只朝拓扑前方，从后往前递推是否仍可用？",
       "code": null,
@@ -2588,7 +2588,7 @@
     },
     {
       "id": "ds-l09-115",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "Floyd 结束后如何用距离矩阵检测负权回路？",
       "code": null,
@@ -2611,7 +2611,7 @@
     },
     {
       "id": "ds-l09-116",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "为什么负权边可能使 Dijkstra 已确定的顶点再次需要改小？",
       "code": null,
@@ -2634,7 +2634,7 @@
     },
     {
       "id": "ds-l09-117",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "求无权单源图中从 s 到各顶点的最少边数，首选哪种遍历？",
       "code": null,
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "ds-l09-118",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "multi",
       "question": "动态规划与分治的相同点和差异，正确的有哪些？",
       "code": null,
@@ -2685,7 +2685,7 @@
     },
     {
       "id": "ds-l09-119",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "judge",
       "question": "斐波那契朴素递归会重复计算子问题，自底向上填表可把每个状态只算一次。",
       "code": null,
@@ -2703,7 +2703,7 @@
     },
     {
       "id": "ds-l09-120",
-      "deckId": "ds",
+      "deckId": "ds-l08-l09",
       "type": "single",
       "question": "非负权稀疏图只关心一个源点到其他顶点时，通常优先选什么？",
       "code": null,

@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "removed": [],
   "minAppVersion": "1.0.0",
   "decks": [
@@ -10,6 +10,14 @@
       "description": "线性表、树、图、排序与查找",
       "accent": "#22D3EE",
       "sortOrder": 1
+    },
+    {
+      "id": "ds-l08-l09",
+      "name": "线性表、树与图",
+      "code": "DS-L08/09",
+      "description": "哈工大 Lecture 08–09：线性表、树、图、查找与最短路径",
+      "accent": "#22D3EE",
+      "sortOrder": 2
     },
     {
       "id": "co",

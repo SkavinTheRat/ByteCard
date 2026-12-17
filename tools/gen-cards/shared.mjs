@@ -49,7 +49,7 @@ export async function readDeckCards(deckId) {
     const groups = [];
     for (const name of names) {
       const data = await readJson(join(decksDir, name)).catch((error) => {
-        if (name !== `${deckId}.json` && error?.code === 'ENOENT') return null;
+        if (error?.code === 'ENOENT') return null;
         throw error;
       });
       if (data && Array.isArray(data.cards)) groups.push(...data.cards);

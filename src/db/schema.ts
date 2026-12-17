@@ -86,7 +86,7 @@ export const CREATE_TABLES = [
 export const DEFAULT_SETTINGS: ReadonlyArray<readonly [string, string]> = [
   ['daily_new_limit', '15'],
   ['daily_review_limit', '80'],
-  ['enabled_decks', '["ds","co","os","cn","ai","agent"]'],
+  ['enabled_decks', '["ds","ds-l08-l09","co","os","cn","ai","agent"]'],
   ['ai_api_key', ''],
   ['ai_base_url', 'https://api.deepseek.com'],
   ['ai_model', 'deepseek-chat'],
